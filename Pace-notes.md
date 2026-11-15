@@ -53,11 +53,11 @@ Severity, easiest to hardest:
 
 | Call | Meaning | Status |
 |---|---|---|
-| Kink | slight bend on a straight, full speed | **missing** |
-| Flat | gentle curve, very high speed | **missing** |
-| 6 … 1 | 6 = easy, no braking; 1 = very slow, often handbrake | done |
-| Square | ~90° corner, often a junction | done |
-| Hairpin | ~180° turn | done |
+| Kink | slight bend on a straight, full speed | not generated yet (see [known gaps](#known-gaps-and-plan)) |
+| Flat | gentle curve, very high speed | not generated yet (see [known gaps](#known-gaps-and-plan)) |
+| 6 … 1 | 6 = easy, no braking; 1 = very slow, often handbrake | generated |
+| Square | ~90° corner, often a junction | generated |
+| Hairpin | ~180° turn | generated |
 
 The game's own stages also use these calls. Measured on one stage; numbers in brackets are how often each appears.
 
