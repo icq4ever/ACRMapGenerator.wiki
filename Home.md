@@ -6,6 +6,5 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 ## Pages
 
 - [What is a Stage IR?](What-is-a-Stage-IR): what ACRMG produces, what is in it and what is not
-
 - [Open data by country](Open-data-by-country): the open elevation data each country publishes, and whether ACRMG can use it
 - [EA WRC fan maps](EA-WRC-fan-maps): fan-traced maps of the EA SPORTS WRC game stages, for finding which roads they use
