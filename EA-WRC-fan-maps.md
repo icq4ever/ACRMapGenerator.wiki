@@ -1,6 +1,6 @@
 # EA WRC fan maps
 
-Where the stages of the game *EA SPORTS™ WRC* run. These are game layouts, not real rally stages; for those see [Real rally routes](Real-rally-routes).
+Where the stages of the game *EA SPORTS™ WRC* run. These are game layouts, not real rally stages.
 
 ## Source
 

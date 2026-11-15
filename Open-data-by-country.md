@@ -37,4 +37,4 @@ Status values:
 - **Tree positions**: these come from LiDAR canopy height, for example IGN's MNH layer. Where only a terrain model is published, tree positions need the point cloud or a canopy layer.
 - **Guardrails, signs and walls**: these come from OpenStreetMap tags where they are mapped. Coverage varies by region.
 
-See also [Real rally routes](Real-rally-routes) and [EA WRC fan maps](EA-WRC-fan-maps).
+See also [EA WRC fan maps](EA-WRC-fan-maps).
