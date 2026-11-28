@@ -30,12 +30,15 @@ How to draw:
   cut across to another road.
 - **Start the line 100–200 m before the start line** and **end it past the stop point**. The line's first point is
   where the road begins in the game; nobody spawns there.
+- **Name the line `<stage code> <place>`**, e.g. `SS1 Maurines`. The first word is the stage code.
 - A file can hold **several stages**, so a whole rally can be drawn and viewed in one project. See
   [Several stages in one file](#several-stages-in-one-file).
 
 ## Placemark names
 
-Names are not case sensitive. Leading and trailing spaces are ignored. Descriptions are ignored.
+Write every placemark as **`<stage code> <name>`**, with the stage code of its line: `SS1 start`, `SS1 split`,
+`SS1 tarmac`. The tables below list the part after the code. Names are not case sensitive. Leading and trailing
+spaces are ignored. Descriptions are ignored.
 
 ### Timing points
 
@@ -56,7 +59,7 @@ A surface placemark means "**from here on**", until the next surface placemark o
 | `gravel` | | hard gravel |
 | `loose` | `gravel_loose` | loose gravel |
 
-- A timing point and a surface can share one name, e.g. `Start gravel`.
+- A timing point and a surface can share one name, e.g. `SS1 start gravel`.
 - Without a surface placemark at the start, the stage starts on the surface given with `--surface` (default:
   `gravel`).
 - In the TOML file, the longest surface becomes `stage.surface` and the others become `[[route.surfaces]]`.
@@ -67,18 +70,18 @@ Placemarks with other names are ignored, so you can keep notes on the map (villa
 
 ## Several stages in one file
 
-Every line is a stage (or a liaison you can leave out). Import one with `--pick <line name>`, or all of them with
-`--all`. A placemark belongs to a line by the first rule that applies:
+Every line is a stage (or a liaison you can leave out). Import one with `--pick <stage code>`, or all of them with
+`--all`. A placemark belongs to a line by its **prefix**: line `SS1 Maurines`, placemarks `SS1 start`, `SS1 loose`,
+`SS1 finish`. Stages sharing a road or driven in reverse each get their own placemarks (`SS1 tarmac`,
+`SS2 tarmac`), because "from here on" depends on the driving direction.
 
-1. **Folder.** The placemark is in the same KML folder as exactly one line (Google My Maps layers are folders).
-2. **Prefix.** The first word of the line's name is the stage code, and the placemark name starts with it:
-   line `SS1 Maurines`, placemarks `SS1 start`, `SS1 loose`, `SS1 finish`.
-3. **Distance.** Without a folder or prefix, the placemark belongs to the line within 30 m of it. If two or more
-   lines are that close (stages sharing a road, a reverse stage), the import stops and asks for a prefix.
+Two exceptions, for files made elsewhere:
 
-A file with one line and no prefixes (the simple case) needs none of this. In a file with several stages, give
-**every** placemark its prefix (`SS1 split`, `SS1 tarmac` too): adding another stage later can make an unprefixed
-placemark ambiguous.
+- **One line only:** placemarks without a prefix belong to it.
+- **Folders:** a placemark without a prefix belongs to the only line in its KML folder (Google My Maps layers are
+  folders).
+
+Any other placemark without a prefix is an error.
 
 ## What the exported file looks like
 
@@ -91,6 +94,10 @@ Google Earth (web) exports the whole project as one KML file:
 - descriptions as HTML, and Google styles and extensions (`gx:CascadingStyle`, `ex:extension`). All ignored.
 
 A first example from the web version (line `SS1 Maurines`, Lozère):
+
+![Google Earth (web): stage SS1 Maurines with its placemarks, and the line's elevation profile](https://github.com/user-attachments/assets/e193a01e-f7ed-4c83-ba9d-ce95e268ffc9)
+
+*Imagery and map: Google Earth. Shown only to explain the placemarks; no geometry is taken from it.*
 
 | Along the line | Placemark | |
 |---|---|---|
@@ -115,7 +122,8 @@ The import stops with an error when:
 - there is less than **80 m** of road before `Start`, or less than **15 m** after `Stop`
   (150 m after `Finish` when there is no `Stop`);
 - `Start`, `Finish` or `Stop` appears more than once for one stage, or a stage has exactly one `Split`;
-- a placemark can't be assigned to one line (see [Several stages in one file](#several-stages-in-one-file)).
+- a placemark has no prefix and can't be assigned to a line (see
+  [Several stages in one file](#several-stages-in-one-file)).
 
 It warns when:
 
