@@ -1,13 +1,14 @@
 # Route files (KML, GPX)
 
-> **Planned, not implemented yet.** This page is the draft spec for importing a stage route from a KML/KMZ or GPX
-> file. Today a stage is written by hand in `stages/<id>.toml` (road refs and waypoints, see
-> [`stages/_template.toml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/stages/_template.toml)).
-> Feedback on the rules below is welcome.
+> **Implemented** as `acr-map-generator import-route <id> <file> [--pick SS1]`
+> ([docs/route-import.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/route-import.md)). It writes a
+> stage file in the format described on [Stage file (TOML)](Stage-file). Not yet: `--all`, placemarks assigned by
+> KML folder. Feedback on the rules below is welcome.
 
 A route file says **which roads** a stage uses and where the timing points are. It is only a hint: the line is
 snapped to OpenStreetMap roads, and the road itself is still measured from LiDAR. The import writes a normal
-`stages/<id>.toml`, which you can edit afterwards. From then on the TOML file is the source of truth.
+`stages/<id>.toml` ([Stage file](Stage-file)), which you can edit afterwards. From then on the TOML file is the
+source of truth.
 
 ```
 route file (KML/GPX) ──► import ──► stages/<id>.toml ──► build ──► Stage IR ──► builder ──► ACR stage
@@ -37,32 +38,36 @@ How to draw:
 ## Placemark names
 
 Write every placemark as **`<stage code> <name>`**, with the stage code of its line: `SS1 start`, `SS1 split`,
-`SS1 tarmac`. The tables below list the part after the code. Names are not case sensitive. Leading and trailing
+`SS1 TarmacSmooth`. The tables below list the part after the code. Names are not case sensitive. Leading and trailing
 spaces are ignored. Descriptions are ignored.
 
 ### Timing points
 
 | Name | Also | Meaning | If missing |
 |---|---|---|---|
-| `Start` | `SS` | Start line (start marshal). The game places the car's waiting spot and the start marshal just before it. | 80 m after the line's first point |
+| `Start` | `SS`, `Départ` | Start line (start marshal). The game places the car's waiting spot and the start marshal just before it. | 80 m after the line's first point |
 | `Split` | | Split time. Give none or two. | at 1/3 and 2/3 of the stage |
-| `Finish` | `FF` | Flying finish: timing stops here. | 150 m before the line's last point |
+| `Finish` | `FF`, `Arrivée` | Flying finish: timing stops here. | 150 m before the line's last point |
 | `Stop` | `Stop control` | Stop control (stop marshal): where the car is stopped after the finish. | the game's default distance after the finish |
 
 ### Road surface
 
 A surface placemark means "**from here on**", until the next surface placemark or the end.
 
-| Name | Also | Surface |
-|---|---|---|
-| `tarmac` | `asphalt` | tarmac |
-| `gravel` | | hard gravel |
-| `loose` | `gravel_loose` | loose gravel |
+| Name | Surface (the game's physical material) |
+|---|---|
+| `TarmacSmooth` | tarmac |
+| `GravelHard` | hard gravel |
+| `GravelFine` | loose gravel |
 
-- A timing point and a surface can share one name, e.g. `SS1 start gravel`.
-- Without a surface placemark at the start, the stage starts on the surface given with `--surface` (default:
-  `gravel`).
-- In the TOML file, the longest surface becomes `stage.surface` and the others become `[[route.surfaces]]`.
+- The names are exactly the stage file's, with no short forms: `SS1 tarmac` or `SS1 loose` is not a surface
+  placemark. The import warns about a placemark that has the stage's code but an unknown name, and ignores it.
+- A timing point and a surface can share one name, e.g. `SS1 start GravelHard`.
+- A surface placemark within 25 m of the line start sets the surface the stage starts on. Without one, it is the
+  one given with `--surface` (default: `GravelHard`).
+- In the stage file, the starting surface becomes `route.surface` and each later placemark a `[[route.surfaces]]`
+  point ("from here on"). The menu's surface category and mix (e.g. Tarmac 76 % / Gravel 24 %) are measured at build
+  time.
 
 ### Anything else
 
@@ -70,16 +75,15 @@ Placemarks with other names are ignored, so you can keep notes on the map (villa
 
 ## Several stages in one file
 
-Every line is a stage (or a liaison you can leave out). Import one with `--pick <stage code>`, or all of them with
-`--all`. A placemark belongs to a line by its **prefix**: line `SS1 Maurines`, placemarks `SS1 start`, `SS1 loose`,
-`SS1 finish`. Stages sharing a road or driven in reverse each get their own placemarks (`SS1 tarmac`,
-`SS2 tarmac`), because "from here on" depends on the driving direction.
+Every line is a stage (or a liaison you can leave out). Import one with `--pick <stage code>` (`--all` is planned). A placemark belongs to a line by its **prefix**: line `SS1 Maurines`, placemarks `SS1 start`, `SS1 GravelFine`,
+`SS1 finish`. Stages sharing a road or driven in reverse each get their own placemarks (`SS1 TarmacSmooth`,
+`SS2 TarmacSmooth`), because "from here on" depends on the driving direction.
 
 Two exceptions, for files made elsewhere:
 
 - **One line only:** placemarks without a prefix belong to it.
-- **Folders:** a placemark without a prefix belongs to the only line in its KML folder (Google My Maps layers are
-  folders).
+- **Folders** (planned): a placemark without a prefix belongs to the only line in its KML folder (Google My Maps
+  layers are folders).
 
 Any other placemark without a prefix is an error.
 
@@ -95,15 +99,15 @@ Google Earth (web) exports the whole project as one KML file:
 
 A first example from the web version (line `SS1 Maurines`, Lozère):
 
-![Google Earth (web): stage SS1 Maurines with its placemarks, and the line's elevation profile](https://github.com/user-attachments/assets/e193a01e-f7ed-4c83-ba9d-ce95e268ffc9)
+![Google Earth (web): stage SS1 Maurines with its placemarks, and the line's elevation profile](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-google-earth.jpg)
 
 *Imagery and map: Google Earth. Shown only to explain the placemarks; no geometry is taken from it.*
 
 | Along the line | Placemark | |
 |---|---|---|
-| 0 m | `SS1 loose` | line start |
+| 0 m | `SS1 GravelFine` | line start |
 | 143 m | `SS1 start` | 143 m of run-up |
-| 1,165 m | `SS1 tarmac` | |
+| 1,165 m | `SS1 TarmacSmooth` | |
 | 1,729 m | `SS1 split` | 36 % of the timed length |
 | 3,629 m | `SS1 split` | 79 % |
 | 4,552 m | `SS1 finish` | timed length 4.41 km |
@@ -113,11 +117,17 @@ A first example from the web version (line `SS1 Maurines`, Lozère):
 All placemarks are within 1 m of the line. The line has 148 points (median spacing 24 m), with one 247 m straight
 segment: on a curving road, add points there so the line can't snap onto another road.
 
+The repository has the same stage as an example, from route file to stage file:
+[`examples/lozere_maurines.kml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/examples/lozere_maurines.kml) →
+[`stages/lozere_maurines.toml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/stages/lozere_maurines.toml).
+That KML follows OpenStreetMap roads instead of the drawing above, so it can be shared (ODbL); a file drawn over
+Google imagery stays on your computer, and only the stage file it produces goes into the repository.
+
 The same file as the import reads it: the line snapped to OpenStreetMap roads and each placemark projected onto the
 route, with its distance from the line start. The timed section runs from `SS1 start` to `SS1 finish` and is coloured
 by surface ("from here on"); the run-up before the start (with a hairpin) and the run-out to the stop are dashed.
 
-![SS1 Maurines as the import reads it: route on OpenStreetMap roads, placemarks with their distances, surface stretches](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported.jpg)
+![SS1 Maurines as the import reads it: route on OpenStreetMap roads, placemarks with their distances, surface stretches](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported-v2.jpg)
 
 *Imagery © IGN – BD ORTHO (Etalab 2.0). Roads © OpenStreetMap contributors (ODbL). North up. Distances are along
 the snapped route, so they differ by a few metres from the table above (measured along the drawn line).*
@@ -157,8 +167,9 @@ The builder places the game's start and finish actors relative to these points:
 
 ## Open questions
 
-- Accept French names too (`Départ`, `Arrivée`, `terre`, `asphalte`)?
-- With exactly one `Split`, fail (current draft) or add the second one automatically?
+- More French names (`terre`, `asphalte`)? `Départ` and `Arrivée` are accepted.
 - The 30 m and 50 m limits are first guesses and will be tuned on real files.
+
+Decided: exactly one `Split` is an error (the game has three sectors, so give none or two).
 
 See also [What is a Stage IR?](What-is-a-Stage-IR) and [EA WRC fan maps](EA-WRC-fan-maps) (fan-made route maps).
