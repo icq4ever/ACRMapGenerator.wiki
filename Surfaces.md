@@ -9,16 +9,27 @@ from the game; these are names and counts.
 
 ## In a stage file
 
-A stage file (and a route file's surface placemarks) uses three of them:
+A stage file (and a route file's surface placemarks) can use every surface a road can be made of: 16 of the
+game's surface materials, written without the `PM_Surface` prefix. Not offered: `Kerb`, `Metal`, `Special`.
 
-| Stage file | ACR physical material | Menu category | Stock stages that use it for gravel / tarmac |
+| Stage file | Menu category | Co-driver call | Used by the stock stages |
 |---|---|---|---|
-| `TarmacSmooth` | `PM_SurfaceTarmacSmooth` | Tarmac | Alsace (Munster, Saverne), Monte Carlo (Bollène, Sisteron), the tarmac stretch of Greece Elatia |
-| `GravelHard` | `PM_SurfaceGravelHard` | Gravel | **Wales** (Hafren North, Hafren South) |
-| `GravelFine` | `PM_SurfaceGravelFine` | Gravel | **Greece** (Elatia, Loutraki) |
+| `TarmacSmooth` | Tarmac | `OnAsphalt` | Alsace (Munster, Saverne), Monte Carlo (Bollène, Sisteron), the tarmac stretch of Greece Elatia |
+| `GravelHard` | Gravel | `OnGravel` | **Wales** (Hafren North, Hafren South) |
+| `GravelFine` | Gravel | `OnGravel` | **Greece** (Elatia, Loutraki) |
+| `Concrete` | Tarmac | `OnConcrete` | none as a road |
+| `Cobblestones` | Tarmac | `OnAsphalt` | none as a road |
+| `Sand` | Gravel | `OnGravel` | none as a road |
+| `Rock` | Gravel | `OnGravel` | off the road (Greece Loutraki) |
+| `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland` | Gravel | `OnGravel` | off the road (verges, fields) |
+| `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden` | Snow | `OnSnow` | Sweden (Fredriksberg) |
+| `DeepSnowLivigno` | Snow | `OnSnow` | Livigno |
+| `IceLivigno` | Snow | `OnIce` | Livigno |
+
+The co-driver call is the one ACRMG will use for a surface change (not yet; see below).
 
 To choose: a road like the Welsh forest stages → `GravelHard`; like the Greek stages → `GravelFine`; tarmac →
-`TarmacSmooth`. The two gravels share one grip curve in the game files (`FC_HardFineGravelGripDebrisCurve`; tarmac has
+`TarmacSmooth`; a snow road → one of the Swedish snows. The two gravels share one grip curve in the game files (`FC_HardFineGravelGripDebrisCurve`; tarmac has
 `FC_TarmacGripDebrisCurve`), so they differ in the other material settings, not in a separate grip curve.
 
 ## Stock stages

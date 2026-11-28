@@ -86,6 +86,9 @@ own physical materials:
 | `TarmacSmooth` | tarmac | Alsace, Monte Carlo |
 | `GravelHard` | gravel | Wales |
 | `GravelFine` | fine gravel | Greece |
+| `Concrete`, `Cobblestones` | concrete, cobblestones | |
+| `Sand`, `Rock`, `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland` | sand, rock, grass | |
+| `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden`, `DeepSnowLivigno`, `IceLivigno` | snow, ice | Sweden, Livigno |
 
 How the stock stages use them, and every other material in the game: [Surfaces](Surfaces).
 
