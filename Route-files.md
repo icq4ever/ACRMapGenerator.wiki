@@ -113,6 +113,15 @@ A first example from the web version (line `SS1 Maurines`, Lozère):
 All placemarks are within 1 m of the line. The line has 148 points (median spacing 24 m), with one 247 m straight
 segment: on a curving road, add points there so the line can't snap onto another road.
 
+The same file as the import reads it: the line snapped to OpenStreetMap roads and each placemark projected onto the
+route, with its distance from the line start. The timed section runs from `SS1 start` to `SS1 finish` and is coloured
+by surface ("from here on"); the run-up before the start (with a hairpin) and the run-out to the stop are dashed.
+
+![SS1 Maurines as the import reads it: route on OpenStreetMap roads, placemarks with their distances, surface stretches](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported.jpg)
+
+*Imagery © IGN – BD ORTHO (Etalab 2.0). Roads © OpenStreetMap contributors (ODbL). North up. Distances are along
+the snapped route, so they differ by a few metres from the table above (measured along the drawn line).*
+
 ## Checks
 
 The import stops with an error when:
