@@ -86,11 +86,13 @@ own physical materials:
 | `TarmacSmooth` | tarmac | Alsace, Monte Carlo |
 | `GravelHard` | gravel | Wales |
 | `GravelFine` | fine gravel | Greece |
-| `Concrete`, `Cobblestones` | concrete, cobblestones | |
-| `Sand`, `Rock`, `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland` | sand, rock, grass | |
+| `Rock` | rock (a gravel-type surface) | |
 | `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden`, `DeepSnowLivigno`, `IceLivigno` | snow, ice | Sweden, Livigno |
+| `Concrete` | concrete: a kerb in the game, short stretches only | |
+| `Cobblestones` | cobblestones: experimental, looks unfinished | |
+| `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland`, `Sand` | grass, sand: not for a road (not a valid track) | |
 
-How the stock stages use them, and every other material in the game: [Surfaces](Surfaces).
+How the stock stages use them, their settings, and every other material in the game: [Surfaces](Surfaces).
 
 - Exactly these names, no short forms. `tarmac`, `gravel` or `loose` (the earlier rules) are ignored, with a warning
   that says what to write instead.

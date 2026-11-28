@@ -95,8 +95,9 @@ id = "lozere_maurines"
   finds the road there.
 - **Surfaces:** `route.surface` is the surface at the line start. Each `[[route.surfaces]]` point changes it
   "from here on". Names are the game's, 16 of them: `TarmacSmooth` (tarmac, like Alsace), `GravelHard` (gravel, like
-  Wales), `GravelFine` (fine gravel, like Greece), and `Concrete`, `Cobblestones`, `Sand`, `Rock`, the grasses, the
-  Swedish and Livigno snows and ice. See [Surfaces](Surfaces).
+  Wales), `GravelFine` (fine gravel, like Greece), `Rock`, the Swedish and Livigno snows and ice, and `Concrete`,
+  `Cobblestones`, `Sand` and the grasses. Not all suit a road: `Concrete` is a kerb in the game, `Cobblestones`
+  looks unfinished, grass and sand are not a valid track. See [Surfaces](Surfaces).
 - **Timing:** start, two splits (or none: then at 1/3 and 2/3), finish, stop. All optional, all points on the
   road. The build moves the start forward to the first straight, level spot, because the game's start procedure
   does not trigger on a bend.

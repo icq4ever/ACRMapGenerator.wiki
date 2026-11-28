@@ -12,25 +12,65 @@ from the game; these are names and counts.
 A stage file (and a route file's surface placemarks) can use every surface a road can be made of: 16 of the
 game's surface materials, written without the `PM_Surface` prefix. Not offered: `Kerb`, `Metal`, `Special`.
 
-| Stage file | Menu category | Co-driver call | Used by the stock stages |
-|---|---|---|---|
-| `TarmacSmooth` | Tarmac | `OnAsphalt` | Alsace (Munster, Saverne), Monte Carlo (Bollène, Sisteron), the tarmac stretch of Greece Elatia |
-| `GravelHard` | Gravel | `OnGravel` | **Wales** (Hafren North, Hafren South) |
-| `GravelFine` | Gravel | `OnGravel` | **Greece** (Elatia, Loutraki) |
-| `Concrete` | Tarmac | `OnConcrete` | none as a road |
-| `Cobblestones` | Tarmac | `OnAsphalt` | none as a road |
-| `Sand` | Gravel | `OnGravel` | none as a road |
-| `Rock` | Gravel | `OnGravel` | off the road (Greece Loutraki) |
-| `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland` | Gravel | `OnGravel` | off the road (verges, fields) |
-| `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden` | Snow | `OnSnow` | Sweden (Fredriksberg) |
-| `DeepSnowLivigno` | Snow | `OnSnow` | Livigno |
-| `IceLivigno` | Snow | `OnIce` | Livigno |
+| Stage file | Menu category | Co-driver call | Used by the stock stages | For a road |
+|---|---|---|---|---|
+| `TarmacSmooth` | Tarmac | `OnAsphalt` | Alsace (Munster, Saverne), Monte Carlo (Bollène, Sisteron), the tarmac stretch of Greece Elatia | yes |
+| `GravelHard` | Gravel | `OnGravel` | **Wales** (Hafren North, Hafren South) | yes |
+| `GravelFine` | Gravel | `OnGravel` | **Greece** (Elatia, Loutraki) | yes |
+| `Rock` | Gravel | `OnGravel` | off the road (Greece Loutraki) | yes, a gravel-type surface |
+| `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden` | Snow | `OnSnow` | Sweden (Fredriksberg) | yes |
+| `DeepSnowLivigno` | Snow | `OnSnow` | Livigno | yes |
+| `IceLivigno` | Snow | `OnIce` | Livigno | yes |
+| `Concrete` | Tarmac | `OnConcrete` | none | short stretches only: a kerb in the game |
+| `Cobblestones` | Tarmac | `OnAsphalt` | none | experimental: looks unfinished |
+| `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland` | Gravel | `OnGravel` | off the road (verges, fields) | no: not a valid track |
+| `Sand` | Gravel | `OnGravel` | none | no: not a valid track |
 
-The co-driver call is the one ACRMG will use for a surface change (not yet; see below).
+The co-driver call is the one ACRMG will use for a surface change (not yet; see below). "For a road" comes from
+the material settings below.
 
 To choose: a road like the Welsh forest stages → `GravelHard`; like the Greek stages → `GravelFine`; tarmac →
-`TarmacSmooth`; a snow road → one of the Swedish snows. The two gravels share one grip curve in the game files (`FC_HardFineGravelGripDebrisCurve`; tarmac has
-`FC_TarmacGripDebrisCurve`), so they differ in the other material settings, not in a separate grip curve.
+`TarmacSmooth`; a snow road → one of the Swedish snows.
+
+## Material settings
+
+Each `PM_Surface…` holds the settings the game's tyre model reads (`KunosPhysicalProperties`). Read from the game
+files with a usmap for build 26756580; a setting not listed is left at the game's default for that setting (shown
+as "default"; the default values themselves are not in these files).
+
+| Surface | Surface type | Friction dry / wet / snow | Optimal sliding speed dry | Rolling resistance dry | Other |
+|---|---|---|---|---|---|
+| `TarmacSmooth` | default | default / 0.95 / 0.70 | 1.0 | default | dirt: asphalt |
+| `GravelHard` | `ST_HARD_FINE_GRAVEL` | 0.77 / 0.74 / 0.70 | 7.5 | 0.004 | ruts, density 1600, dirt: gravel |
+| `GravelFine` | `ST_HARD_FINE_GRAVEL` | 0.74 / 0.71 / 0.67 | 5.0 | 0.005 | ruts (no sinusoid), density 1400, dirt: gravel |
+| `Rock` | `ST_HARD_FINE_GRAVEL` | 0.85 / 0.80 / 0.65 | 1.0 | default | dirt: wall |
+| `Grass` | `ST_GRASS` | 0.85 / 0.82 / 0.77 | 5.0 | 0.003 | **not a valid track**, tyre wear 0.8 |
+| `GrassGreece` / `GrassWales` / `GrassFinland` | `ST_GRASS` | 0.69 / 0.72 / 0.74 dry | 5.0 / 7.5 / 5.0 | 0.003 | **not a valid track**, tyre wear 0.8 |
+| `Sand` | `ST_SAND` | default | default | default | **not a valid track**, tyre wear 1.5, vibration |
+| `SnowSweden` | `ST_SNOW` | 0.45 / 0.43 / 0.42 | 0.5 | 0.003 | ruts, stud bonus 0.25 |
+| `DeepSnowSweden` | `ST_SNOW` | 0.40 | 0.5 | 0.003 | deep: bulldozing height 0.025 |
+| `SnowBankSweden` | `ST_SNOW` | 0.43 / 0.41 / 0.40 | 0.5 | 0.003 | |
+| `DeepSnowLivigno` | `ST_SNOW` | 0.30 | 0.5 | 0.003 | deep: bulldozing height 0.025 |
+| `IceLivigno` | `ST_SNOW` | 0.35 / 0.33 / 0.32 | 0.5 | 0.003 | ruts, stud bonus 0.25 |
+| `Concrete` | `ST_KERB` | default | default | default | the same as `Kerb`: vibration length 2 m, tyre wear 2.0, dirt: kerb |
+| `Cobblestones` | `ST_SNOW` | default | default | default | only a bumpier surface (0.02 m over 10 m, tarmac: 0.002 m over 3.5 m) and snow dirt |
+| `Kerb`, `Metal` | `ST_KERB` | default | default | default | tyre wear 2.0 |
+| `Special` | `ST_KERB` | default | default | default | tyre wear 0 |
+
+What follows from it:
+
+- **The two gravels differ in the numbers, not in name only.** `GravelHard` grips a little more (0.77 against
+  0.74), is denser and slides best at a higher speed (7.5 against 5.0); `GravelFine` rolls heavier and its ruts
+  have no sinusoid.
+- **`Concrete` is a kerb.** Same settings as `PM_SurfaceKerb`. Fine for a short slab or a bridge, odd over a long
+  stretch.
+- **`Cobblestones` looks unfinished.** Snow surface type, snow dirt, only the bumpiness set. Not used by any stock
+  stage.
+- **Grass and sand are "not a valid track"** (`bIsValidTrack = False`), most likely the game's off-track check, so
+  they are not for a road.
+- **Grip curves:** `FC_HardFineGravelGripDebrisCurve` (both gravels) and `FC_TarmacGripDebrisCurve` are float
+  curves with the same five keys (0.86 → 0, 0.90 → 0.3, 0.95 → 0.6, 0.98 → 0.9, 1.0 → 1.0), so tarmac and gravel
+  do not differ there either; the settings above make the difference.
 
 ## Stock stages
 
