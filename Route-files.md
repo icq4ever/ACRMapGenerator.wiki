@@ -108,8 +108,8 @@ driving direction.
 
 ## Example
 
-The stage SS1 Maurines (Lozère), drawn in Google Earth (web) in its folder (here the placemarks still carry the
-stage code `SS1 `, which works too):
+The stage SS1 Maurines (Lozère), drawn in Google Earth (web): the folder `SS1 Maurines` holds the line `route` and
+the placemarks, with plain names; the next stage goes into its own folder (`SS2` below):
 
 [![Google Earth (web): folder SS1 Maurines with the line "route" and its placemarks](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-google-earth.jpg)](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-google-earth.jpg)
 
