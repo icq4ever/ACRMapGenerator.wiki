@@ -1,0 +1,147 @@
+# Route files (KML, GPX)
+
+> **Planned, not implemented yet.** This page is the draft spec for importing a stage route from a KML/KMZ or GPX
+> file. Today a stage is written by hand in `stages/<id>.toml` (road refs and waypoints, see
+> [`stages/_template.toml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/stages/_template.toml)).
+> Feedback on the rules below is welcome.
+
+A route file says **which roads** a stage uses and where the timing points are. It is only a hint: the line is
+snapped to OpenStreetMap roads, and the road itself is still measured from LiDAR. The import writes a normal
+`stages/<id>.toml`, which you can edit afterwards. From then on the TOML file is the source of truth.
+
+```
+route file (KML/GPX) ──► import ──► stages/<id>.toml ──► build ──► Stage IR ──► builder ──► ACR stage
+```
+
+## Drawing a route
+
+Any tool that exports KML or GPX works, for example:
+
+- **Google Earth (web):** draw a path, add placemarks, then *File → Export as KML file*.
+- **Google My Maps:** draw a line, add markers, then export the layer as KML/KMZ.
+- **Route planners on OpenStreetMap** (e.g. gpx.studio): the line already follows OSM roads, which makes snapping
+  easy. Tracks that are not in OSM can't be routed there.
+
+How to draw:
+
+- **One line per stage**, drawn **in driving order**: the order of the points is the driving direction.
+- Don't draw a polygon (closed shape).
+- The points don't have to be exact. Put a point at every junction and at big corners (hairpins), so the line can't
+  cut across to another road.
+- **Start the line 100–200 m before the start line** and **end it past the stop point**. The line's first point is
+  where the road begins in the game; nobody spawns there.
+- A file can hold **several stages**, so a whole rally can be drawn and viewed in one project. See
+  [Several stages in one file](#several-stages-in-one-file).
+
+## Placemark names
+
+Names are not case sensitive. Leading and trailing spaces are ignored. Descriptions are ignored.
+
+### Timing points
+
+| Name | Also | Meaning | If missing |
+|---|---|---|---|
+| `Start` | `SS` | Start line (start marshal). The game places the car's waiting spot and the start marshal just before it. | 80 m after the line's first point |
+| `Split` | | Split time. Give none or two. | at 1/3 and 2/3 of the stage |
+| `Finish` | `FF` | Flying finish: timing stops here. | 150 m before the line's last point |
+| `Stop` | `Stop control` | Stop control (stop marshal): where the car is stopped after the finish. | the game's default distance after the finish |
+
+### Road surface
+
+A surface placemark means "**from here on**", until the next surface placemark or the end.
+
+| Name | Also | Surface |
+|---|---|---|
+| `tarmac` | `asphalt` | tarmac |
+| `gravel` | | hard gravel |
+| `loose` | `gravel_loose` | loose gravel |
+
+- A timing point and a surface can share one name, e.g. `Start gravel`.
+- Without a surface placemark at the start, the stage starts on the surface given with `--surface` (default:
+  `gravel`).
+- In the TOML file, the longest surface becomes `stage.surface` and the others become `[[route.surfaces]]`.
+
+### Anything else
+
+Placemarks with other names are ignored, so you can keep notes on the map (village names, landmarks).
+
+## Several stages in one file
+
+Every line is a stage (or a liaison you can leave out). Import one with `--pick <line name>`, or all of them with
+`--all`. A placemark belongs to a line by the first rule that applies:
+
+1. **Folder.** The placemark is in the same KML folder as exactly one line (Google My Maps layers are folders).
+2. **Prefix.** The first word of the line's name is the stage code, and the placemark name starts with it:
+   line `SS1 Maurines`, placemarks `SS1 start`, `SS1 loose`, `SS1 finish`.
+3. **Distance.** Without a folder or prefix, the placemark belongs to the line within 30 m of it. If two or more
+   lines are that close (stages sharing a road, a reverse stage), the import stops and asks for a prefix.
+
+A file with one line and no prefixes (the simple case) needs none of this. In a file with several stages, give
+**every** placemark its prefix (`SS1 split`, `SS1 tarmac` too): adding another stage later can make an unprefixed
+placemark ambiguous.
+
+## What the exported file looks like
+
+Google Earth (web) exports the whole project as one KML file:
+
+- one `Document` with all placemarks side by side, **no folders**;
+- the line as a `LineString`, the markers as `Point`s, names exactly as typed;
+- coordinates as longitude, latitude in degrees (WGS84). Lines have altitude 0, points carry the ground elevation.
+  Both altitudes are ignored: heights come from LiDAR;
+- descriptions as HTML, and Google styles and extensions (`gx:CascadingStyle`, `ex:extension`). All ignored.
+
+A first example from the web version (line `SS1 Maurines`, Lozère):
+
+| Along the line | Placemark | |
+|---|---|---|
+| 0 m | `SS1 loose` | line start |
+| 143 m | `SS1 start` | 143 m of run-up |
+| 1,165 m | `SS1 tarmac` | |
+| 1,729 m | `SS1 split` | 36 % of the timed length |
+| 3,629 m | `SS1 split` | 79 % |
+| 4,552 m | `SS1 finish` | timed length 4.41 km |
+| 4,680 m | `SS1 stop` | 128 m after the finish |
+| 4,754 m | line end | 74 m after the stop |
+
+All placemarks are within 1 m of the line. The line has 148 points (median spacing 24 m), with one 247 m straight
+segment: on a curving road, add points there so the line can't snap onto another road.
+
+## Checks
+
+The import stops with an error when:
+
+- a timing or surface placemark is more than **30 m** from the route;
+- the order is not: line start < `Start` < `Split` < `Split` < `Finish` < `Stop` < line end;
+- there is less than **80 m** of road before `Start`, or less than **15 m** after `Stop`
+  (150 m after `Finish` when there is no `Stop`);
+- `Start`, `Finish` or `Stop` appears more than once for one stage, or a stage has exactly one `Split`;
+- a placemark can't be assigned to one line (see [Several stages in one file](#several-stages-in-one-file)).
+
+It warns when:
+
+- a surface stretch is shorter than 50 m;
+- `Start` is in a bend. The game's start procedure needs about 30 m of straight, level (< 5 %) and wide (≥ 5 m)
+  road, so the start line is moved forward to the first such spot. This changes the timed length.
+
+Placemarks are projected onto the snapped route, so their order in the file does not matter.
+
+## How the game uses these points
+
+The builder places the game's start and finish actors relative to these points:
+
+| Route file | In the game |
+|---|---|
+| line start | road begins (run-up) |
+| `Start` | car waiting spot, start trigger and start marshal just before it; timing starts on the line |
+| `Split` × 2 | split times |
+| `Finish` | timing stops |
+| `Stop` | stop zone and stop marshal; the post-race camera |
+| line end | road ends |
+
+## Open questions
+
+- Accept French names too (`Départ`, `Arrivée`, `terre`, `asphalte`)?
+- With exactly one `Split`, fail (current draft) or add the second one automatically?
+- The 30 m and 50 m limits are first guesses and will be tuned on real files.
+
+See also [What is a Stage IR?](What-is-a-Stage-IR) and [EA WRC fan maps](EA-WRC-fan-maps) (fan-made route maps).
