@@ -71,18 +71,40 @@ so the builder only accepts registered ones.
 
 ## Co-driver calls for surface changes
 
-The pace-note tokens include `OnAsphalt`, `OnGravel`, `OnConcrete` and `OnLooseGravel`. Greece Elatia (full,
-forwards) uses `OnAsphalt` and `OnGravel`:
+Surface calls are pace-note tokens of the category `RoadDetails` (table `DT_PacenoteTokens_EA`). Each surface has a
+plain token and an "on" token:
 
-| Spline distance | Tokens | Heard as |
-|---|---|---|
-| 237 m | `Right4 OnGravel` | the first call names the starting surface |
-| 9,531 m | `Left4 Short` (linked to the next) | "4 left" |
-| 9,609 m | `Dist170 OnAsphalt` | "170, on asphalt": tarmac 170 m ahead |
-| 10,706 m | `Right3 OnGravel` | gravel again from this corner |
+| Surface | Plain | "On …" | Used by stock stages |
+|---|---|---|---|
+| Asphalt | `Asphalt` | `OnAsphalt` | Greece Elatia |
+| Gravel | `Gravel` | `OnGravel` | Greece Elatia |
+| Loose gravel | `LoseGravel` (sic) | `OnLooseGravel` | none |
+| Concrete | `Concrete` | `OnConcrete` | none |
+| Snow | `Snow` | `OnSnow` | none |
+| Ice | `Ice` | `OnIce` | none |
+| Snow and ice | `SnowAndIce` | `OnSnowAndIce` | none |
+| Wet | `Wet` | | none |
+| Mud | `Mud` | | none |
+
+Of all 58 stock pace-note tables (every stage, full and cut versions, both directions), only **Greece Elatia** calls
+surfaces, and only with `OnAsphalt` and `OnGravel`. Its gravel is `GravelFine` as a material and is called
+`OnGravel`, so "loose gravel" is not simply the call for `GravelFine`. The Swedish snow stages have no surface calls.
+
+Elatia, full stage:
+
+| Direction | Spline distance | Tokens | Heard as |
+|---|---|---|---|
+| forwards | 237 m | `Right4 OnGravel` | the first call names the starting surface |
+| forwards | 9,531 m | `Left4 Short` (linked to the next) | "4 left" |
+| forwards | 9,609 m | `Dist170 OnAsphalt` | "170, on asphalt": tarmac 170 m ahead |
+| forwards | 10,706 m | `Right3 OnGravel` | gravel again from this corner |
+| reverse | 1,430 m | `Left3 OnAsphalt` | the reverse stage starts on the tarmac stretch |
+| reverse | 2,405 m | `Dist200 OnGravel` | gravel 200 m ahead |
+| reverse | 12,052 m | `SlowDown OnAsphalt And StopAtMarshals` | after the finish, onto tarmac to the stop |
 
 So the surface token goes on the call just before the change: on a distance call it means "after that distance", on
-a corner "from this corner". ACRMG does not call surface changes yet; it will add them from the stage file's surface
-changes.
+a corner "from this corner"; the first call can name the starting surface. ACRMG does not call surface changes yet.
+The plan is to add them from the stage file's surface changes the same way: `TarmacSmooth` → `OnAsphalt`,
+`GravelHard` and `GravelFine` → `OnGravel` (as Elatia does).
 
 See also [Route files](Route-files) (surface placemarks) and [Stage file](Stage-file).
