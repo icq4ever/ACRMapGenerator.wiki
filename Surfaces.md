@@ -17,14 +17,18 @@ game's surface materials, written without the `PM_Surface` prefix. Not offered: 
 | `TarmacSmooth` | Tarmac | `OnAsphalt` | Alsace (Munster, Saverne), Monte Carlo (Bollène, Sisteron), the tarmac stretch of Greece Elatia | yes |
 | `GravelHard` | Gravel | `OnGravel` | **Wales** (Hafren North, Hafren South) | yes |
 | `GravelFine` | Gravel | `OnGravel` | **Greece** (Elatia, Loutraki) | yes |
-| `Rock` | Gravel | `OnGravel` | off the road (Greece Loutraki) | yes, a gravel-type surface |
-| `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden` | Snow | `OnSnow` | Sweden (Fredriksberg) | yes |
-| `DeepSnowLivigno` | Snow | `OnSnow` | Livigno | yes |
-| `IceLivigno` | Snow | `OnIce` | Livigno | yes |
-| `Concrete` | Tarmac | `OnConcrete` | none | short stretches only: a kerb in the game |
-| `Cobblestones` | Tarmac | `OnAsphalt` | none | experimental: looks unfinished |
+| `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden` | Snow | `OnSnow` | **Sweden** (Vargåsen, Fredriksberg) | yes |
+| `DeepSnowLivigno` | Snow | `OnSnow` | the Livigno ice driving school | yes |
+| `IceLivigno` | Snow | `OnIce` | the Livigno ice driving school | yes |
+| `Rock` | Gravel | `OnGravel` | loose rocks beside the road (Greece Loutraki), not the road | untested, a gravel-type surface |
+| `Concrete` | Tarmac | `OnConcrete` | roadside kerbs, gutters and walls (Alsace, Monte Carlo), not the road | short stretches only: a kerb in the game |
+| `Cobblestones` | Tarmac | `OnAsphalt` | one 5 × 5 m object (Alsace Saverne), not the road | experimental: looks unfinished |
 | `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland` | Gravel | `OnGravel` | off the road (verges, fields) | no: not a valid track |
-| `Sand` | Gravel | `OnGravel` | none | no: not a valid track |
+| `Sand` | Gravel | `OnGravel` | nowhere | no: not a valid track |
+
+**In short:** the roads of the stock stages are made of `TarmacSmooth`, `GravelHard`, `GravelFine`, the three
+Swedish snows and (at the Livigno ice school) `DeepSnowLivigno` and `IceLivigno`. Nothing else is driven on as a
+road anywhere in the game.
 
 The co-driver call is the one ACRMG will use for a surface change (not yet; see below). "For a road" comes from
 the material settings below.
@@ -74,26 +78,36 @@ What follows from it:
 
 ## Stock stages
 
-Share of each surface material in a stage's collision mesh (triangles, the whole mesh, so the terrain beside the
-road is included: the grass is mostly off the road):
+Every stage in the game (version 0.7: ten rally stages and the Livigno ice driving school). Share of each surface
+material in a stage's track meshes, by triangles; the terrain beside the road is included, so the grass is mostly
+off the road:
 
 | Stage | Surface materials |
 |---|---|
 | Wales — Hafren North | GravelHard 47 %, GrassWales 53 % |
-| Wales — Hafren South | GravelHard 42 %, GravelFine 2 %, GrassWales 56 % |
-| Greece — Elatia | GravelFine 76 %, TarmacSmooth 3 %, GrassGreece 21 % |
-| Greece — Loutraki | GravelFine 53 %, Rock 32 %, GrassGreece 14 % |
+| Wales — Hafren South | GrassWales 57 %, GravelHard 42 % |
+| Greece — Elatia | GravelFine 74 %, GrassGreece 22 %, TarmacSmooth 3 % |
+| Greece — Loutraki | GravelFine 76 %, GrassGreece 24 % |
 | Alsace — Munster | TarmacSmooth 40 %, Grass 60 % |
 | Alsace — Saverne | TarmacSmooth 33 %, GravelFine 1 %, Grass 66 % |
 | Monte Carlo — Bollène | TarmacSmooth 39 %, GravelFine 60 % |
 | Monte Carlo — Sisteron | TarmacSmooth 32 %, GravelFine 2 %, Grass 65 % |
-| Sweden — Fredriksberg | SnowBankSweden 43 %, DeepSnowSweden 33 %, SnowSweden 23 % |
-| Sweden — Vargåsen | not read yet |
+| Sweden — Fredriksberg | SnowBankSweden 47 %, DeepSnowSweden 27 %, SnowSweden 25 % |
+| Sweden — Vargåsen | SnowBankSweden 46 %, SnowSweden 28 %, DeepSnowSweden 26 % |
+| Livigno — ice driving school | DeepSnowLivigno 45 %, IceLivigno 41 %, TarmacSmooth 14 % |
 
-Not used as a surface by any stock stage: `Concrete`, `Cobblestones`, `Sand`, `Metal`, `Kerb`, `Special`. Greece
-Elatia's tarmac stretch is `TarmacSmooth`, not `Concrete`. A road-only reading (the material under the stage's
-centre line, with the km where it changes) is planned, so the gravel / tarmac split of the road itself can be given
-apart from the terrain.
+These are the stages' track meshes (the road and the ground along it). Everything else in the collision is
+separate objects:
+
+| Material | Where, besides the track meshes |
+|---|---|
+| `Concrete` | roadside objects in Alsace (Munster 1, Saverne 16) and Monte Carlo (Bollène 64, Sisteron 21): thin strips flush with the road edge (kerbs, gutters, culverts, up to 280 m long but a few m² each) and walls and parapets; plus one 16 × 16 m patch in a Bollène track mesh. None is a road. |
+| `Cobblestones` | one 5 × 5 m flat object in Saverne, away from the road |
+| `Rock` | loose rocks (instanced foliage, about 1 m each) in Greece Loutraki |
+| `DeepSnowSweden` | snow-covered grass and foliage in Sweden |
+| `Sand`, `Kerb`, `Metal` | nowhere |
+
+Greece Elatia's tarmac stretch is `TarmacSmooth`, not `Concrete`.
 
 ## All materials
 
