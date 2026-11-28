@@ -58,7 +58,7 @@ code = "SS1"
 [route]
 roads = ["D 413", "D 13"]
 length_km = 4.41
-surface = "GravelFine"            # from the line start (placemark SS1 GravelFine)
+surface = "GravelFine"            # from the line start (placemark GravelFine)
 
 [[route.waypoints]]               # line start: where the road begins (run-up before the start)
 name = "line start (Chemin des Espagnols)"
@@ -70,7 +70,7 @@ name = "line end (Rue du Champ Grand)"
 lat = 44.8856526
 lon = 3.0831990
 
-[[route.surfaces]]                # tarmac from here on (placemark SS1 TarmacSmooth)
+[[route.surfaces]]                # tarmac from here on (placemark TarmacSmooth)
 surface = "TarmacSmooth"
 lat = 44.8660435
 lon = 3.0928984
@@ -90,8 +90,12 @@ id = "lozere_maurines"
 - **Route:** from the line start (where the road begins, 80 m or more before the start line) to the line end (15 m
   or more after the stop). Waypoints are OSM road nodes: the two ends and any junction where the route could go
   another way.
+- **No OSM road:** a waypoint with `link = "line"` is used where it is and reached by a straight line, for a
+  stretch OSM has no road for (the import writes these where the drawn line leaves the OSM roads). The LiDAR still
+  finds the road there.
 - **Surfaces:** `route.surface` is the surface at the line start. Each `[[route.surfaces]]` point changes it
-  "from here on". Names are the game's: `TarmacSmooth`, `GravelHard`, `GravelFine` (loose gravel).
+  "from here on". Names are the game's: `TarmacSmooth` (tarmac, like Alsace), `GravelHard` (hard-packed gravel, like
+  Greece), `GravelFine` (fine gravel, like Wales).
 - **Timing:** start, two splits (or none: then at 1/3 and 2/3), finish, stop. All optional, all points on the
   road. The build moves the start forward to the first straight, level spot, because the game's start procedure
   does not trigger on a bend.
