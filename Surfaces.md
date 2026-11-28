@@ -1,0 +1,88 @@
+# Surfaces (physical materials)
+
+What a car drives on in Assetto Corsa Rally is decided by the **physical material** of the collision mesh under
+its wheels, not by how the road looks. This page lists the materials in the game (version 0.7), which ones the stock
+stages use, and what to write in a stage file.
+
+Read from the game's files with the builder's `acr-ref` tool (game build 26756580, 2026-11-29). Nothing is copied
+from the game; these are names and counts.
+
+## In a stage file
+
+A stage file (and a route file's surface placemarks) uses three of them:
+
+| Stage file | ACR physical material | Menu category | Stock stages that use it for gravel / tarmac |
+|---|---|---|---|
+| `TarmacSmooth` | `PM_SurfaceTarmacSmooth` | Tarmac | Alsace (Munster, Saverne), Monte Carlo (Bollène, Sisteron), the tarmac stretch of Greece Elatia |
+| `GravelHard` | `PM_SurfaceGravelHard` | Gravel | **Wales** (Hafren North, Hafren South) |
+| `GravelFine` | `PM_SurfaceGravelFine` | Gravel | **Greece** (Elatia, Loutraki) |
+
+To choose: a road like the Welsh forest stages → `GravelHard`; like the Greek stages → `GravelFine`; tarmac →
+`TarmacSmooth`. The two gravels share one grip curve in the game files (`FC_HardFineGravelGripDebrisCurve`; tarmac has
+`FC_TarmacGripDebrisCurve`), so they differ in the other material settings, not in a separate grip curve.
+
+## Stock stages
+
+Share of each surface material in a stage's collision mesh (triangles, the whole mesh, so the terrain beside the
+road is included: the grass is mostly off the road):
+
+| Stage | Surface materials |
+|---|---|
+| Wales — Hafren North | GravelHard 47 %, GrassWales 53 % |
+| Wales — Hafren South | GravelHard 42 %, GravelFine 2 %, GrassWales 56 % |
+| Greece — Elatia | GravelFine 76 %, TarmacSmooth 3 %, GrassGreece 21 % |
+| Greece — Loutraki | GravelFine 53 %, Rock 32 %, GrassGreece 14 % |
+| Alsace — Munster | TarmacSmooth 40 %, Grass 60 % |
+| Alsace — Saverne | TarmacSmooth 33 %, GravelFine 1 %, Grass 66 % |
+| Monte Carlo — Bollène | TarmacSmooth 39 %, GravelFine 60 % |
+| Monte Carlo — Sisteron | TarmacSmooth 32 %, GravelFine 2 %, Grass 65 % |
+| Sweden — Fredriksberg | SnowBankSweden 43 %, DeepSnowSweden 33 %, SnowSweden 23 % |
+| Sweden — Vargåsen | not read yet |
+
+Not used as a surface by any stock stage: `Concrete`, `Cobblestones`, `Sand`, `Metal`, `Kerb`, `Special`. Greece
+Elatia's tarmac stretch is `TarmacSmooth`, not `Concrete`. A road-only reading (the material under the stage's
+centre line, with the km where it changes) is planned, so the gravel / tarmac split of the road itself can be given
+apart from the terrain.
+
+## All materials
+
+### Surfaces (22, all registered)
+
+| Group | Materials (`PM_Surface…`) |
+|---|---|
+| Tarmac | `TarmacSmooth`, `Concrete`, `Cobblestones` |
+| Gravel | `GravelHard`, `GravelFine` |
+| Ground | `Grass`, `GrassGreece`, `GrassWales`, `GrassFinland`, `Sand`, `Rock` |
+| Snow and ice | `SnowSweden`, `DeepSnowSweden`, `SnowBankSweden`, `DeepSnowLivigno`, `IceLivigno` |
+| Other | `Kerb`, `Metal`, `Special` |
+
+### Walls and objects (registered)
+
+`PM_GuardrailMetalHF`, `PM_GuardrailWoodHF`, `PM_DynamicHay`, and `PM_Wall…`: `Basic`, `Bush`, `Cardboard`, `Cloth`,
+`Concrete`, `HayBale`, `MetalBigObject`, `MetalGate`, `MetalGuardrail`, `MetalNet`, `MetalPlate`, `MetalPole`,
+`PlasticBarrier`, `PlasticCone`, `PlasticPole`, `Rock`, `Tire`, `Wood`, `WoodFence`, `WoodPole`, `WoodSolid`,
+`WoodTreeTrunks`.
+
+### Not registered
+
+`PM_Car`, `PM_Detachables`, `PM_Fallback`, `PM_WallSnow` exist as files but are not in the game's surface registry
+(`DA_PhysMaterialsMappingCommon`). A stage collider with a material that is not registered crashes the stage load,
+so the builder only accepts registered ones.
+
+## Co-driver calls for surface changes
+
+The pace-note tokens include `OnAsphalt`, `OnGravel`, `OnConcrete` and `OnLooseGravel`. Greece Elatia (full,
+forwards) uses `OnAsphalt` and `OnGravel`:
+
+| Spline distance | Tokens | Heard as |
+|---|---|---|
+| 237 m | `Right4 OnGravel` | the first call names the starting surface |
+| 9,531 m | `Left4 Short` (linked to the next) | "4 left" |
+| 9,609 m | `Dist170 OnAsphalt` | "170, on asphalt": tarmac 170 m ahead |
+| 10,706 m | `Right3 OnGravel` | gravel again from this corner |
+
+So the surface token goes on the call just before the change: on a distance call it means "after that distance", on
+a corner "from this corner". ACRMG does not call surface changes yet; it will add them from the stage file's surface
+changes.
+
+See also [Route files](Route-files) (surface placemarks) and [Stage file](Stage-file).

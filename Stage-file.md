@@ -94,8 +94,8 @@ id = "lozere_maurines"
   stretch OSM has no road for (the import writes these where the drawn line leaves the OSM roads). The LiDAR still
   finds the road there.
 - **Surfaces:** `route.surface` is the surface at the line start. Each `[[route.surfaces]]` point changes it
-  "from here on". Names are the game's: `TarmacSmooth` (tarmac, like Alsace), `GravelHard` (hard-packed gravel, like
-  Greece), `GravelFine` (fine gravel, like Wales).
+  "from here on". Names are the game's: `TarmacSmooth` (tarmac, like Alsace), `GravelHard` (gravel, like Wales),
+  `GravelFine` (fine gravel, like Greece). See [Surfaces](Surfaces).
 - **Timing:** start, two splits (or none: then at 1/3 and 2/3), finish, stop. All optional, all points on the
   road. The build moves the start forward to the first straight, level spot, because the game's start procedure
   does not trigger on a bend.

@@ -7,6 +7,7 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 
 - [What is a Stage IR?](What-is-a-Stage-IR): what ACRMG produces, what is in it and what is not
 - [Stage file (TOML)](Stage-file): the stage file format (`acrmg/stage`), modelled on the game's own tables, and why it replaced the rally-maps.com-based one
+- [Surfaces](Surfaces): the game's physical materials, which ones the stock stages use (Wales = GravelHard, Greece = GravelFine), and the co-driver's surface calls
 - [Route files (KML, GPX)](Route-files): drawing stages in Google Earth (one file = one location, one folder = one stage) and importing them (`import-route --all`), and the placemark names it reads
 - [Pace notes](Pace-notes): how the co-driver calls are computed from the road and turned into game calls, and what is not generated yet
 - [Open data by country](Open-data-by-country): terrain, tree and imagery data each country publishes, licences, and whether ACRMG can use them

@@ -83,9 +83,11 @@ own physical materials:
 
 | Name | Surface | Like the stock stages of |
 |---|---|---|
-| `TarmacSmooth` | tarmac | Alsace |
-| `GravelHard` | hard-packed gravel | Greece |
-| `GravelFine` | fine gravel | Wales |
+| `TarmacSmooth` | tarmac | Alsace, Monte Carlo |
+| `GravelHard` | gravel | Wales |
+| `GravelFine` | fine gravel | Greece |
+
+How the stock stages use them, and every other material in the game: [Surfaces](Surfaces).
 
 - Exactly these names, no short forms. `tarmac`, `gravel` or `loose` (the earlier rules) are ignored, with a warning
   that says what to write instead.
