@@ -45,9 +45,9 @@ spaces are ignored. Descriptions are ignored.
 
 | Name | Also | Meaning | If missing |
 |---|---|---|---|
-| `Start` | `SS`, `Départ` | Start line (start marshal). The game places the car's waiting spot and the start marshal just before it. | 80 m after the line's first point |
+| `Start` | `SS` | Start line (start marshal). The game places the car's waiting spot and the start marshal just before it. | 80 m after the line's first point |
 | `Split` | | Split time. Give none or two. | at 1/3 and 2/3 of the stage |
-| `Finish` | `FF`, `Arrivée` | Flying finish: timing stops here. | 150 m before the line's last point |
+| `Finish` | `FF` | Flying finish: timing stops here. | 150 m before the line's last point |
 | `Stop` | `Stop control` | Stop control (stop marshal): where the car is stopped after the finish. | the game's default distance after the finish |
 
 ### Road surface
@@ -167,7 +167,6 @@ The builder places the game's start and finish actors relative to these points:
 
 ## Open questions
 
-- More French names (`terre`, `asphalte`)? `Départ` and `Arrivée` are accepted.
 - The 30 m and 50 m limits are first guesses and will be tuned on real files.
 
 Decided: exactly one `Split` is an error (the game has three sectors, so give none or two).
