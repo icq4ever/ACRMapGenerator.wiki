@@ -7,12 +7,12 @@ else (the road surface itself, its width and height, the terrain) is measured fr
 The full reference is [docs/stage-format.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md)
 in the repository; it is the one kept in step with the code. This page is the overview.
 
-## Why our own format
+## Why its own format
 
 The first stage files followed the stage pages of rally-maps.com (event, stage name, length, distance markers),
-and the plan was to import a stage from there. rally-maps.com blocks automated access, and we wrote to its
-administrators to ask about using their data; we have had no answer. So we stopped building on it. The stage
-file is now **our own format, `acrmg/stage` version 1**, modelled on **Assetto Corsa Rally's** own tables rather
+and the plan was to import a stage from there. rally-maps.com blocks automated access, and I wrote to its
+administrators to ask about using their data; I have had no answer. So I stopped building on it. The stage
+file is now **ACRMG's own format, `acrmg/stage` version 1**, modelled on **Assetto Corsa Rally's** own tables rather
 than on any website. rally-maps.com pages can still go in `[[links]]` as a reference, like any other page.
 
 Files in the earlier format (`schema = "acr-map-generator/stage"`) are refused with a pointer to the conversion
