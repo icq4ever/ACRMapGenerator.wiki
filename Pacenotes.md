@@ -1,4 +1,4 @@
-# Pace notes
+# Pacenotes
 
 How ACRMG makes the co-driver calls for a stage, and how they reach the game. The calls are computed from the road geometry only: nobody drives the stage or writes notes by hand.
 
