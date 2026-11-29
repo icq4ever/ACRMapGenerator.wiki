@@ -45,6 +45,12 @@ Any tool that exports KML, KMZ, GPX or GeoJSON works. We recommend:
 
 The import only takes the roads and the positions from the file; the road shape comes from OpenStreetMap and LiDAR.
 
+**Or draw them in ACRMG's own app** (in development, see [App (GUI)](App)): stages drawn right on the map, each
+leg following the OpenStreetMap roads between your clicks, then the start, splits, finish, stop and surfaces put on
+the same map, over OpenStreetMap or IGN aerial imagery. It saves the route file as KML (working on the development
+branch) and is planned to export GPX too. Files from Google Earth, My Maps or uMap open in it as well, and keep
+their folders, styles and notes when saved.
+
 How to draw:
 
 - **Name the project after the location**, e.g. `Lozère`: it becomes the location in the game's menu.
