@@ -1,0 +1,79 @@
+# App (GUI)
+
+> **In development** on the [`feature/gui`](https://github.com/icq4ever/ACRMapGenerator/tree/feature/gui) branch, not
+> in a release yet. The plan: [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/feature/gui/docs/roadmap.md).
+
+One desktop app that takes a stage from a route on a map to the game, in five steps. The stage list on the left
+stays the same in every step; the top line switches steps (Ctrl+1–5); the line under it holds the step's tools; the
+status bar at the bottom says what the app is doing.
+
+```
+(1) Route ── (2) Build ── (3) Pacenotes ── (4) Menu ── (5) Install
+```
+
+| Step | What it does | State |
+|---|---|---|
+| **1. Route** | Open a route file or draw stages, set timing points and surfaces, check, save | working |
+| **2. Build** | LiDAR terrain and centre line per stage, with progress; width, slope and the real start on the map | next |
+| **3. Pacenotes** | The co-driver's calls on the map, from the LiDAR centre line; your own calls added | planned |
+| **4. Menu** | Location logo and tile, stage artwork, descriptions, credits | planned |
+| **5. Install** | Build the ACR mod with the builder and install it | planned |
+
+Run it from a clone of the repository (a Windows download comes later):
+
+```
+git checkout feature/gui
+uv run --extra gui acr-map-generator-gui [route file]
+```
+
+## The route file is the location
+
+| Route file (KML) | In the app and the game |
+|---|---|
+| document name | the location (menu name; its id and every stage file id come from it) |
+| document description | the location's description |
+| document author (`atom:author`) | made by: a name or nickname, optionally an email and a website |
+| a folder | a stage: its name is the stage code (`SS1`), its description the place (`Maurines`) |
+| the line in the folder | the stage's route |
+| placemarks in the folder | `start`, `split`, `finish`, `stop`, surfaces (see [Route files](Route-files)) |
+
+`SS1 Maurines` as one folder name still works. The app writes back only what changed: folders, styles and notes
+made in Google Earth stay. **Save** writes into the open file (the first time, the file as it was is kept as
+`.bak`); **Save as** writes a new file.
+
+## Step 1: Route
+
+**On opening:** every stage on the map (in one colour, or each in its file colour), matched to OpenStreetMap roads in
+the background. Click a stage (on the map or in the list) for its route coloured by surface, its timing points, the
+surfaces, warnings and the stage file.
+
+**Surfaces:** with surface placemarks, they decide. Without, OSM decides: the road's `surface` tag, else its type
+(tracks and paths are gravel, other roads tarmac). OSM's changes show as faint tags; "Add as placemarks" turns them
+all into placemarks, or click one while editing.
+
+**Editing**
+
+| Key | |
+|---|---|
+| **E** | placemarks: drag to move, click to change its kind, right-click to delete, click the map to add one |
+| **L** | the line: drag a point, drag a faint middle point to add one, right-click to delete; click the map away from the line to extend it from the nearer end along the roads |
+| **N** | a new stage: its code and place, then click points; each leg follows the roads (**F**: straight lines), right-click or Backspace takes a point back, Enter or a double-click finishes |
+| double-click a stage, **F2** | rename (the stage code) |
+| click the location | its name, description and author |
+| **Ctrl+Z**, **Ctrl+S** | undo, save |
+
+**Looking**
+
+| Key | |
+|---|---|
+| **B** | background: OpenStreetMap, IGN aerial, IGN infrared (France) |
+| **R**, **M** | route lines, placemarks on / off |
+| hold **Space** | hide everything drawn, to compare with the aerial |
+| **D** | tape measure: snaps to the selected route and gives the distance along it |
+
+A warning with a ⌖ shows its stretch of road on the map when clicked.
+
+Roads come from the public Overpass servers (when one does not answer, the next is tried) and are kept for 7 days,
+so opening the same file again is instant.
+
+See also: [Route files](Route-files), [Stage file](Stage-file), [Surfaces](Surfaces), [Pace notes](Pace-notes).
