@@ -11,6 +11,11 @@ status bar at the bottom says what the app is doing.
 (1) Route ── (2) Build ── (3) Pacenotes ── (4) Menu ── (5) Install
 ```
 
+**Why use it for the route:** lines snap to the roads as you draw; start, splits, finish, stop and surfaces are
+ready-made buttons; surfaces are suggested from OpenStreetMap's road data; you correct them over aerial imagery;
+every change is checked at once; the result goes back into your KML and the stage files. A line drawn in Google Earth
+only needs the marks put on. See [Route files](Route-files#finishing-in-the-app).
+
 | Step | What it does | State |
 |---|---|---|
 | **1. Route** | Open a route file or draw stages, set timing points and surfaces, check, save | working |

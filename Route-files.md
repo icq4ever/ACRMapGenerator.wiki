@@ -34,10 +34,16 @@ holds a whole rally or region, which makes it easy to share.
 
 ## Drawing a route
 
-Any tool that exports KML, KMZ, GPX or GeoJSON works. We recommend:
+**Draw anywhere, finish in the app.** Draw the stages' lines in any map tool, then put the timing points and the
+surfaces on them in ACRMG's app, over aerial imagery. The app is in development ([App (GUI)](App)); until it is
+released, the placemarks can be drawn in the same tools as the lines (names below).
 
-- **Google Earth (web)** (recommended): one folder per stage with the line and the placemarks in it, then
-  *File → Export as KML file*. The clearest interface: folders, and placemark names shown on the map.
+### Drawing the lines
+
+Any tool that exports KML, KMZ, GPX or GeoJSON works:
+
+- **Google Earth (web)** (recommended): one folder per stage with the line in it, then *File → Export as KML file*.
+  The clearest interface: folders, and placemark names shown on the map.
 - **Google My Maps:** one layer per stage (layers export as folders), then export as KML/KMZ.
 - **uMap** ([umap.openstreetmap.fr](https://umap.openstreetmap.fr), on OpenStreetMap): if you prefer an
   OpenStreetMap-based tool. Turn on labels so the marker names show; it can import a GPX and exports KML / GPX /
@@ -45,11 +51,25 @@ Any tool that exports KML, KMZ, GPX or GeoJSON works. We recommend:
 
 The import only takes the roads and the positions from the file; the road shape comes from OpenStreetMap and LiDAR.
 
-**Or draw them in ACRMG's own app** (in development, see [App (GUI)](App)): stages drawn right on the map, each
-leg following the OpenStreetMap roads between your clicks, then the start, splits, finish, stop and surfaces put on
-the same map, over OpenStreetMap or IGN aerial imagery. It saves the route file as KML (working on the development
-branch) and is planned to export GPX too. Files from Google Earth, My Maps or uMap open in it as well, and keep
-their folders, styles and notes when saved.
+### Finishing in the app
+
+Open the file in the app and the stages are on the map, matched to the roads. What makes it the easy way:
+
+- **Lines snap to the roads.** Draw a new stage in the app and each click is joined to the last one along the
+  OpenStreetMap roads; a line from another tool is matched to them too. A rough line is enough.
+- **The placemarks are ready-made.** Start, splits, finish, stop and every surface are buttons: click the route and
+  pick one. No names to type, no typos, and they sit exactly on the route.
+- **Surfaces start from OpenStreetMap.** The app suggests tarmac or gravel from each road's OSM tags (its `surface`,
+  else its type: tracks are gravel), shown as faint tags. Take them all with one click, or one by one.
+- **Checked against the aerial imagery.** Switch the background to IGN aerial or infrared imagery (B), hide the
+  lines while you look (hold Space), drag a surface change to where the road really changes, click it to change its
+  kind.
+- **Seen at once.** Every change matches the route again and updates the surface stretches, the timed length and the
+  warnings (a click on a warning shows the place).
+- **Saved back to the file.** The app writes the placemarks into the KML (keeping your folders, styles and notes) and
+  writes the stage files. GPX export is planned.
+
+So a stage is: draw the line in Google Earth (or in the app), open it in the app, put the marks on, save.
 
 How to draw:
 
