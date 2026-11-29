@@ -13,7 +13,7 @@ The first stage files followed the stage pages of rally-maps.com (event, stage n
 and the plan was to import a stage from there. rally-maps.com blocks automated access, and I wrote to its
 administrators to ask about using their data; I have had no answer. So I stopped building on it. The stage
 file is now **ACRMG's own format, `acrmg/stage` version 1**, modelled on **Assetto Corsa Rally's** own tables rather
-than on any website. rally-maps.com pages can still go in <code>&#91;&#91;links&#93;&#93;</code> as a reference, like any other page.
+than on any website. rally-maps.com pages can still go in `[[links]]` as a reference, like any other page.
 
 Files in the earlier format (`schema = "acr-map-generator/stage"`) are refused with a pointer to the conversion
 table in the reference.
@@ -28,7 +28,7 @@ table in the reference.
 | `[timing]` splits (two) | `RaceSector1`, `RaceSector2`: the game always has three sectors |
 | `[timing]` finish | `RaceSector3`: flying finish |
 | `[timing]` stop | stop zone, stop marshal, post-race camera |
-| `route.surface`, <code>&#91;&#91;route.surfaces&#93;&#93;</code> | physical materials `TarmacSmooth`, `GravelHard`, `GravelFine` |
+| `route.surface`, `[[route.surfaces]]` | physical materials `TarmacSmooth`, `GravelHard`, `GravelFine` |
 | (measured at build time) | length, elevations, road width, start position, surface mix (e.g. Tarmac 76 % / Gravel 24 %), sector lengths |
 
 ## Example
@@ -93,7 +93,7 @@ id = "lozere_maurines"
 - **No OSM road:** a waypoint with `link = "line"` is used where it is and reached by a straight line, for a
   stretch OSM has no road for (the import writes these where the drawn line leaves the OSM roads). The LiDAR still
   finds the road there.
-- **Surfaces:** `route.surface` is the surface at the line start. Each <code>&#91;&#91;route.surfaces&#93;&#93;</code> point changes it
+- **Surfaces:** `route.surface` is the surface at the line start. Each `[[route.surfaces]]` point changes it
   "from here on". Names are the game's, 16 of them: `TarmacSmooth` (tarmac, like Alsace), `GravelHard` (gravel, like
   Wales), `GravelFine` (fine gravel, like Greece), `Rock`, the Swedish and Livigno snows and ice, and `Concrete`,
   `Cobblestones`, `Sand` and the grasses. Not all suit a road: `Concrete` is a kerb in the game, `Cobblestones`
