@@ -86,28 +86,28 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 | Square, hairpin | `SqL`, `HPR` | "square left", "hairpin right" | `LeftSquare`, `RightHP` |
 | Acute / open hairpin, sudden | `aHPL`, `oHPR`, `SudL` | | `LeftAcuteHP`, `RightOpenHP`, `SuddenLeft` |
 | Kinks (a straight that wiggles) | `Kinks`, `KinksL` | "kinks", "kinks starting left" | `Kinks`, `KinksStartingLeft` |
-| Plus / minus (a little faster / tighter) | `4L+`, `4L−` | "four left plus" | `Plus`, `Minus` |
-| Long, very long, short | <sup>Lg</sup>`4L`, <sup>VLg</sup>, <sup>Sh</sup> (above, before) | "long" | `Long`, `VeryLong`, `Short` |
+| Plus / minus (a little faster / tighter) | `4L`<sup>+</sup>, `4L`<sup>−</sup> (above, after the side) | "four left plus" | `Plus`, `Minus` |
+| Long, very long, short | <sup>Lg</sup>`4L`, <sup>VLg</sup>`4L`, <sup>Sh</sup>`4L` (above, before the corner; said after it) | "four left long" | `Long`, `VeryLong`, `Short` |
 | Tightens, opens | `4L>`, `4L<` (late: <sup>late</sup>; tightens to 2: `>2`) | "tightens", "opens" | `Tightens`, `Opens`, `TightensLate`, `Tighten2` `Late` |
 | Don't cut, cut | `DC` (some write `X`), `C` | "don't cut" | `DontCut`, `Cut`, `SmallCut`, `BigCut` |
 | Caution | `!` before (`!!`, `!!!` for worse) | "caution" | `Caution` |
 | Keep left / right / middle / in / out | <sup>KpL</sup>, <sup>KpR</sup>, <sup>KpM</sup>, <sup>KpIn</sup>, <sup>KpOut</sup> (above, after) | "keep left" | `KeepLeft`, `KeepRight`, ... |
 | Into (no straight between) | `4L → 3R` | "four left into three right" | `Into` |
-| And (a short straight, the same flow) | `4L & 3R` | "four left and three right" | `And` |
+| And (a short straight, the same flow) | `4L + 3R` | "four left and three right" | `And` |
 | Distance to the next call (m) | `100`, at the end of the line | "one hundred" | `Dist100` |
 | Over the ground | <sub>/Cr</sub>, <sub>/Jmp</sub>, <sub>/bmps</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps` |
 | Landmarks | <sup>@Junction</sup>, <sup>@Gate</sup> (above, after) | "at junction" | `AtJunction`, `ThroughGate` |
 | Junction: the way to take | <sup>Go Straight</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
 
-Example: "caution, four right minus, into three left tightens, don't cut, over crest, one hundred" is written `!4R− → 3L> DC /Cr  100`.
+Example: "caution, four right minus, into three left tightens, don't cut, over crest, and five right, one hundred" is written `!4R`<sup>−</sup>` → 3L> DC `<sub>/Cr</sub>` + 5R  100`.
 
-`+` is not used for "and": written right after a corner (`4L+`) it means plus. `KL` is a kink left, so keep left is `KpL`. A minus is written as `−`, not a hyphen, so `4R−>` (minus, tightens) does not read as an arrow.
+A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`.
 
 ### Sources
 
 - [Rally Pacenotes: How They Work, How to Write Them, and Call Them on Stage](https://raceandrally.com/blogs/all-blog-posts/rally-pacenotes-explained) (Race and Rally, 2026): grades 1–6 with 6 flat (some crews the other way round), "left 4" (direction first in speech), `>` for tightens, `Cr`, `BigCr`, `Jmp`, `Bmp`, `Dip`, distances as bare numbers, "and" for the same flow and "into" for a tighter corner straight after. Its example: "Right 3, into left 2, 50, crest, right 4 and left 4, 100, jump, left 1 DON'T CUT". It says its notation is one example, not a standard.
-- A club rally's printed pacenote book (stage "Moll Carthys", 6 fastest): `4R`, `SqL` (grade first), `→` into, `+` and, `!` before the corner, <sup>Lg</sup> above, `<` after the grade, landmarks above (<sup>@Top</sup>, <sup>@Gate</sup>), the ground below (<sub>/bmps</sub>), the distance at the end of the line, and a line under the corners read as one call. ACRMG keeps all of this but writes "and" as `&`.
-- [Pacenotes guide (Steam community)](https://steamcommunity.com/sharedfiles/filedetails/?id=3600110885): the call terms, the and / into rules, how distances are called, and the warnings.
+- A club rally's printed pacenote book (stage "Moll Carthys", 6 fastest): `4R`, `SqL` (grade first), `→` into, `+` and, `!` before the corner, <sup>Lg</sup> above, `<` after the grade, landmarks above (<sup>@Top</sup>, <sup>@Gate</sup>), the ground below (<sub>/bmps</sub>), the distance at the end of the line, and a line under the corners read as one call. ACRMG follows it.
+- [Pacenotes guide (Steam community)](https://steamcommunity.com/sharedfiles/filedetails/?id=3600110885): the call terms, the and / into rules, how distances are called, and the warnings. Its pictures of the game's visual notes write "and" as `+` and "into" as `→` (`4R + 6L  80`, `5L → HP  50`).
 - Assetto Corsa Rally's own call table (`DT_PacenoteTokens_EA`, game build 26756580) and its stages' pacenote tables: the game calls in the table above, and the order of the words.
 
 ## Known gaps and plan
