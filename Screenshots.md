@@ -44,3 +44,22 @@ from the centre line (`4R 4L 810`, `HPL`, ...). See [What is a Stage IR?](What-i
 pink). Orbit around it, or Drive along the road. The build steps and their times are on the left.
 
 ![Step 2: 3D view of the stage corridor with aerial imagery](images/app-step2-3d.jpg)
+
+## Step 3: Pacenotes
+
+**The calls on the map.** Computed from the LiDAR centre line: SS2 has 57 corners in 42 calls, each card in its
+grade's colour (6 = fastest, 1 = slowest, square, hairpin, flat, kink...). The call list is on the left, the calls
+along the elevation profile at the bottom. See [Pacenotes](Pacenotes) for the notation.
+
+![Step 3: SS2's calls on the map, coloured by grade](images/app-step3-calls-map.jpg)
+
+**Changing a call.** Click one to change its corner (here call 23: turns 78°, radius 18.5 m, a square right), its
+length, opens / tightens, cut, the link to the next call, and words (warnings, turns, road, landmarks). Changes are
+kept apart from the computed calls, so a rebuild keeps them; click the road to add a call.
+
+![Step 3: editing one call](images/app-step3-edit-call.jpg)
+
+**Drive.** Runs the stage in 3D with the calls coming up as cards, like the game's visual notes, read out by a
+co-driver voice; minimap, speed and the place on the profile follow along.
+
+![Step 3: driving the stage in 3D with the calls ahead](images/app-step3-drive.jpg)
