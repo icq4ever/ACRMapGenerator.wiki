@@ -11,6 +11,6 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 - [Stage file (TOML)](Stage-file): the stage file format (`acrmg/stage`), modelled on the game's own tables, and why it replaced the rally-maps.com-based one
 - [Surfaces](Surfaces): the game's physical materials, which ones the stock stages use (Wales = GravelHard, Greece = GravelFine), and the co-driver's surface calls
 - [Route files (KML, GPX)](Route-files): drawing stages in Google Earth (one file = one location, one folder = one stage) and importing them (`import-route --all`), and the placemark names it reads
-- [Pace notes](Pace-notes): how the co-driver calls are computed from the road and turned into game calls, and what is not generated yet
+- [Pace notes](Pacenotes): how the co-driver calls are computed from the road and turned into game calls, and what is not generated yet
 - [Open data by country](Open-data-by-country): terrain, tree and imagery data each country publishes, licences, and whether ACRMG can use them
 - [EA WRC fan maps](EA-WRC-fan-maps): fan-traced maps of the EA SPORTS WRC game stages, for finding which roads they use

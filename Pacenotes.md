@@ -71,6 +71,45 @@ The game's own stages also use these calls. Measured on one stage; numbers in br
 
 When open data says nothing about a call, ACRMG leaves it out.
 
+## Writing them down: notation
+
+There is no single standard. Each crew writes its own way, and books differ on details (some even number the corners the other way round, 1 being the fastest). The table below is the style ACRMG's app writes the calls in (step 3, "note style"; the legend switches back to the game's own words). It follows what the sources below have in common.
+
+How a call is read, in order. This is the order of the game's own stages (Caution 114 times before the corner and 14 after; Brake 78 before and 42 after; every other word after; the corner's shape before the cut):
+
+`[caution, brake] corner [plus / minus] [length] [opens / tightens] [cut] [other words]`
+
+| Meaning | Written | Spoken | Game call (ACR token) |
+|---|---|---|---|
+| Grade and side, 6 fastest .. 1 slowest | `4L`, `2R` (grade first, then the side) | "four left" | `Left4`, `Right2` |
+| Flat, kink | `FlL`, `KR` | "flat left", "kink right" | `LeftFlat`, `RightKink` |
+| Square, hairpin | `SqL`, `HPR` | "square left", "hairpin right" | `LeftSquare`, `RightHP` |
+| Acute / open hairpin, sudden | `aHPL`, `oHPR`, `SudL` | | `LeftAcuteHP`, `RightOpenHP`, `SuddenLeft` |
+| Kinks (a straight that wiggles) | `Kinks`, `KinksL` | "kinks", "kinks starting left" | `Kinks`, `KinksStartingLeft` |
+| Plus / minus (a little faster / tighter) | `4L+`, `4L−` | "four left plus" | `Plus`, `Minus` |
+| Long, very long, short | <sup>Lg</sup>`4L`, <sup>VLg</sup>, <sup>Sh</sup> (above, before) | "long" | `Long`, `VeryLong`, `Short` |
+| Tightens, opens | `4L>`, `4L<` (late: <sup>late</sup>; tightens to 2: `>2`) | "tightens", "opens" | `Tightens`, `Opens`, `TightensLate`, `Tighten2` `Late` |
+| Don't cut, cut | `DC` (some write `X`), `C` | "don't cut" | `DontCut`, `Cut`, `SmallCut`, `BigCut` |
+| Caution | `!` before (`!!`, `!!!` for worse) | "caution" | `Caution` |
+| Keep left / right / middle / in / out | <sup>KpL</sup>, <sup>KpR</sup>, <sup>KpM</sup>, <sup>KpIn</sup>, <sup>KpOut</sup> (above, after) | "keep left" | `KeepLeft`, `KeepRight`, ... |
+| Into (no straight between) | `4L → 3R` | "four left into three right" | `Into` |
+| And (a short straight, the same flow) | `4L & 3R` | "four left and three right" | `And` |
+| Distance to the next call (m) | `100`, at the end of the line | "one hundred" | `Dist100` |
+| Over the ground | <sub>/Cr</sub>, <sub>/Jmp</sub>, <sub>/bmps</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps` |
+| Landmarks | <sup>@Junction</sup>, <sup>@Gate</sup> (above, after) | "at junction" | `AtJunction`, `ThroughGate` |
+| Junction: the way to take | <sup>Go Straight</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
+
+Example: "caution, four right minus, into three left tightens, don't cut, over crest, one hundred" is written `!4R− → 3L> DC /Cr  100`.
+
+`+` is not used for "and": written right after a corner (`4L+`) it means plus. `KL` is a kink left, so keep left is `KpL`. A minus is written as `−`, not a hyphen, so `4R−>` (minus, tightens) does not read as an arrow.
+
+### Sources
+
+- [Rally Pacenotes: How They Work, How to Write Them, and Call Them on Stage](https://raceandrally.com/blogs/all-blog-posts/rally-pacenotes-explained) (Race and Rally, 2026): grades 1–6 with 6 flat (some crews the other way round), "left 4" (direction first in speech), `>` for tightens, `Cr`, `BigCr`, `Jmp`, `Bmp`, `Dip`, distances as bare numbers, "and" for the same flow and "into" for a tighter corner straight after. Its example: "Right 3, into left 2, 50, crest, right 4 and left 4, 100, jump, left 1 DON'T CUT". It says its notation is one example, not a standard.
+- A club rally's printed pace-note book (stage "Moll Carthys", 6 fastest): `4R`, `SqL` (grade first), `→` into, `+` and, `!` before the corner, <sup>Lg</sup> above, `<` after the grade, landmarks above (<sup>@Top</sup>, <sup>@Gate</sup>), the ground below (<sub>/bmps</sub>), the distance at the end of the line, and a line under the corners read as one call. ACRMG keeps all of this but writes "and" as `&`.
+- [Pacenotes guide (Steam community)](https://steamcommunity.com/sharedfiles/filedetails/?id=3600110885): the call terms, the and / into rules, how distances are called, and the warnings.
+- Assetto Corsa Rally's own call table (`DT_PacenoteTokens_EA`, game build 26756580) and its stages' pace-note tables: the game calls in the table above, and the order of the words.
+
 ## Known gaps and plan
 
 - **Slight bends get no call.** The 20° / 140 m limits drop everything the game calls Kink or Flat. On the game's stage those are 2–13° turns at a 115–171 m radius. Lowering the limits brings the LiDAR wobble back, so a slight bend has to be told apart from noise. The fix is to measure the heading change over a longer stretch.
