@@ -136,7 +136,7 @@ so the builder only accepts registered ones.
 
 ## Co-driver calls for surface changes
 
-Surface calls are pace-note tokens of the category `RoadDetails` (table `DT_PacenoteTokens_EA`). Each surface has a
+Surface calls are pacenote tokens of the category `RoadDetails` (table `DT_PacenoteTokens_EA`). Each surface has a
 plain token and an "on" token:
 
 | Surface | Plain | "On …" | Used by stock stages |
@@ -151,7 +151,7 @@ plain token and an "on" token:
 | Wet | `Wet` | | none |
 | Mud | `Mud` | | none |
 
-Of all 58 stock pace-note tables (every stage, full and cut versions, both directions), only **Greece Elatia** calls
+Of all 58 stock pacenote tables (every stage, full and cut versions, both directions), only **Greece Elatia** calls
 surfaces, and only with `OnAsphalt` and `OnGravel`. Its gravel is `GravelFine` as a material and is called
 `OnGravel`, so "loose gravel" is not simply the call for `GravelFine`. The Swedish snow stages have no surface calls.
 

@@ -81,4 +81,4 @@ A warning with a ⌖ shows its stretch of road on the map when clicked.
 Roads come from the public Overpass servers (when one does not answer, the next is tried) and are kept for 7 days,
 so opening the same file again is instant.
 
-See also: [Route files](Route-files), [Stage file](Stage-file), [Surfaces](Surfaces), [Pace notes](Pacenotes).
+See also: [Route files](Route-files), [Stage file](Stage-file), [Surfaces](Surfaces), [Pacenotes](Pacenotes).

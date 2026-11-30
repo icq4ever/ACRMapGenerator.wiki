@@ -31,7 +31,7 @@ Coordinates are metres: x east, y up, z south, with real elevation.
 |---|---|
 | Trees | Detected from LiDAR canopy height and placed in tests; still to be written into the IR as objects (position, height, type) |
 | Guardrails, signs, walls | Planned where open data has them (mostly OpenStreetMap tags) |
-| Pace notes | Computed from the road geometry; to move into ACRMG |
+| Pacenotes | Computed from the road geometry; to move into ACRMG |
 
 ACRMG does not add hand-made detail or artwork. Where open data has nothing, the IR leaves the field empty.
 

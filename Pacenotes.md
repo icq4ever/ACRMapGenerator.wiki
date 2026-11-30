@@ -5,7 +5,7 @@ How ACRMG makes the co-driver calls for a stage, and how they reach the game. Th
 ```
 LiDAR centreline ──► ACRMG: corners, severity, calls ──► IR stage.json "pacenotes.tokens"
                                                               │
-                     builder: map tokens to game calls ◄──────┘ ──► the game's pace-note table
+                     builder: map tokens to game calls ◄──────┘ ──► the game's pacenote table
 ```
 
 ## 1. ACRMG: from the centreline to tokens
@@ -106,9 +106,9 @@ Example: "caution, four right minus, into three left tightens, don't cut, over c
 ### Sources
 
 - [Rally Pacenotes: How They Work, How to Write Them, and Call Them on Stage](https://raceandrally.com/blogs/all-blog-posts/rally-pacenotes-explained) (Race and Rally, 2026): grades 1–6 with 6 flat (some crews the other way round), "left 4" (direction first in speech), `>` for tightens, `Cr`, `BigCr`, `Jmp`, `Bmp`, `Dip`, distances as bare numbers, "and" for the same flow and "into" for a tighter corner straight after. Its example: "Right 3, into left 2, 50, crest, right 4 and left 4, 100, jump, left 1 DON'T CUT". It says its notation is one example, not a standard.
-- A club rally's printed pace-note book (stage "Moll Carthys", 6 fastest): `4R`, `SqL` (grade first), `→` into, `+` and, `!` before the corner, <sup>Lg</sup> above, `<` after the grade, landmarks above (<sup>@Top</sup>, <sup>@Gate</sup>), the ground below (<sub>/bmps</sub>), the distance at the end of the line, and a line under the corners read as one call. ACRMG keeps all of this but writes "and" as `&`.
+- A club rally's printed pacenote book (stage "Moll Carthys", 6 fastest): `4R`, `SqL` (grade first), `→` into, `+` and, `!` before the corner, <sup>Lg</sup> above, `<` after the grade, landmarks above (<sup>@Top</sup>, <sup>@Gate</sup>), the ground below (<sub>/bmps</sub>), the distance at the end of the line, and a line under the corners read as one call. ACRMG keeps all of this but writes "and" as `&`.
 - [Pacenotes guide (Steam community)](https://steamcommunity.com/sharedfiles/filedetails/?id=3600110885): the call terms, the and / into rules, how distances are called, and the warnings.
-- Assetto Corsa Rally's own call table (`DT_PacenoteTokens_EA`, game build 26756580) and its stages' pace-note tables: the game calls in the table above, and the order of the words.
+- Assetto Corsa Rally's own call table (`DT_PacenoteTokens_EA`, game build 26756580) and its stages' pacenote tables: the game calls in the table above, and the order of the words.
 
 ## Known gaps and plan
 
@@ -118,7 +118,7 @@ Example: "caution, four right minus, into three left tightens, don't cut, over c
   2. limit it by acceleration and braking along the road;
   3. use that speed profile.
 - **And / Into.** Today this is decided by the gap only. Co-driver practice also uses severity order: "Into" when the next corner is harder, "And" when it is easier.
-- **Calibration.** The cut points come from one stage. The plan is to measure every stock pace-note table in the game against its own road, and set the limits for each call from that.
+- **Calibration.** The cut points come from one stage. The plan is to measure every stock pacenote table in the game against its own road, and set the limits for each call from that.
 
 ## References
 
