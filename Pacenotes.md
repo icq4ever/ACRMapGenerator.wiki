@@ -95,13 +95,13 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 | Into (no straight between) | `4L → 3R` | "four left into three right" | `Into` |
 | And (a short straight, the same flow) | `4L + 3R` | "four left and three right" | `And` |
 | Distance to the next call (m) | `100`, at the end of the line | "one hundred" | `Dist100` |
-| Over the ground | <sub>/Cr</sub>, <sub>/Jmp</sub>, <sub>/bmps</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps` |
-| Landmarks | <sup>@Junction</sup>, <sup>@Gate</sup> (above, after) | "at junction" | `AtJunction`, `ThroughGate` |
+| Over the ground | <sub>/Cr</sub>, <sub>/Jmp</sub>, <sub>/Bmps</sub>, <sub>/Br</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps`, `OverBridge` |
+| Landmarks | <sup>@Jct</sup>, <sup>@Xrd</sup>, <sup>@Gate</sup> (above, after) | "at junction" | `AtJunction`, `AtTheCrossroad`, `AtTheGate` |
 | Junction: the way to take | <sup>Go Straight</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
 
 Example: "caution, four right minus, into three left tightens, don't cut, over crest, and five right, one hundred" is written `!4R`<sup>−</sup>` → 3L> DC `<sub>/Cr</sub>` + 5R  100`.
 
-A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`.
+A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`. Places and ground are short: Jct junction, Xrd crossroad, Rbt roundabout, Br bridge, Tnl tunnel, Cr crest, BigCr big crest, Jmp jump, Bmp / Bmps bump(s).
 
 ### Sources
 
