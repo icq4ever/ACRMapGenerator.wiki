@@ -3,6 +3,10 @@
 Notes that change more often than the docs in the repository.
 For how the tool works, start with the [README](https://github.com/icq4ever/ACRMapGenerator#readme) and [docs/architecture.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/architecture.md).
 
+[![The app in development: a stage over LiDAR terrain and aerial imagery in 3D](images/app-step2-3d.jpg)](Screenshots)
+
+*The [app](App) in development: a stage over IGN LiDAR terrain with aerial imagery, in 3D. More in [Screenshots](Screenshots).*
+
 ## Pages
 
 - [App (GUI)](App): the desktop app in development, its five steps (Route, Build, Pacenotes, Menu, Install), what

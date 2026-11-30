@@ -1,7 +1,6 @@
 # App (GUI)
 
-> **In development** on the [`feature/gui`](https://github.com/icq4ever/ACRMapGenerator/tree/feature/gui) branch, not
-> in a release yet. The plan: [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
+> **In development**, not merged into `main` and not in a release yet. The plan: [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
 One desktop app that takes a stage from a route on a map to the game, in five steps. The stage list on the left
