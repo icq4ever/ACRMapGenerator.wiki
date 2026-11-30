@@ -19,11 +19,11 @@ only needs the marks put on. See [Route files](Route-files#finishing-in-the-app)
 
 | Step | What it does | State |
 |---|---|---|
-| **1. Route** | Open a route file or draw stages, set timing points and surfaces, check, save | working |
-| **2. Build** | LiDAR terrain and centre line per stage, with progress; width, slope and the real start on the map | next |
-| **3. Pacenotes** | The co-driver's calls on the map, from the LiDAR centre line; your own calls added | planned |
-| **4. Menu** | Location logo and tile, stage artwork, descriptions, credits | planned |
-| **5. Install** | Build the ACR mod with the builder and install it | planned |
+| **1. Route** | Open a route file or draw stages, set timing points, surfaces and side roads, check, save | working |
+| **2. Build** | Fetch and build per stage with progress; LiDAR terrain, canopy, point cloud, surface and Stage IR on the map, a 3D view and the elevation profile; refine the centre line by hand | working |
+| **3. Pacenotes** | Calls computed from the centre line, on the map; change, add or remove calls, saved under a name; drive the stage top-down or in 3D with the calls | working |
+| **4. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images; no app step yet) | planned |
+| **5. Install** | Build the ACR mod with the builder and install it (for now with the builder's scripts, outside the app) | planned |
 
 Run it from a clone of the repository (a Windows download comes later):
 
