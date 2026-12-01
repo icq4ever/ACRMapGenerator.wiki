@@ -45,8 +45,8 @@ What it keeps where (the project's folder in `locations/`, the results in `out/`
 | the line in the folder | the stage's route |
 | placemarks in the folder | `start`, `split`, `finish`, `stop`, surfaces (see [Route files](Route-files)) |
 
-`SS1 Maurines` as one folder name still works. The app writes back only what changed: folders, styles and notes
-made in Google Earth stay. The file opened is only read: **Save** writes the project's own copy,
+The app writes back only what changed: folders, styles and notes made in Google Earth stay. A stage folder named
+`SS1 Maurines` still works, and is saved as `SS1` with `Maurines` as its description. The file opened is only read: **Save** writes the project's own copy,
 `locations/<location>/<location>.acrmg.kml`, beside its stage files, and opening the file again opens that copy;
 **Save as** writes a new file where you choose; **Export KML** writes a clean map to share (each stage's centre line
 with its start, finish and stop). Renaming the location renames the project's folders on the next Save:

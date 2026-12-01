@@ -21,7 +21,7 @@ As in the game's menu, where a location such as Wales lists its stages:
 | Route file | Game | Example |
 |---|---|---|
 | the file (the project's name) | **location** | `Lozère` |
-| a folder | **stage** | `SS1 Maurines`, `SS2 ...` |
+| a folder | **stage** | `SS1` with the description `Maurines` (or the name `SS1 Maurines`) |
 | the line in the folder + its placemarks | route, timing points, surfaces | `route`, `start`, `GravelFine` |
 
 ```
@@ -74,9 +74,11 @@ So a stage is: draw the line in Google Earth (or in the app), open it in the app
 
 How to draw:
 
-- **Name the project after the location**, e.g. `Lozère`: it becomes the location in the game's menu.
-- **One folder per stage**, named `<stage code> <place>`, e.g. `SS1 Maurines`. The folder names the stage: stage
-  code `SS1`, name `Maurines`.
+- **Name the project after the location**, e.g. `Lozère`: it becomes the location in the game's menu (leave the
+  country out: it is shown by its flag).
+- **One folder per stage**, named after its stage code, e.g. `SS1`, with the place in the folder's description,
+  e.g. `Maurines` (its menu name). `SS1 Maurines` as the folder's name works too; the app saves it as code and
+  description.
 - **One line in the folder**, drawn **in driving order** (the order of the points is the driving direction). Call it
   anything, e.g. `route`.
 - The points don't have to be exact: the line is matched to OSM roads. Put a point at junctions and big corners so
@@ -168,8 +170,8 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 | 4,740 m | line end | |
 
 The repository has this stage, redrawn in the app (it now starts on the D 65), with two more, from route file to
-stage files: [`examples/fr_la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/fr_la_fauge)
-(`fr_la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and IGN data, so it
+stage files: [`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge)
+(`la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and IGN data, so it
 can be shared (ODbL). Which field comes from where:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 

@@ -36,7 +36,7 @@ table in the reference.
 ## Example
 
 The La Fauge project in the repository:
-[`examples/fr_la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/fr_la_fauge), made with
+[`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge), made with
 `import-route --all` from its route file and then refined in the app. Its `location.toml`:
 
 ```toml
@@ -44,12 +44,12 @@ schema = "acrmg/location"
 version = 1
 
 [location]
-id = "fr_la_fauge"
-name = "FR La Fauge"
+id = "la_fauge"
+name = "La Fauge"
 country = "FR"
 ```
 
-and the first stage, `ss1.toml` (stage id `fr_la_fauge_ss1`; shortened). Which fields the import fills, which you
+and the first stage, `ss1.toml` (stage id `la_fauge_ss1`; shortened). Which fields the import fills, which you
 fill and which the build measures:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
@@ -103,7 +103,7 @@ stop = { lat = 44.8853474, lon = 3.0840193 }
 points = [[3.1069736, 44.8680243], [3.1074558, 44.8678220], ...]
 
 [export.stage_ir]
-id = "fr_la_fauge_ss1"
+id = "la_fauge_ss1"
 ```
 
 ## Rules in short
