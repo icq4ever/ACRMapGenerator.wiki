@@ -82,7 +82,7 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 | Meaning | Written | Spoken | Game call (ACR token) |
 |---|---|---|---|
 | Grade and side, 6 fastest .. 1 slowest | `4L`, `2R` (grade first, then the side) | "four left" | `Left4`, `Right2` |
-| Flat, kink | `FlL`, `KR` | "flat left", "kink right" | `LeftFlat`, `RightKink` |
+| Flat, kink | `FL`, `KR` (capitals only: a lower-case l reads as I in many types) | "flat left", "kink right" | `LeftFlat`, `RightKink` |
 | Square, hairpin | `SqL`, `HPR` | "square left", "hairpin right" | `LeftSquare`, `RightHP` |
 | Acute / open hairpin, sudden | `aHPL`, `oHPR`, `SudL` | | `LeftAcuteHP`, `RightOpenHP`, `SuddenLeft` |
 | Kinks (a straight that wiggles) | `Kinks`, `KinksL` | "kinks", "kinks starting left" | `Kinks`, `KinksStartingLeft` |
