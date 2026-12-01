@@ -1,7 +1,9 @@
 # Stage file (TOML)
 
-Every stage is one TOML file, `stages/<id>.toml`. It says where the road is (waypoints on OpenStreetMap roads),
-where the timing points are, where the surface changes, and how the stage is listed in the game's menu. Everything
+Every stage is one TOML file in its project's folder, `locations/<location>/<stage>.toml` (stage id
+`<location>_<stage>`); the folder's `location.toml` says how the location is listed in the game's menu
+([Projects and folders](Projects-and-folders)). The stage file says where the road is (waypoints on OpenStreetMap
+roads), where the timing points are, where the surface changes, and how the stage is listed. Everything
 else (the road surface itself, its width and height, the terrain) is measured from LiDAR when the stage is built.
 
 The full reference is [docs/stage-format.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md)
@@ -22,7 +24,7 @@ table in the reference.
 
 | Stage file | Assetto Corsa Rally |
 |---|---|
-| `[location]` id, name, country, surface | menu location (`DT_TracksLocations`): flag, surface category Gravel / Tarmac / Snow |
+| `[location]` id, name, country, surface (in `location.toml`) | menu location (`DT_TracksLocations`): flag, surface category Gravel / Tarmac / Snow |
 | `[stage]` name | stage in the menu (`DT_Tracks` / `DT_TracksVariants`) |
 | `[timing]` start | `RaceSector0`: start line; the car waits and the start trigger stands just before it |
 | `[timing]` splits (two) | `RaceSector1`, `RaceSector2`: the game always has three sectors |
@@ -33,56 +35,75 @@ table in the reference.
 
 ## Example
 
-[`stages/lozere_maurines.toml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/stages/lozere_maurines.toml),
-made with `import-route` from the route file
-[`examples/lozere_maurines.kml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/examples/lozere_maurines.kml)
-(the stage shown on [Route files](Route-files)). Which fields the import fills, which you fill and which the build
-measures: [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
+The La Fauge project in the repository:
+[`examples/fr_la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/fr_la_fauge), made with
+`import-route --all` from its route file and then refined in the app. Its `location.toml`:
+
+```toml
+schema = "acrmg/location"
+version = 1
+
+[location]
+id = "fr_la_fauge"
+name = "FR La Fauge"
+country = "FR"
+```
+
+and the first stage, `ss1.toml` (stage id `fr_la_fauge_ss1`; shortened). Which fields the import fills, which you
+fill and which the build measures:
+[Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
 ```toml
 schema = "acrmg/stage"
 version = 1
 
-[location]
-id = "lozere"
-name = "Lozère"
-country = "FR"
-
 [stage]
 name = "Maurines"
-title = "SS1 Maurines (example)"
+title = "SS1 Maurines"
 
 [event]
 code = "SS1"
 
 [route]
 roads = ["D 413", "D 13"]
-length_km = 4.41
-surface = "GravelFine"            # from the line start (placemark GravelFine)
+surface = "TarmacSmooth"          # from the line start (placemark TarmacSmooth)
 
 [[route.waypoints]]               # line start: where the road begins (run-up before the start)
-name = "line start (Chemin des Espagnols)"
-lat = 44.8677097
-lon = 3.1020524
+name = "line start (D 65)"
+lat = 44.8680351
+lon = 3.1069478
+
+[[route.waypoints]]               # a road node the router needs to follow the line
+name = "via (Chemin des Espagnols)"
+lat = 44.8674169
+lon = 3.0951270
 
 [[route.waypoints]]               # line end: after the stop
 name = "line end (Rue du Champ Grand)"
 lat = 44.8856526
 lon = 3.0831990
 
+[[route.surfaces]]                # gravel from here on (placemark GravelHard)
+surface = "GravelHard"
+lat = 44.8690471
+lon = 3.1034585
+
 [[route.surfaces]]                # tarmac from here on (placemark TarmacSmooth)
 surface = "TarmacSmooth"
 lat = 44.8660435
-lon = 3.0928984
+lon = 3.0928983
 
 [timing]
-start = { lat = 44.8676445, lon = 3.1012628 }
-splits = [{ lat = 44.8676926, lon = 3.0875086 }, { lat = 44.8782850, lon = 3.0850395 }]
+start = { lat = 44.8677550, lon = 3.1056605 }
+splits = [{ lat = 44.8676926, lon = 3.0875086 }, { lat = 44.8782850, lon = 3.0850394 }]
 finish = { lat = 44.8851119, lon = 3.0855985 }
 stop = { lat = 44.8853474, lon = 3.0840193 }
 
+[[centreline.manual]]             # the app's step 2: a stretch of the centre line drawn by hand
+points = [[3.1069736, 44.8680243], [3.1074558, 44.8678220], ...]
+
 [export.stage_ir]
-id = "lozere_maurines"
+id = "fr_la_fauge_ss1"
 ```
 
 ## Rules in short

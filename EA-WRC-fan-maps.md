@@ -14,7 +14,7 @@ All credit for the traces goes to their authors. ACRMG only links to them and do
 ### How ACRMG uses them
 
 - Traces only show **which public roads** a stage uses. They are hand-drawn and approximate.
-- Stage geometry always comes from open data: OpenStreetMap roads plus national elevation and imagery. No trace is copied into an IR or into `stages/`.
+- Stage geometry always comes from open data: OpenStreetMap roads plus national elevation and imagery. No trace is copied into an IR or into a stage file.
 
 ## Rallies
 

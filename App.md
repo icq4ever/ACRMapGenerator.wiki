@@ -1,6 +1,7 @@
 # App (GUI)
 
-> **In development**, not merged into `main` and not in a release yet. The plan: [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
+> **Steps 1 to 3 work** (in `main`, not in a release yet); 4 and 5 are planned. The plan:
+> [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
 One desktop app that takes a stage from a route on a map to the game, in five steps. The stage list on the left
@@ -27,9 +28,11 @@ only needs the marks put on. See [Route files](Route-files#finishing-in-the-app)
 Run it from a clone of the repository (a Windows download comes later):
 
 ```
-git checkout feature/gui
-uv run --extra gui acr-map-generator-gui [route file]
+uv run --extra gui acr-map-generator-gui [route file | project folder]
 ```
+
+What it keeps where (the project's folder in `locations/`, the results in `out/`, the cache in `data/`):
+[Projects and folders](Projects-and-folders).
 
 ## The route file is the location
 
@@ -43,8 +46,11 @@ uv run --extra gui acr-map-generator-gui [route file]
 | placemarks in the folder | `start`, `split`, `finish`, `stop`, surfaces (see [Route files](Route-files)) |
 
 `SS1 Maurines` as one folder name still works. The app writes back only what changed: folders, styles and notes
-made in Google Earth stay. **Save** writes into the open file (the first time, the file as it was is kept as
-`.bak`); **Save as** writes a new file.
+made in Google Earth stay. The file opened is only read: **Save** writes the project's own copy,
+`locations/<location>/<location>.acrmg.kml`, beside its stage files, and opening the file again opens that copy;
+**Save as** writes a new file where you choose; **Export KML** writes a clean map to share (each stage's centre line
+with its start, finish and stop). Renaming the location renames the project's folders on the next Save:
+[Projects and folders](Projects-and-folders#renaming-a-project).
 
 ## Step 1: Route
 
@@ -81,4 +87,4 @@ A warning with a ⌖ shows its stretch of road on the map when clicked.
 Roads come from the public Overpass servers (when one does not answer, the next is tried) and are kept for 7 days,
 so opening the same file again is instant.
 
-See also: [Route files](Route-files), [Stage file](Stage-file), [Surfaces](Surfaces), [Pacenotes](Pacenotes).
+See also: [Projects and folders](Projects-and-folders), [Route files](Route-files), [Stage file](Stage-file), [Surfaces](Surfaces), [Pacenotes](Pacenotes).

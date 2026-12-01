@@ -7,11 +7,11 @@
 
 A route file says **which roads** a stage uses and where the timing points and surface changes are. It is only a
 hint: the line is matched to OpenStreetMap roads, and the road itself is measured from LiDAR. The import writes a
-normal `stages/<id>.toml` ([Stage file](Stage-file)), which you can edit afterwards. From then on the TOML file is the
-source of truth.
+normal stage file per stage, `locations/<location>/<stage>.toml` ([Stage file](Stage-file)), which you can edit
+afterwards. Where everything goes: [Projects and folders](Projects-and-folders).
 
 ```
-route file (KML/GPX) ──► import-route ──► stages/<id>.toml ──► build ──► Stage IR ──► builder ──► ACR stage
+route file (KML/GPX) ──► import-route ──► locations/<location>/<stage>.toml ──► build ──► out/.../Stage IR ──► builder ──► ACR stage
 ```
 
 ## One file is one location, one folder is one stage
@@ -28,8 +28,8 @@ As in the game's menu, where a location such as Wales lists its stages:
 uv run acr-map-generator import-route --all lozere.kml
 ```
 
-writes one stage file per folder, `stages/lozere_ss1.toml`, `stages/lozere_ss2.toml`, ..., all under the location
-Lozère (name from the file, country from the position). A line without placemarks (a liaison) is skipped. One file
+writes the project `locations/lozere/`: its `location.toml` (the location Lozère, name from the file, country from
+the position) and one stage file per folder, `ss1.toml`, `ss2.toml`, ... (stage ids `lozere_ss1`, `lozere_ss2`). A line without placemarks (a liaison) is skipped. One file
 holds a whole rally or region, which makes it easy to share.
 
 ## Drawing a route
@@ -66,8 +66,9 @@ Open the file in the app and the stages are on the map, matched to the roads. Wh
   kind.
 - **Seen at once.** Every change matches the route again and updates the surface stretches, the timed length and the
   warnings (a click on a warning shows the place).
-- **Saved back to the file.** The app writes the placemarks into the KML (keeping your folders, styles and notes) and
-  writes the stage files. GPX export is planned.
+- **Saved with the project.** The app writes the placemarks into its own copy of the KML,
+  `locations/<location>/<location>.acrmg.kml` (keeping your folders, styles and notes; the file you opened is only
+  read), and writes the stage files beside it. GPX export is planned.
 
 So a stage is: draw the line in Google Earth (or in the app), open it in the app, put the marks on, save.
 
@@ -141,7 +142,7 @@ driving direction.
 
 ## Example
 
-The stage SS1 Maurines (Lozère), drawn in Google Earth (web): the folder `SS1 Maurines` holds the line `route` and
+The stage SS1 Maurines (Lozère) as first drawn, in Google Earth (web): the folder `SS1 Maurines` holds the line `route` and
 the placemarks, with plain names; the next stage goes into its own folder (`SS2` below):
 
 [![Google Earth (web): folder SS1 Maurines with the line "route" and its placemarks](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-google-earth.jpg)](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-google-earth.jpg)
@@ -166,10 +167,10 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 | 4,667 m | `stop` | 128 m after the finish |
 | 4,740 m | line end | |
 
-The repository has this stage from route file to stage file:
-[`examples/lozere_maurines.kml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/examples/lozere_maurines.kml) →
-[`stages/lozere_maurines.toml`](https://github.com/icq4ever/ACRMapGenerator/blob/main/stages/lozere_maurines.toml).
-That KML follows OpenStreetMap roads, so it can be shared (ODbL). Which field comes from where:
+The repository has this stage, redrawn in the app (it now starts on the D 65), with two more, from route file to
+stage files: [`examples/fr_la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/fr_la_fauge)
+(`fr_la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and IGN data, so it
+can be shared (ODbL). Which field comes from where:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
 Every import also writes these two views to `data/<stage>/import/`: `route.png` (like the image above) and
