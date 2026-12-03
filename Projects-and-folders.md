@@ -1,78 +1,103 @@
 # Projects and folders
 
-A **project** is one location: a Google Earth project with one folder per stage, opened in ACRMG. Everything ACRMG
-keeps about it is in three folders of the repository clone, none of them versioned:
+The reference, kept in step with the code:
+[docs/projects.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/projects.md). This page is the overview.
 
-| Folder | What | |
+## The idea
+
+- **A location** is a place in the game's menu ("La Fauge", France). **A project is one location**: one folder, one
+  project file, any number of stages.
+- **A stage** is one special stage of it (SS1, SS2, ...): a code, a place (its menu name, "Maurines") and **one
+  line**. The line is the road, kept in the stage's route file. You draw it on the map along OSM roads, or import it
+  from a route file (KML, KMZ, GPX, GeoJSON), then refine it by hand. The build follows it as it is. Start, splits,
+  finish, stop, surface changes and side roads are placed along it.
+- **The data is fetched around the line**: LiDAR terrain, OSM roads, canopy height, point cloud and aerial imagery,
+  kept in the stage's `build/` folder. When the line moves later, data is downloaded again only where it moved more
+  than 10 m.
+- **The steps** follow the work. Each one uses what the step before made:
+
+```
+                      you                                  the app
+ 1 Route      draw the line, its marks ───── Fetch ───► data around the line, centre line measured on it
+ 2 Pacenotes  change, add, remove calls ◄──────────────  calls computed from the centre line
+ 3 Menu       images, descriptions, credits
+ 4 Build                                     ─────────► Stage IR: ground, scenery, road, gates, calls, menu
+ 5 Install                                   ─────────► the builder makes the ACR mod from the Stage IR
+```
+
+| | What | Size |
 |---|---|---|
-| `locations/<location>/` | **what you make**: the route file the app saves, the location, one stage file per stage, the pacenotes you changed | small; keep it, share it |
-| `out/<location>/stage_ir/<IR id>/` | **the results**: each stage's [Stage IR](What-is-a-Stage-IR), which the builder makes the game mod from | about 60 MB a stage; the build makes it again |
-| `data/<stage>/` | **the cache**: what the build downloads (LiDAR, point cloud, aerial imagery, OSM) and computes on the way | hundreds of MB a stage; can be deleted, at the cost of downloading it again |
+| **What you make** | the project file, each stage's route file and stage file, your pacenote changes, menu images | small: keep it, share it |
+| **The results** | each stage's [Stage IR](What-is-a-Stage-IR), which the builder makes the game mod from | about 60 MB a stage; Build makes it again |
+| **The cache** | what Fetch and Build download and compute | hundreds of MB a stage; can be deleted, at the cost of downloading it again |
 
-## The project title is the location
+## Where projects are
+
+In the **projects folder**: by default `ACR Map Generator` in your user folder on Windows, `Documents` on Linux and
+macOS. The app's **Settings** shows it and changes it (it moves or copies the projects there). A project opened from
+somewhere else works where it is.
+
+## Inside a project
 
 ```
-Google Earth project "La Fauge"             the KML document's name
-  ├─ folder "SS1", description "Maurines"   a stage: its code, and its place (the menu name)
-  ├─ folder "SS2"
-  └─ folder "SS3"
-        │
-        ▼
-location  "La Fauge" (menu name), id la_fauge   (no country in the name: it is location.toml's country)
-  locations/la_fauge/
-    la_fauge.acrmg.kml       the route file as the app saves it
-    location.toml               the location: id, menu name, country
-    ss1.toml  ss2.toml  ss3.toml            the stages: ids la_fauge_ss1, _ss2, _ss3
-    ss2.pacenotes.json          SS2's pacenotes changed by hand (more files of a stage start with its name)
-  out/la_fauge/stage_ir/la_fauge_ss1/ ...  the Stage IRs
-  data/la_fauge_ss1/ ...                       the cache, per stage
+la_fauge/                       a project (folder name = location id)
+  la_fauge.acrmg                  the project file: location id, menu name, country; author
+  logo.png, tile.png              the location's menu images (optional)
+  .manifest.json                  what was downloaded, from where and when
+  _draw/                          roads for drawing on the map (cache)
+  ss1/                            a stage: stage id la_fauge_ss1
+    ss1.route.geojson               its route: the line, its marks, its side roads
+    ss1.toml                        the stage file: timing, surfaces, side roads, settings (see Stage file)
+    ss1.pacenotes.json              its pacenotes changed by hand
+    ss1.pacenotes.fast.json         a named version of them
+    ss1.art.png                     its menu art (optional)
+    build/                          the cache
+      terrain/ terrain_fine/          LiDAR terrain: the stage area, and 0.5 m along the line
+      terrain_vista/                  25 m terrain ~5 km around (distant scenery)
+      roads/ route/ reach/            OSM roads; the line; the line the data was fetched around
+      side_candidates/ junctions/     side roads that may be kept, and those kept
+      canopy/ pointcloud/ imagery/    canopy height, LiDAR ground intensity, aerial imagery
+      centreline/                     the centre line measured on the data: width, profile, LiDAR suggestion
+      surface/ package/               made by Build: the road surface; the stage package (optional)
+      viewer/ import/                 pictures for the app's map
+      manifest.json                   each step's fingerprint: what is out of date
+    stage_ir/<IR id>/               the results: the Stage IR
+  ss2/
+  ...
 ```
 
-- The **location id** is the project title in lowercase with `_` (`La Fauge` → `la_fauge`); it names the
-  folders. A **stage id** is the location id and the stage code (`la_fauge_ss1`); commands take it
+- **A project is a folder** with `<folder name>.acrmg` in it.
+- **A stage is a folder** in the project with `<folder name>.toml` in it. Its **stage id** is
+  `<project>_<stage>`: `la_fauge/ss1/ss1.toml` is `la_fauge_ss1`. The command line takes it
   (`acr-map-generator build la_fauge_ss1`).
-- The menu name in the game is `location.toml`'s `name`, the project title. Leave the country out of it
-  (`La Fauge`, not `FR La Fauge`): it is `country`, shown by its flag.
-- A stage's file is named after its code only (`ss1.toml`): changing its place (Maurines) moves nothing.
+- **Files of a stage start with its name** (`ss1.pacenotes.json`, `ss1.art.png`).
+- Names: lowercase letters, digits and `_`. The location's menu name ("La Fauge") gives the project's id
+  (`la_fauge`). Leave the country out of the name: it is the project file's `country`, shown by its flag.
 
-## Opening and saving
+## Saving, renaming, deleting
 
-- **Open** any route file (KML, KMZ, GPX, GeoJSON), wherever it is: it is only read.
-- **Save** writes the route file into the project, `locations/<location>/<location>.acrmg.kml`, beside the stage
-  files. Save is on for a route file that is not the project's yet, even with nothing changed.
-- **Opening the same route file again** opens the saved one (the file line at the top says so), so the edits saved
-  before are there.
-- **Opening a project by its folder:** `uv run --extra gui acr-map-generator-gui locations/la_fauge`.
-- **Build** (step 2) writes the stage files from the route as it is in the app, then builds.
-
-## Renaming a project
-
-Rename the location in the app (step 1, click the location) and Save: the app asks first, then moves
-`locations/<old>/` to `locations/<new>/` and with it the stage ids (`la_fauge_ss1` becomes `lozere_2026_ss1`),
-their cache in `data/`, their Stage IRs in `out/`, Stage IR ids that were the stage ids, and the saved route file.
-Nothing is downloaded again.
+- **Save** (Ctrl+S) writes each stage's route file and the pacenotes changed in Pacenotes. A route file a project
+  was made from (KML, KMZ, GPX, GeoJSON) is only read. **Export KML** writes all the stages as one KML to share.
+- **Renaming the location** renames the project folder on the next Save (asked first), and with it the stage ids
+  (`la_fauge_ss1` becomes `lozere_2026_ss1`). **Renaming a stage** (SS1 to SS4) moves `ss1/` to `ss4/` with its
+  files, data and Stage IRs. Nothing is downloaded again.
+- **Delete stage** (right-click it in the tree) strikes it through until Save, which puts its folder in the recycle
+  bin.
 
 > **A stage already installed in the game** stays there under its old name and is not updated any more: remove it
 > there, then build and install it again.
 
-**Renaming a stage** (its code, SS1 to SS4) works the same way: `ss1.toml` becomes `ss4.toml` with its `ss1.*` files,
-its data, its Stage IR and its names. **Apply** in the location panel saves at once (and asks first when the name
-changed).
+## Moving a project to another computer
+
+Zip its folder and unzip it into the other computer's projects folder. To keep the zip small, leave out the stages'
+`build/` and `stage_ir/` and the project's `_draw/`: the app makes them again.
 
 ## Examples
 
-The repository's `examples/` has projects in the same layout:
-[`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge) (three stages
-with a route file, hand-drawn centre line stretches and pacenote edits) and
-[`examples/corsica/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/corsica) (the first stage driven
-in the game). To use one, copy its folder into `locations/`:
-
-```
-cp -r examples/la_fauge locations/        # Windows: xcopy /e /i examples\la_fauge locations\la_fauge
-uv run --extra gui acr-map-generator-gui locations/la_fauge
-```
-
-The details: [locations/README.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/locations/README.md) and
-[examples/README.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/examples/README.md).
+The repository's `examples/` has projects in this layout:
+[`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge) (three stages, with
+lines refined by hand and pacenote edits) and
+[`examples/corsica/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/corsica) (the first stage
+driven in the game). Open the folder in the app, or copy it into your projects folder first to keep the original.
 
 See also: [App (GUI)](App), [Route files](Route-files), [Stage file](Stage-file).

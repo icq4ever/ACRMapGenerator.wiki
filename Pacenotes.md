@@ -73,7 +73,7 @@ When open data says nothing about a call, ACRMG leaves it out.
 
 ## Writing them down: notation
 
-There is no single standard. Each crew writes its own way, and books differ on details (some even number the corners the other way round, 1 being the fastest). The table below is the style ACRMG's app writes the calls in (step 3, "note style"; the legend switches back to the game's own words). It follows what the sources below have in common.
+There is no single standard. Each crew writes its own way, and books differ on details (some even number the corners the other way round, 1 being the fastest). The table below is the style ACRMG's app writes the calls in (the Pacenotes step, "note style"; the legend switches back to the game's own words). It follows what the sources below have in common.
 
 How a call is read, in order. This is the order of the game's own stages (Caution 114 times before the corner and 14 after; Brake 78 before and 42 after; every other word after; the corner's shape before the cut):
 

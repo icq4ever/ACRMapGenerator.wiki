@@ -1,9 +1,10 @@
 # Screenshots
 
-> The [app](App) **in development** (December 2026), not in a release yet. The stages are La Fauge test stages in
+> The [app](App) in development (December 2026), before 0.4.0: Build was step 2 then, Pacenotes step 3 (now Route,
+> Pacenotes, Menu, Build, Install). The stages are La Fauge test stages in
 > France: IGN LiDAR HD terrain, OpenStreetMap roads.
 
-## Step 1: Route
+## Route
 
 **Three stages in one route file.** The route file is the location: its name and description go to the game's
 menu, each folder is a stage. Lines snap to the OpenStreetMap roads as you draw.
@@ -22,7 +23,7 @@ by hand (+Draw).
 
 ![Step 1: SS1's 27 side roads, each with its surface and length](images/app-step1-side-roads.jpg)
 
-## Step 2: Build
+## Build
 
 **Terrain.** IGN LiDAR HD ground model at 0.5 m (trees and buildings removed), 60 m either side of the road. The
 yellow line is the road the build uses; the elevation profile runs along the bottom with the start, splits and finish.
@@ -45,7 +46,7 @@ pink). Orbit around it, or Drive along the road. The build steps and their times
 
 ![Step 2: 3D view of the stage corridor with aerial imagery](images/app-step2-3d.jpg)
 
-## Step 3: Pacenotes
+## Pacenotes
 
 **The calls on the map.** Computed from the LiDAR centre line: SS2 has 57 corners in 42 calls, each card in its
 grade's colour (6 = fastest, 1 = slowest, square, hairpin, flat, kink...). The call list is on the left, the calls

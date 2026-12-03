@@ -1,9 +1,10 @@
 # Stage file (TOML)
 
-Every stage is one TOML file in its project's folder, `locations/<location>/<stage>.toml` (stage id
-`<location>_<stage>`); the folder's `location.toml` says how the location is listed in the game's menu
-([Projects and folders](Projects-and-folders)). The stage file says where the road is (waypoints on OpenStreetMap
-roads), where the timing points are, where the surface changes, and how the stage is listed. Everything
+Every stage is one TOML file in its folder in the project, `<project>/<stage>/<stage>.toml` (stage id
+`<project>_<stage>`); the project file `<project>.acrmg` says how the location is listed in the game's menu
+([Projects and folders](Projects-and-folders)). The road itself is the line in the stage's route file
+(`<stage>.route.geojson`); the stage file says where the timing points are, where the surface changes, which side
+roads are kept, and how the stage is listed. Everything
 else (the road surface itself, its width and height, the terrain) is measured from LiDAR when the stage is built.
 
 The full reference is [docs/stage-format.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md)
@@ -24,7 +25,7 @@ table in the reference.
 
 | Stage file | Assetto Corsa Rally |
 |---|---|
-| `[location]` id, name, country, surface (in `location.toml`) | menu location (`DT_TracksLocations`): flag, surface category Gravel / Tarmac / Snow |
+| `[location]` id, name, country, surface (in the project file `<project>.acrmg`) | menu location (`DT_TracksLocations`): flag, surface category Gravel / Tarmac / Snow |
 | `[stage]` name | stage in the menu (`DT_Tracks` / `DT_TracksVariants`) |
 | `[timing]` start | `RaceSector0`: start line; the car waits and the start trigger stands just before it |
 | `[timing]` splits (two) | `RaceSector1`, `RaceSector2`: the game always has three sectors |
@@ -37,10 +38,10 @@ table in the reference.
 
 The La Fauge project in the repository:
 [`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge), made with
-`import-route --all` from its route file and then refined in the app. Its `location.toml`:
+`import-route --all` from its route file and then refined in the app. Its project file `la_fauge.acrmg`:
 
 ```toml
-schema = "acrmg/location"
+schema = "acrmg/project"
 version = 1
 
 [location]
@@ -49,7 +50,7 @@ name = "La Fauge"
 country = "FR"
 ```
 
-and the first stage, `ss1.toml` (stage id `la_fauge_ss1`; shortened). Which fields the import fills, which you
+and the first stage, `ss1/ss1.toml` (stage id `la_fauge_ss1`; shortened; its line is in `ss1/ss1.route.geojson`). Which fields the import fills, which you
 fill and which the build measures:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
@@ -68,21 +69,6 @@ code = "SS1"
 roads = ["D 413", "D 13"]
 surface = "TarmacSmooth"          # from the line start (placemark TarmacSmooth)
 
-[[route.waypoints]]               # line start: where the road begins (run-up before the start)
-name = "line start (D 65)"
-lat = 44.8680351
-lon = 3.1069478
-
-[[route.waypoints]]               # a road node the router needs to follow the line
-name = "via (Chemin des Espagnols)"
-lat = 44.8674169
-lon = 3.0951270
-
-[[route.waypoints]]               # line end: after the stop
-name = "line end (Rue du Champ Grand)"
-lat = 44.8856526
-lon = 3.0831990
-
 [[route.surfaces]]                # gravel from here on (placemark GravelHard)
 surface = "GravelHard"
 lat = 44.8690471
@@ -99,21 +85,15 @@ splits = [{ lat = 44.8676926, lon = 3.0875086 }, { lat = 44.8782850, lon = 3.085
 finish = { lat = 44.8851119, lon = 3.0855985 }
 stop = { lat = 44.8853474, lon = 3.0840193 }
 
-[[centreline.manual]]             # the app's step 2: a stretch of the centre line drawn by hand
-points = [[3.1069736, 44.8680243], [3.1074558, 44.8678220], ...]
-
 [export.stage_ir]
 id = "la_fauge_ss1"
 ```
 
 ## Rules in short
 
-- **Route:** from the line start (where the road begins, 80 m or more before the start line) to the line end (15 m
-  or more after the stop). Waypoints are OSM road nodes: the two ends and any junction where the route could go
-  another way.
-- **No OSM road:** a waypoint with `link = "line"` is used where it is and reached by a straight line, for a
-  stretch OSM has no road for (the import writes these where the drawn line leaves the OSM roads). The LiDAR still
-  finds the road there.
+- **Route:** the line in the stage's route file is the road, from where the road begins (80 m or more before the
+  start line) to 15 m or more after the stop. The build follows it as it is; the LiDAR gives a suggestion to refine
+  it by. Files with `[[route.waypoints]]` or `[[centreline.manual]]` (before 0.4.0) are refused.
 - **Surfaces:** `route.surface` is the surface at the line start. Each `[[route.surfaces]]` point changes it
   "from here on". Names are the game's, 16 of them: `TarmacSmooth` (tarmac, like Alsace), `GravelHard` (gravel, like
   Wales), `GravelFine` (fine gravel, like Greece), `Rock`, the Swedish and Livigno snows and ice, and `Concrete`,

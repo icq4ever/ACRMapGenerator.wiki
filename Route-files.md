@@ -5,13 +5,14 @@
 > ([docs/route-import.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/route-import.md)). It writes
 > stage files in the format described on [Stage file (TOML)](Stage-file). Feedback on the rules below is welcome.
 
-A route file says **which roads** a stage uses and where the timing points and surface changes are. It is only a
-hint: the line is matched to OpenStreetMap roads, and the road itself is measured from LiDAR. The import writes a
-normal stage file per stage, `locations/<location>/<stage>.toml` ([Stage file](Stage-file)), which you can edit
-afterwards. Where everything goes: [Projects and folders](Projects-and-folders).
+A route file gives each stage's **line** and where the timing points and surface changes are. The line is the
+road: the build follows it as drawn (OSM gives the road names and surfaces; the LiDAR finds a suggestion to refine it
+by). New project from a route file, or the import, makes a project: one folder per stage with its route file
+`<stage>/<stage>.route.geojson` and its stage file `<stage>/<stage>.toml` ([Stage file](Stage-file)). The route file
+you opened is only read. Where everything goes: [Projects and folders](Projects-and-folders).
 
 ```
-route file (KML/GPX) ──► import-route ──► locations/<location>/<stage>.toml ──► build ──► out/.../Stage IR ──► builder ──► ACR stage
+route file (KML/GPX) ──► New project / import-route ──► <project>/<stage>/ ──► Fetch, Build ──► <stage>/stage_ir/ ──► builder ──► ACR stage
 ```
 
 ## One file is one location, one folder is one stage
@@ -28,8 +29,9 @@ As in the game's menu, where a location such as Wales lists its stages:
 uv run acr-map-generator import-route --all lozere.kml
 ```
 
-writes the project `locations/lozere/`: its `location.toml` (the location Lozère, name from the file, country from
-the position) and one stage file per folder, `ss1.toml`, `ss2.toml`, ... (stage ids `lozere_ss1`, `lozere_ss2`). A line without placemarks (a liaison) is skipped. One file
+writes the project `lozere/` in the projects folder: its project file `lozere.acrmg` (the location Lozère, name
+from the file, country from the position) and one folder per stage, `ss1/`, `ss2/`, ... (stage ids `lozere_ss1`,
+`lozere_ss2`). A line without placemarks (a liaison) is skipped. One file
 holds a whole rally or region, which makes it easy to share.
 
 ## Drawing a route
@@ -56,7 +58,8 @@ The import only takes the roads and the positions from the file; the road shape 
 Open the file in the app and the stages are on the map, matched to the roads. What makes it the easy way:
 
 - **Lines snap to the roads.** Draw a new stage in the app and each click is joined to the last one along the
-  OpenStreetMap roads; a line from another tool is matched to them too. A rough line is enough.
+  OpenStreetMap roads. A line from another tool is kept as drawn: refine it in the app over the LiDAR and the
+  aerial imagery.
 - **The placemarks are ready-made.** Start, splits, finish, stop and every surface are buttons: click the route and
   pick one. No names to type, no typos, and they sit exactly on the route.
 - **Surfaces start from OpenStreetMap.** The app suggests tarmac or gravel from each road's OSM tags (its `surface`,
@@ -66,9 +69,8 @@ Open the file in the app and the stages are on the map, matched to the roads. Wh
   kind.
 - **Seen at once.** Every change matches the route again and updates the surface stretches, the timed length and the
   warnings (a click on a warning shows the place).
-- **Saved with the project.** The app writes the placemarks into its own copy of the KML,
-  `locations/<location>/<location>.acrmg.kml` (keeping your folders, styles and notes; the file you opened is only
-  read), and writes the stage files beside it. GPX export is planned.
+- **Saved with the project.** Save writes each stage's route file (`<stage>/<stage>.route.geojson`) in the
+  project; the file you opened is only read. Export KML writes all the stages as one KML to share again.
 
 So a stage is: draw the line in Google Earth (or in the app), open it in the app, put the marks on, save.
 
@@ -81,8 +83,8 @@ How to draw:
   description.
 - **One line in the folder**, drawn **in driving order** (the order of the points is the driving direction). Call it
   anything, e.g. `route`.
-- The points don't have to be exact: the line is matched to OSM roads. Put a point at junctions and big corners so
-  the line clearly follows one road. Lines that pass a junction twice or cross themselves are fine.
+- **The line is the road**: draw it along the road (the app's New stage follows the OSM roads for you), then refine
+  it in the app over the LiDAR and the aerial imagery. Lines that pass a junction twice or cross themselves are fine.
 - **Start the line 100–200 m before the start line** and **end it past the stop**. The line's first point is where
   the road begins in the game. If the run-up is shorter than 80 m, the import extends the route back along the road.
 - Don't draw a closed shape (polygon).
@@ -175,7 +177,7 @@ stage files: [`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/
 can be shared (ODbL). Which field comes from where:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
-Every import also writes these two views to `data/<stage>/import/`: `route.png` (like the image above) and
+Every import also writes these two views to `<stage>/build/import/`: `route.png` (like the image above) and
 `route.html` (the same on an OpenStreetMap map in the browser).
 
 ## Checks
