@@ -10,8 +10,8 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 ## Pages
 
 - [App (GUI)](App): the desktop app in development, its five steps (Route, Pacenotes, Menu, Build, Install), what
-- [Screenshots](Screenshots): the app in development, step by step (route, side roads, LiDAR terrain, canopy, Stage IR, 3D, pacenotes, drive; taken before 0.4.0's step order)
   works and how to use it. The whole plan: [Roadmap](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md)
+- [Screenshots](Screenshots): the app in development, step by step (route, side roads, LiDAR terrain, canopy, Stage IR, 3D, pacenotes, drive; taken before 0.4.0's step order)
 - [Projects and folders](Projects-and-folders): the idea (a project is one location, a stage is one line, data is fetched around it, the steps) and what is in each folder; saving, renaming, the examples
 - [What is a Stage IR?](What-is-a-Stage-IR): what ACRMG produces, what is in it and what is not
 - [Stage file (TOML)](Stage-file): the stage file format (`acrmg/stage`), modelled on the game's own tables, and why it replaced the rally-maps.com-based one
