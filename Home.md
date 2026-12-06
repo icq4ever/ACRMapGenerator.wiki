@@ -5,7 +5,7 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 
 [![The app in development: a stage over LiDAR terrain and aerial imagery in 3D](images/app-step2-3d.jpg)](Screenshots)
 
-*The [app](App) in development: a stage over IGN <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain with aerial imagery, in 3D. More in [Screenshots](Screenshots).*
+*The [app](App) in development: a stage over <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain with aerial imagery, in 3D. More in [Screenshots](Screenshots).*
 
 ## Pages
 

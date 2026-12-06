@@ -9,7 +9,7 @@ The reference, kept in step with the code:
   project file, any number of stages.
 - **A stage** is one special stage of it (SS1, SS2, ...): a code, a place (its menu name, "Maurines") and **one
   line**. The line is the road, kept in the stage's route file. You draw it on the map along <abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> roads, or import it
-  from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, KMZ, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, GeoJSON), then refine it by hand. The build follows it as it is. Start, splits,
+  from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, <abbr title="A JSON format for map shapes">GeoJSON</abbr>), then refine it by hand. The build follows it as it is. Start, splits,
   finish, stop, surface changes and side roads are placed along it.
 - **The data is fetched around the line**: <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain, OSM roads, canopy height, point cloud and aerial imagery,
   kept in the stage's `build/` folder. When the line moves later, data is downloaded again only where it moved more
@@ -80,7 +80,7 @@ la_fauge/                       a project (folder name = location id)
   was made from (KML, KMZ, GPX, GeoJSON) is only read. **Export KML** writes all the stages as one KML to share.
 - **Renaming the location** renames the project folder on the next Save (asked first), and with it the stage ids
   (`la_fauge_ss1` becomes `lozere_2026_ss1`). **Renaming a stage** (SS1 to SS4) moves `ss1/` to `ss4/` with its
-  files, data and Stage IRs. Nothing is downloaded again.
+  files, data and <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IRs</abbr>. Nothing is downloaded again.
 - **Delete stage** (right-click it in the tree) strikes it through until Save, which puts its folder in the recycle
   bin.
 

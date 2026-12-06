@@ -10,7 +10,7 @@ open data (LiDAR, OSM, imagery) ──► ACRMG ──► Stage IR ──► bui
 
 - **Data, not looks.** The IR records what is where on the real road: the road surface, the terrain, timing points and, later, trees and roadside objects. How the stage looks in a game is up to the builder, which maps the data onto the game's own assets.
 - **Reproducible.** The same open data and settings give the same IR. Anyone can check where every point came from.
-- **Game independent.** The IR has no game files in it. It can be published under the stage licence (CC BY-SA 4.0), and a builder for another game could read it too.
+- **Game independent.** The IR has no game files in it. It can be published under the stage licence (<abbr title="Creative Commons Attribution-ShareAlike: free use with credit; what is made from it carries the same licence">CC BY-SA</abbr> 4.0), and a builder for another game could read it too.
 - **Shared contract.** The format is defined by [acr-extrastages](https://github.com/cherrymcgerry/acr-extrastages) (schema `acrxs/stage-ir` version 2). ACRMG is one producer of it.
 
 ## What is in it

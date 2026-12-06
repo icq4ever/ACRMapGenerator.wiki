@@ -2,7 +2,7 @@
 
 > The [app](App) in development (December 2026), before 0.4.0: Build was step 2 then, Pacenotes step 3 (now Route,
 > Pacenotes, Menu, Build, Install). The stages are La Fauge test stages in
-> France: IGN <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> HD terrain, OpenStreetMap roads.
+> France: <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> HD terrain, OpenStreetMap roads.
 
 ## Route
 
@@ -25,7 +25,7 @@ by hand (+Draw).
 
 ## Build
 
-**Terrain.** IGN LiDAR HD ground model at 0.5 m (trees and buildings removed), 60 m either side of the road. The
+**Terrain.** <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> LiDAR HD ground model at 0.5 m (trees and buildings removed), 60 m either side of the road. The
 yellow line is the road the build uses; the elevation profile runs along the bottom with the start, splits and finish.
 
 ![Step 2: the shaded LiDAR terrain under the stage](images/app-step2-terrain.jpg)

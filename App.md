@@ -31,7 +31,7 @@ What a project is and where everything goes: [Projects and folders](Projects-and
 ## Step 1: Route
 
 - **New project**: empty (then right-click the location: **New stage**, or N, and click points: each leg follows
-  the roads), or from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, KMZ, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, GeoJSON, one folder per stage; the file is only read). See
+  the roads), or from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, <abbr title="A JSON format for map shapes">GeoJSON</abbr>, one folder per stage; the file is only read). See
   [Route files](Route-files).
 - **Marks**: start, splits, finish, stop and surface changes, from ready-made buttons. Surfaces start from
   OpenStreetMap's tags (faint tags; "Add as placemarks" takes them all).
@@ -50,7 +50,7 @@ What a project is and where everything goes: [Projects and folders](Projects-and
 | **L** | the line: drag a vertex, double-click to round through it, drag a faint middle point to add one, right-click to delete; click an end, then Shift+click the map to extend it along the roads |
 | **N** | a new stage |
 | **A** | add a side road; **Z**: a side-road zone (a polygon with the side roads' length) |
-| **B** | background: OpenStreetMap, IGN aerial, IGN infrared (France) |
+| **B** | background: OpenStreetMap, <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> aerial, <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> infrared (France) |
 | **R**, **M** | route lines, placemarks on / off; hold **Space** to hide everything drawn |
 | **D** | tape measure, snapped to the route |
 | double-click a stage, **F2** | rename (the stage code) |

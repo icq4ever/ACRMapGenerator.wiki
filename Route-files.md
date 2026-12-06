@@ -42,7 +42,7 @@ released, the placemarks can be drawn in the same tools as the lines (names belo
 
 ### Drawing the lines
 
-Any tool that exports <abbr title="Google Earth's file format for places and lines">KML</abbr>, KMZ, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr> or GeoJSON works:
+Any tool that exports <abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr> or <abbr title="A JSON format for map shapes">GeoJSON</abbr> works:
 
 - **Google Earth (web)** (recommended): one folder per stage with the line in it, then *File → Export as KML file*.
   The clearest interface: folders, and placemark names shown on the map.
@@ -64,7 +64,7 @@ Open the file in the app and the stages are on the map, matched to the roads. Wh
   pick one. No names to type, no typos, and they sit exactly on the route.
 - **Surfaces start from OpenStreetMap.** The app suggests tarmac or gravel from each road's OSM tags (its `surface`,
   else its type: tracks are gravel), shown as faint tags. Take them all with one click, or one by one.
-- **Checked against the aerial imagery.** Switch the background to IGN aerial or infrared imagery (B), hide the
+- **Checked against the aerial imagery.** Switch the background to <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> aerial or infrared imagery (B), hide the
   lines while you look (hold Space), drag a surface change to where the road really changes, click it to change its
   kind.
 - **Seen at once.** Every change matches the route again and updates the surface stretches, the timed length and the
@@ -158,7 +158,7 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 
 [![SS1 Maurines as the import reads it: route on OpenStreetMap roads, placemarks with their distances, surface stretches](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported-v3.jpg)](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported-v3.jpg)
 
-*Imagery © IGN – BD ORTHO (Etalab 2.0). Roads © OpenStreetMap contributors (<abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>). North up.*
+*Imagery © <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> – <abbr title="IGN's orthophoto of France">BD ORTHO</abbr> (<abbr title="Licence Ouverte 2.0 (France, Etalab): free use, commercial included, with credit">Etalab 2.0</abbr>). Roads © OpenStreetMap contributors (<abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>). North up.*
 
 | Along the route | Placemark | |
 |---|---|---|
@@ -173,7 +173,7 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 
 The repository has this stage, redrawn in the app (it now starts on the D 65), with two more, from route file to
 stage files: [`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge)
-(`la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and IGN data, so it
+(`la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> data, so it
 can be shared (<abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>). Which field comes from where:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
