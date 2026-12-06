@@ -2,7 +2,7 @@
 
 ACRMG builds stages only from open data. This page lists, per country, the national data a stage needs: **terrain** (elevation), **trees** (canopy height) and **ground imagery** (orthophotos). Roads come from OpenStreetMap everywhere.
 
-Last checked: 2026-11 (aerial imagery licences: 2026-12). Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source. Always check the licence page again before writing a provider.
+Last checked: 2026-11 (aerial imagery licences, the UK and Ireland: 2026-12). Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source. Always check the licence page again before writing a provider.
 
 ## What ACRMG uses
 
@@ -61,6 +61,10 @@ ACRMG column:
 | Country | Terrain | Trees | Imagery | Licence | ACRMG |
 |---|---|---|---|---|---|
 | Wales (UK) | [Welsh Government LiDAR](https://datamap.gov.wales/) DTM 1 m | DSM − DTM 1 m | none open (APGB is internal use) | Open Government Licence v3.0 | supported (imagery: Sentinel-2) |
+| England (UK) | [EA LIDAR Composite DTM](https://environment.data.gov.uk/) 1 m (~99%), point cloud (5 km zips) | EA Vegetation Object Model 1 m, or first-return DSM − DTM | Vertical Aerial Photography: OGL but patchy (flood/coast projects), ECW zips, no tile service; APGB and OS not open | OGL v3 | ready (WCS rate-limited: needs throttling) |
+| Scotland (UK) | [Scottish Remote Sensing Portal](https://remotesensingdata.gov.scot/) 0.5–1 m, patchy (national survey 2025–27 in progress), COGs on a public S3 bucket | DSM − DTM | none open | OGL v3 (Phase 2 point cloud: non-commercial) | ready |
+| Northern Ireland (UK) | [OSNI](https://www.opendatani.gov.uk/) 10 m DTM, all of NI; 1 m LiDAR on ~14% (river basins) | DSM − DTM on the 1 m patches | LPS ortho is paid; DAERA 10 cm coastal strip only (OGL, tiles) | OGL v3 | limited (10 m) |
+| Ireland | [GSI Open Topographic LiDAR](https://www.gsi.ie/) 1–2 m, patchy (national roads, towns, SE coast) | rarely (few DSMs) | Tailte Éireann ortho is not open | CC BY 4.0 (attribution per tile: GSI / OPW / TII) | limited (patchy) |
 | France | [LiDAR HD](https://geoservices.ign.fr/lidarhd) MNT 0.5 m, point cloud | MNH canopy height 0.5 m | BD ORTHO 20 cm | Etalab Licence Ouverte 2.0 | supported |
 | Spain | [PNOA-LiDAR](https://centrodedescargas.cnig.es/) MDT 2 m, point cloud | DSM − DTM | PNOA 25 cm | CC BY 4.0 (fixed attribution wording) | imagery supported; terrain ready |
 | Spain (Catalonia) | [ICGC](https://www.icgc.cat/) DTM 0.5 m, LiDAR | DSM − DTM | ICGC ortho | CC BY 4.0 | ready |
@@ -89,6 +93,7 @@ ACRMG column:
   - Estonia's licence is not CC: attribute agency, dataset and date, and link the licence text.
   - Copernicus DEM carries an "all rights reserved" notice that conflicts with CC BY-SA if raw data is redistributed. ACRMG uses it only as a stopgap where no national terrain serves; check its notice before sharing such a stage.
 - **Registration needed.** Sweden (Geotorget), Japan (download site), Croatia, Greece.
+- **UK and Ireland imagery.** No open national orthophoto with a tile or map service in England, Scotland, Wales, Northern Ireland or Ireland: Sentinel-2 there.
 - **Not open or paid.** Finland 5 pts/m² laser data, Croatia DMR, Sardinia orthophotos (AGEA), Norway orthophotos (Norge i bilder), Sweden orthophotos.
 - **Still unconfirmed.** Greek licence, Portuguese orthophoto licence, Norwegian DOM1 and point-cloud licence, Croatian orthophoto download terms.
 - **Guardrails, signs, walls, junctions.** These come from OpenStreetMap tags where they are mapped. Coverage varies by region.
