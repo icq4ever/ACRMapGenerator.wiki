@@ -12,7 +12,7 @@ LiDAR centreline ──► ACRMG: corners, severity, calls ──► IR stage.js
 
 Code: [`src/acr_map_generator/export/pacenotes.py`](https://github.com/icq4ever/ACRMapGenerator/blob/main/src/acr_map_generator/export/pacenotes.py), run as part of the `stage-ir` step.
 
-1. **Resample and smooth.** The centreline is resampled every 2 m and smoothed with a Gaussian (σ = 8 m). The raw LiDAR centreline wobbles about ±0.2 m sideways. Without smoothing, that wobble shows up as extra "corners".
+1. **Resample and smooth.** The centreline is resampled every 2 m and smoothed with a Gaussian (σ = 8 m). The raw <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> centreline wobbles about ±0.2 m sideways. Without smoothing, that wobble shows up as extra "corners".
 2. **Find corners.**
    - Radius is measured over a ±5 m window.
    - A corner is a run of points tighter than 140 m that all turn the same way.

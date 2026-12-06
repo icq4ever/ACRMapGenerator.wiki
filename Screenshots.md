@@ -2,7 +2,7 @@
 
 > The [app](App) in development (December 2026), before 0.4.0: Build was step 2 then, Pacenotes step 3 (now Route,
 > Pacenotes, Menu, Build, Install). The stages are La Fauge test stages in
-> France: IGN LiDAR HD terrain, OpenStreetMap roads.
+> France: IGN <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> HD terrain, OpenStreetMap roads.
 
 ## Route
 
@@ -12,7 +12,7 @@ menu, each folder is a stage. Lines snap to the OpenStreetMap roads as you draw.
 ![Step 1: three stages of one location on the map](images/app-step1-stages.jpg)
 
 **One stage open.** Start, splits, finish and stop, and where the surface changes (TS = TarmacSmooth, GH = GravelHard),
-all as placemarks on the line. The stage file it writes (`stages/<id>.toml`) and the OSM roads it follows are listed
+all as placemarks on the line. The stage file it writes (`stages/<id>.toml`) and the <abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> roads it follows are listed
 on the left.
 
 ![Step 1: SS1 with its timing points and surface changes](images/app-step1-stage-marks.jpg)
@@ -35,7 +35,7 @@ road runs under trees (0.43 km on this stage), where the terrain cannot see the 
 
 ![Step 2: LiDAR vegetation height along the stage](images/app-step2-canopy.jpg)
 
-**Stage IR.** What the game gets: the road with its surfaces, edges and gates, and the co-driver's calls computed
+**<abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr>.** What the game gets: the road with its surfaces, edges and gates, and the co-driver's calls computed
 from the centre line (`4R 4L 810`, `HPL`, ...). See [What is a Stage IR?](What-is-a-Stage-IR) and
 [Pacenotes](Pacenotes).
 

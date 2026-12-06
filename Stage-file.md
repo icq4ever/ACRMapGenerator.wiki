@@ -1,11 +1,11 @@
 # Stage file (TOML)
 
-Every stage is one TOML file in its folder in the project, `<project>/<stage>/<stage>.toml` (stage id
+Every stage is one <abbr title="A plain-text settings format; ACRMG's stage files use it">TOML</abbr> file in its folder in the project, `<project>/<stage>/<stage>.toml` (stage id
 `<project>_<stage>`); the project file `<project>.acrmg` says how the location is listed in the game's menu
 ([Projects and folders](Projects-and-folders)). The road itself is the line in the stage's route file
 (`<stage>.route.geojson`); the stage file says where the timing points are, where the surface changes, which side
 roads are kept, and how the stage is listed. Everything
-else (the road surface itself, its width and height, the terrain) is measured from LiDAR when the stage is built.
+else (the road surface itself, its width and height, the terrain) is measured from <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> when the stage is built.
 
 The full reference is [docs/stage-format.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md)
 in the repository; it is the one kept in step with the code. This page is the overview.

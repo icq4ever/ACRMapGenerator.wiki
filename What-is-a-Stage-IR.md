@@ -1,6 +1,6 @@
 # What is a Stage IR?
 
-A **Stage IR** (intermediate representation) is what ACRMG produces: one folder per stage that describes a real road and its surroundings as data. It is not a game mod. A separate builder turns it into one.
+A **<abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr>** (intermediate representation) is what ACRMG produces: one folder per stage that describes a real road and its surroundings as data. It is not a game mod. A separate builder turns it into one.
 
 ```
 open data (LiDAR, OSM, imagery) ──► ACRMG ──► Stage IR ──► builder ──► Assetto Corsa Rally stage mod
@@ -17,7 +17,7 @@ open data (LiDAR, OSM, imagery) ──► ACRMG ──► Stage IR ──► bui
 
 | Part | What it is | Source |
 |---|---|---|
-| `stage.json` | Stage name and length, the coordinate frame, and the centreline as **gates** every 10 m (road edges, width, crossfall) | LiDAR terrain + OSM road |
+| `stage.json` | Stage name and length, the coordinate frame, and the centreline as **gates** every 10 m (road edges, width, crossfall) | <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain + <abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> road |
 | `stage.json` `timing` | Start, splits and finish | Chosen along the route |
 | `collision.glb` | The drivable ground: terrain mesh within 250 m of the road, tagged with surface types (tarmac, gravel, verge, …) | LiDAR terrain |
 | `render/vista.glb` | Distant scenery ring (hills on the horizon) | Elevation data |

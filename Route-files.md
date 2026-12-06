@@ -6,7 +6,7 @@
 > stage files in the format described on [Stage file (TOML)](Stage-file). Feedback on the rules below is welcome.
 
 A route file gives each stage's **line** and where the timing points and surface changes are. The line is the
-road: the build follows it as drawn (OSM gives the road names and surfaces; the LiDAR finds a suggestion to refine it
+road: the build follows it as drawn (<abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> gives the road names and surfaces; the <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> finds a suggestion to refine it
 by). New project from a route file, or the import, makes a project: one folder per stage with its route file
 `<stage>/<stage>.route.geojson` and its stage file `<stage>/<stage>.toml` ([Stage file](Stage-file)). The route file
 you opened is only read. Where everything goes: [Projects and folders](Projects-and-folders).
@@ -42,7 +42,7 @@ released, the placemarks can be drawn in the same tools as the lines (names belo
 
 ### Drawing the lines
 
-Any tool that exports KML, KMZ, GPX or GeoJSON works:
+Any tool that exports <abbr title="Google Earth's file format for places and lines">KML</abbr>, KMZ, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr> or GeoJSON works:
 
 - **Google Earth (web)** (recommended): one folder per stage with the line in it, then *File → Export as KML file*.
   The clearest interface: folders, and placemark names shown on the map.
@@ -158,7 +158,7 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 
 [![SS1 Maurines as the import reads it: route on OpenStreetMap roads, placemarks with their distances, surface stretches](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported-v3.jpg)](https://raw.githubusercontent.com/wiki/icq4ever/ACRMapGenerator/images/route-files-ss1-imported-v3.jpg)
 
-*Imagery © IGN – BD ORTHO (Etalab 2.0). Roads © OpenStreetMap contributors (ODbL). North up.*
+*Imagery © IGN – BD ORTHO (Etalab 2.0). Roads © OpenStreetMap contributors (<abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>). North up.*
 
 | Along the route | Placemark | |
 |---|---|---|
@@ -174,7 +174,7 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 The repository has this stage, redrawn in the app (it now starts on the D 65), with two more, from route file to
 stage files: [`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge)
 (`la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and IGN data, so it
-can be shared (ODbL). Which field comes from where:
+can be shared (<abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>). Which field comes from where:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 
 Every import also writes these two views to `<stage>/build/import/`: `route.png` (like the image above) and

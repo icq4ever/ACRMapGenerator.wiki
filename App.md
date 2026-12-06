@@ -14,10 +14,10 @@ bar at the bottom says what the app is doing.
 
 | Step | What it does | State |
 |---|---|---|
-| **1. Route** | Draw or import the stages, put on the timing points, surfaces and side roads, **Fetch** the data around each line, refine the line over LiDAR and aerial imagery | working |
+| **1. Route** | Draw or import the stages, put on the timing points, surfaces and side roads, **Fetch** the data around each line, refine the line over <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> and aerial imagery | working |
 | **2. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them, saved under a name; play them on the map, or drive the stage in 3D | working |
 | **3. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
-| **4. Build** | The Stage IR of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
+| **4. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
 | **5. Install** | Build the ACR mod with the builder and install it (for now with the builder's scripts, outside the app) | planned |
 
 Run it from a clone of the repository (a Windows download comes later):
@@ -31,11 +31,11 @@ What a project is and where everything goes: [Projects and folders](Projects-and
 ## Step 1: Route
 
 - **New project**: empty (then right-click the location: **New stage**, or N, and click points: each leg follows
-  the roads), or from a route file (KML, KMZ, GPX, GeoJSON, one folder per stage; the file is only read). See
+  the roads), or from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, KMZ, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, GeoJSON, one folder per stage; the file is only read). See
   [Route files](Route-files).
 - **Marks**: start, splits, finish, stop and surface changes, from ready-made buttons. Surfaces start from
   OpenStreetMap's tags (faint tags; "Add as placemarks" takes them all).
-- **Fetch** gets the stage's data around its line (terrain, OSM roads, canopy, point cloud, aerial imagery) and
+- **Fetch** gets the stage's data around its line (terrain, <abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> roads, canopy, point cloud, aerial imagery) and
   measures the line on it. The button is orange while there is something to fetch. Stretches not fetched yet show as
   red dashes; only those are downloaded. **Fetch all** does every stage that needs it.
 - After Fetch: **Checks** lists the LiDAR suggestion and the stretches worth a look (click one to go there); the

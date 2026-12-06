@@ -8,10 +8,10 @@ The reference, kept in step with the code:
 - **A location** is a place in the game's menu ("La Fauge", France). **A project is one location**: one folder, one
   project file, any number of stages.
 - **A stage** is one special stage of it (SS1, SS2, ...): a code, a place (its menu name, "Maurines") and **one
-  line**. The line is the road, kept in the stage's route file. You draw it on the map along OSM roads, or import it
-  from a route file (KML, KMZ, GPX, GeoJSON), then refine it by hand. The build follows it as it is. Start, splits,
+  line**. The line is the road, kept in the stage's route file. You draw it on the map along <abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> roads, or import it
+  from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, KMZ, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, GeoJSON), then refine it by hand. The build follows it as it is. Start, splits,
   finish, stop, surface changes and side roads are placed along it.
-- **The data is fetched around the line**: LiDAR terrain, OSM roads, canopy height, point cloud and aerial imagery,
+- **The data is fetched around the line**: <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain, OSM roads, canopy height, point cloud and aerial imagery,
   kept in the stage's `build/` folder. When the line moves later, data is downloaded again only where it moved more
   than 10 m.
 - **The steps** follow the work. Each one uses what the step before made:
