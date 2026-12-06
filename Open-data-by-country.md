@@ -6,7 +6,7 @@ Last checked: 2026-11 (aerial imagery licences, the UK and Ireland, how each dat
 
 ## What ACRMG uses
 
-What ACRMG uses where now, on `main` (2026-12-06; in the next release after 0.4.0). A stage gets each kind of data from
+What ACRMG uses where now (release 0.5.0, 2026-12-06). A stage gets each kind of data from
 its country's own open data where ACRMG has a source for it, and from a worldwide one elsewhere.
 
 | Where | Terrain | Trees (canopy height) | Point cloud | Aerial imagery (ground colour, map) |

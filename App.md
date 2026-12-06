@@ -1,6 +1,6 @@
 # App (GUI)
 
-> **Route, Pacenotes and Build work** (release 0.4.0). Menu and Install are planned. The plan:
+> **Route, Pacenotes and Build work** (release 0.5.0). Menu and Install are planned. The plan:
 > [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
@@ -30,8 +30,8 @@ What a project is and where everything goes: [Projects and folders](Projects-and
 
 ## Step 1: Route
 
-- **New project**: empty (then right-click the location: **New stage**, or N, and click points: each leg follows
-  the roads), or from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, <abbr title="A JSON format for map shapes">GeoJSON</abbr>, one folder per stage; the file is only read). See
+- **New project**: empty (then find the place, **Ctrl+F** in the box at the top right of the map: a name or
+  "lat, lon"; right-click the location: **New stage**, or N, and click points: each leg follows the roads), or from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, <abbr title="A JSON format for map shapes">GeoJSON</abbr>, one folder per stage; the file is only read). See
   [Route files](Route-files).
 - **Marks**: start, splits, finish, stop and surface changes, from ready-made buttons. Surfaces start from
   OpenStreetMap's tags (faint tags; "Add as placemarks" takes them all).
