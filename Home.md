@@ -18,5 +18,6 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 - [Surfaces](Surfaces): the game's physical materials, which ones the stock stages use (Wales = GravelHard, Greece = GravelFine), and the co-driver's surface calls
 - [Route files (KML, GPX)](Route-files): drawing stages in Google Earth (one file = one location, one folder = one stage) and importing them (`import-route --all`), and the placemark names it reads
 - [Pacenotes](Pacenotes): how the co-driver calls are computed from the road and turned into game calls, and what is not generated yet
+- [Supported countries](Supported-countries): what ACRMG uses in each country now (terrain, trees, point cloud, aerial imagery), and what the worldwide fallbacks mean for a stage
 - [Open data by country](Open-data-by-country): terrain, tree and imagery data each country publishes, licences, and whether ACRMG can use them
 - [EA WRC fan maps](EA-WRC-fan-maps): fan-traced maps of the EA SPORTS WRC game stages, for finding which roads they use
