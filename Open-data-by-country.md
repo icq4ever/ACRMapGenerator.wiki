@@ -2,11 +2,54 @@
 
 ACRMG builds stages only from open data. This page lists, per country, the national data a stage needs: **terrain** (elevation), **trees** (canopy height) and **ground imagery** (orthophotos). Roads come from OpenStreetMap everywhere.
 
-What ACRMG uses in each country now: [Supported countries](Supported-countries). This page is the survey behind it.
-
 Last checked: 2026-11 (aerial imagery licences: 2026-12). Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source. Always check the licence page again before writing a provider.
 
-## Summary
+## What ACRMG uses
+
+What ACRMG uses where now, on `main` (2026-12-06; in the next release after 0.4.0). A stage gets each kind of data from
+its country's own open data where ACRMG has a source for it, and from a worldwide one elsewhere.
+
+| Where | Terrain | Trees (canopy height) | Point cloud | Aerial imagery (ground colour, map) |
+|---|---|---|---|---|
+| France (incl. Corsica) | IGN LiDAR HD, 0.5 m | IGN LiDAR HD, 0.5 m | IGN LiDAR HD | IGN BD ORTHO, 20 cm |
+| Wales | Welsh Government LiDAR, 1 m | Welsh Government LiDAR, 1 m | — | Sentinel-2, 10 m (no open aerial imagery) |
+| Switzerland | Copernicus, 30 m | — | — | swisstopo SWISSIMAGE, 10 cm |
+| Austria | Copernicus, 30 m | — | — | basemap.at, 30 cm |
+| Spain | Copernicus, 30 m | — | — | IGN PNOA, 25 cm |
+| Czechia | Copernicus, 30 m | — | — | ČÚZK, 25 cm |
+| Estonia | Copernicus, 30 m | — | — | Maa- ja Ruumiamet, 40 cm |
+| USA (not Alaska) | Copernicus, 30 m | — | — | USGS (NAIP), about 1–2 m |
+| Japan | Copernicus, 30 m | — | — | GSI, 20–50 cm |
+| Québec | Copernicus, 30 m | — | — | MRNF, 25 cm |
+| Elsewhere | Copernicus, 30 m | — | — | Sentinel-2, 10 m |
+
+### What the worldwide data means for a stage
+
+- **Terrain from Copernicus (30 m)** is a surface model: under trees it gives the tree tops, so a forest road comes
+  out too high, and the road's shape is coarse. It lets you try a stage anywhere; a country's own LiDAR is needed
+  for a good one.
+- **No trees data:** side roads are trimmed by sight distance alone, not where trees close them in.
+- **No point cloud:** the road's centre line and width are measured from the terrain alone, not from the LiDAR
+  points.
+- **Sentinel-2 imagery (10 m)** colours the ground and the map, but at 10 m a pixel the road itself does not show.
+
+### Aerial imagery notes
+
+- **Québec:** the tile service names no licence of its own; it is used on the CC BY 4.0 licence of the same
+  imagery's dataset, still to be confirmed with the MRNF.
+- **Estonia:** the agency said it may lower the resolution or ask for a login later.
+- **A country's server is down during Fetch:** the stage gets Sentinel-2 instead, with a warning. The next build or
+  Update tries the country's server again; the app checks it in the background when the project opens and when the
+  stage is selected, and Fetch turns orange once it answers.
+- **Near a border:** a stage gets the data of the country its centre is in (borders from Natural Earth, about 1 km
+  off). A stage right on a border can name its source in its stage file, see
+  [docs/data-sources.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#aerial-imagery).
+- Each source's licence, the attribution a built stage carries, and how a country is added:
+  [docs/data-sources.md, "Aerial imagery"](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#aerial-imagery).
+
+Other countries are being added one at a time: [#38](https://github.com/icq4ever/ACRMapGenerator/issues/38).
+
+## What each country publishes
 
 ACRMG column:
 
@@ -34,7 +77,7 @@ ACRMG column:
 | Italy (Sardinia) | [Sardegna Geoportale](https://www.sardegnageoportale.it/) DTM 1 m, coast and towns only | unconfirmed | not open | CC BY 4.0 | limited |
 | Croatia | DGU DMR is paid | — | WMS only | — | no |
 | Greece | Ktimatologio DEM, licence unconfirmed | — | unconfirmed | unconfirmed | no (to check) |
-| Switzerland, Austria, USA, Québec | not surveyed here | — | national aerial imagery | see [Supported countries](Supported-countries) | imagery supported |
+| Switzerland, Austria, USA, Québec | not surveyed here | — | national aerial imagery | see [What ACRMG uses](#what-acrmg-uses) | imagery supported |
 | Elsewhere | Copernicus DEM GLO-30 (30 m surface model) | — | Sentinel-2 10 m | Copernicus licences | fallback (too coarse for road detail) |
 
 ## Notes
