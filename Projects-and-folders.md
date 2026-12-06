@@ -33,9 +33,20 @@ The reference, kept in step with the code:
 
 ## Where projects are
 
-In the **projects folder**: by default `ACR Map Generator` in your user folder on Windows, `Documents` on Linux and
-macOS. The app's **Settings** shows it and changes it (it moves or copies the projects there). A project opened from
-somewhere else works where it is.
+In the **work folder**'s `Projects` folder. The work folder is by default `ACR Map Generator` in your user folder on
+Windows (`%USERPROFILE%\ACR Map Generator`), in `Documents` on Linux and macOS; it will also hold data shared by all
+projects. The app's **Settings** shows the work folder and changes it (it moves or copies the projects into the new
+one's `Projects`). **Open** starts in the projects folder. A project opened from somewhere else works where it is.
+
+```
+ACR Map Generator/              the work folder
+  Projects/                     the projects
+    la_fauge/
+    corsica/
+```
+
+From 0.5.0 (before, projects went in the work folder itself): projects still at the top of the work folder are
+listed, and the app asks once, when it opens, whether to move them into `Projects`.
 
 ## Inside a project
 
@@ -89,7 +100,7 @@ la_fauge/                       a project (folder name = location id)
 
 ## Moving a project to another computer
 
-Zip its folder and unzip it into the other computer's projects folder. To keep the zip small, leave out the stages'
+Zip its folder and unzip it into the other computer's projects folder (`Projects` in the work folder). To keep the zip small, leave out the stages'
 `build/` and `stage_ir/` and the project's `_draw/`: the app makes them again.
 
 ## Examples
