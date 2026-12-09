@@ -3,15 +3,15 @@
 Notes that change more often than the docs in the repository.
 For how the tool works, start with the [README](https://github.com/icq4ever/ACRMapGenerator#readme) and [docs/architecture.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/architecture.md).
 
-[![The app in development: a stage over LiDAR terrain and aerial imagery in 3D](images/app-step2-3d.jpg)](Screenshots)
+[![The app in development: a stage over LiDAR terrain and aerial imagery in 3D](images/app-terrain-3d.jpg)](Screenshots)
 
 *The [app](App) in development: a stage over <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain with aerial imagery, in 3D. More in [Screenshots](Screenshots).*
 
 ## Pages
 
-- [App (GUI)](App): the desktop app in development, its five steps (Route, Pacenotes, Menu, Build, Install), what
+- [App (GUI)](App): the desktop app in development, its six steps (Route, Terrain, Pacenotes, Menu, Build, Install), what
   works and how to use it. The whole plan: [Roadmap](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md)
-- [Screenshots](Screenshots): the app in development, step by step (route, side roads, LiDAR terrain, canopy, <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr>, 3D, pacenotes, drive; taken before 0.4.0's step order)
+- [Screenshots](Screenshots): the app in development, step by step (route, side roads, LiDAR terrain, canopy, <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr>, 3D, pacenotes, drive; taken before 0.4.0's step order and 0.7.0's project bar)
 - [Projects and folders](Projects-and-folders): the idea (a project is one location, a stage is one line, data is fetched around it, the steps) and what is in each folder; saving, renaming, the examples
 - [What is a Stage IR?](What-is-a-Stage-IR): what ACRMG produces, what is in it and what is not
 - [Stage file (TOML)](Stage-file): the stage file format (`acrmg/stage`), modelled on the game's own tables, and why it replaced the rally-maps.com-based one

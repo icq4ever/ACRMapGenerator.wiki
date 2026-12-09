@@ -1,81 +1,182 @@
 # App (GUI)
 
-> **Route, Pacenotes and Build work** (release 0.5.0). Menu and Install are planned. The plan:
+> **Route, Terrain, Pacenotes, Build and Install work** (release 0.7.0). Menu is planned. The plan:
 > [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
-One desktop app takes a stage from a line on a map to the game, in five steps. The stage tree on the left stays the
-same in every step. The top line switches steps (Ctrl+1–5), the line under it holds the step's tools, and the status
-bar at the bottom says what the app is doing.
+One desktop app takes a stage from a line on a map to the game, in six steps. The **project bar** at the top holds
+New project, Open, Save, Export KML, the project's name and file and an unsaved mark, with Log, Settings and About on
+the right. Under it the steps' line switches steps (Ctrl+1–6), with the step's own buttons at its right (Fetch, Fetch
+all). The stage tree on the left stays the same in every step; the log opens in a panel at the bottom (Log, Ctrl+\`).
 
 ```
-(1) Route ── (2) Pacenotes ── (3) Menu ── (4) Build ── (5) Install
+(1) Route ── (2) Terrain ── (3) Pacenotes ── (4) Menu ── (5) Build ── (6) Install
 ```
 
 | Step | What it does | State |
 |---|---|---|
 | **1. Route** | Draw or import the stages, put on the timing points, surfaces and side roads, **Fetch** the data around each line, refine the line over <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> and aerial imagery | working |
-| **2. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them, saved under a name; play them on the map, or drive the stage in 3D | working |
-| **3. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
-| **4. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
-| **5. Install** | Build the ACR mod with the builder and install it (for now with the builder's scripts, outside the app) | planned |
+| **2. Terrain** | The road's surfaces and their look in the game per stretch, painted lines, and what goes beside the road (guardrails, parapets, ditches, walls), trees and buildings | working |
+| **3. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
+| **4. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
+| **5. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
+| **6. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
 
-Run it from a clone of the repository (a Windows download comes later):
+**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's and Pacenotes', which
+wait in a temporary file until then. Closing the app or opening another project says what would be lost and what is
+kept.
+
+What a project is and where everything goes: [Projects and folders](Projects-and-folders).
+
+## Getting started (Windows)
+
+1. **Install.** Download `ACRMapGenerator-<version>-windows-x64-setup.exe` from the
+   [Releases](https://github.com/icq4ever/ACRMapGenerator/releases) page and run it. It installs for you only, with no
+   administrator rights, in `%LOCALAPPDATA%\Programs\ACR Map Generator`. Keep that folder: not `Program Files`,
+   which is read only without administrator rights (the app writes next to itself). Windows SmartScreen may warn
+   that the publisher is unknown (the installer is not signed): More info, Run anyway.
+2. **Open Settings** (top right) and check the three folders (see [Settings](#settings)). The work folder and the
+   game's folder are found by themselves; the **builder work folder** must be chosen before Install.
+3. **Make a project:** New project, or Open one (the repository's `examples/` has two). Route, Terrain, Pacenotes
+   and Build need nothing more than the internet.
+4. **To put stages in the game** (step 6, Install), the builder also needs a few tools on your PC: PowerShell 7, the
+   .NET 10 SDK, Rust and the C++ Build Tools. The installer's last page, **What else you need**, links each one's
+   download; install them then or later. Install lists what is still missing (see [Install](#step-6-install)).
+
+A new version installs over the old one. Uninstalling (Windows' Apps list) removes only the program: the projects,
+the settings and the builder work folder stay.
+
+From a clone of the repository instead ([uv](https://docs.astral.sh/uv/), Windows or Linux):
 
 ```
 uv run --extra gui acr-map-generator-gui [project folder]
 ```
 
-What a project is and where everything goes: [Projects and folders](Projects-and-folders).
+## The map
+
+- **Find a place** (Ctrl+F) in the box at the top left: a name or "lat, lon".
+- **Layers and zoom** at the top right; the map's **tools** down the left side, in groups (View, Edit, Tools), each
+  with its key.
+- **The elevation** of the selected stage under the map in Route, Terrain and Build (**G** shows or hides it): the
+  mouse over the road marks its place on the graph, and the other way round.
 
 ## Step 1: Route
 
-- **New project**: empty (then find the place, **Ctrl+F** in the box at the top right of the map: a name or
-  "lat, lon"; right-click the location: **New stage**, or N, and click points: each leg follows the roads), or from a route file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, <abbr title="A JSON format for map shapes">GeoJSON</abbr>, one folder per stage; the file is only read). See
+- **New project**: a name and a country (type its name, pick it from the list with the flags). Empty (then find the
+  place; right-click the location: **New stage**, or N, and click points: each leg follows the roads), or from a route
+  file (<abbr title="Google Earth's file format for places and lines">KML</abbr>, <abbr title="A zipped KML file">KMZ</abbr>, <abbr title="GPS exchange format: tracks and routes from GPS devices and apps">GPX</abbr>, <abbr title="A JSON format for map shapes">GeoJSON</abbr>, one folder per stage; the file is only read). See
   [Route files](Route-files).
+- **Place**: a stage's menu name, typed or picked from **Suggest** (the villages at its start and finish, from
+  OpenStreetMap: "Start – Finish" or either one).
 - **Marks**: start, splits, finish, stop and surface changes, from ready-made buttons. Surfaces start from
   OpenStreetMap's tags (faint tags; "Add as placemarks" takes them all).
 - **Fetch** gets the stage's data around its line (terrain, <abbr title="OpenStreetMap: the open world map ACRMG takes roads from">OSM</abbr> roads, canopy, point cloud, aerial imagery) and
   measures the line on it. The button is orange while there is something to fetch. Stretches not fetched yet show as
   red dashes; only those are downloaded. **Fetch all** does every stage that needs it.
-- After Fetch: **Checks** lists the LiDAR suggestion and the stretches worth a look (click one to go there); the
-  views over the map (Terrain, Canopy, Point cloud; Stage IR, Surface and 3D once built) and the **elevation** under
-  the map (move over it to see the place, click to go there).
+- After Fetch: **Checks** lists the LiDAR suggestion and the stretches worth a look (click one to go there), and the
+  views over the map (Terrain, Canopy, Point cloud; Stage IR, Surface and 3D once built).
 - **Refining the line** (L) over those views: few vertices where it is straight, more in bends. A moved vertex joins
   its neighbours with a smooth curve; a double-click rounds the line through a vertex.
+- **The road's edges** (W): measured on the aerial imagery or the terrain; a side drawn by hand where they are wrong.
 
 | Key | |
 |---|---|
 | **E** | placemarks: drag to move, click the map to add, right-click to delete |
 | **L** | the line: drag a vertex, double-click to round through it, drag a faint middle point to add one, right-click to delete; click an end, then Shift+click the map to extend it along the roads |
+| **W** | the road's edges: draw a side by hand |
 | **N** | a new stage |
 | **A** | add a side road; **Z**: a side-road zone (a polygon with the side roads' length) |
-| **B** | background: OpenStreetMap, <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> aerial, <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> infrared (France) |
+| **B** | background: OpenStreetMap, the country's aerial imagery where there is one, else aerial / satellite |
 | **R**, **M** | route lines, placemarks on / off; hold **Space** to hide everything drawn |
-| **D** | tape measure, snapped to the route |
+| **D** | tape measure, snapped to the route: a new one each time; right-click takes the last point away, Esc clears it |
+| **G** | the elevation under the map |
 | double-click a stage, **F2** | rename (the stage code) |
 | right-click a stage | Delete stage (struck through until Save; then into the recycle bin) |
 | **Ctrl+Z**, **Ctrl+Y**, **Ctrl+S** | undo, redo, save |
 
 Keys go to where the mouse is: over the map, the map's keys work even after a field or button was clicked.
 
-## Step 2: Pacenotes
+## Step 2: Terrain
 
-The co-driver's calls, computed from the centre line as fetched: on the map, in a list and on a height timeline.
-Click a call to change it, click the road to add one, drag its label to move it. Words only a person knows
-(caution, jump, over crest) can be added, or a call of words alone. Changes wait in a temporary file until **Save**
-(with the rest of the project) or **Save as** under a name. Build puts the saved calls in the Stage IR.
+Per stage, after Fetch:
 
-**Map | 3D | Drive:** the calls play along the road on the map (Space), or in 3D: from above, or driving with the
-calls ahead and a co-driver reading them. 3D needs the Stage IR's terrain: when the stage has none, or its line
-changed, the app asks and builds it first (about 30 s), then opens. The calls in 3D are the ones being edited.
+- **Surfaces**: the road's stretches along the route (Detect suggests them from OSM's tags); each stretch's surface
+  and its **look** in the game (the asphalts, gravels and snow of the game's own stages), each change dragged along
+  the road, added or removed. They are the route's surface placemarks, as in Route.
+- **Painted lines** on the tarmac: edge lines, and a centre line where the road is wide enough.
+- **Roadside**: guardrails, parapets, ditches, walls and rockfaces. **Auto-place** puts the kinds ticked by rules on
+  the LiDAR terrain; the map's **Roadside** tools add one by hand (two clicks, on its side of the road, shown dashed
+  from the first click; a picture of each on the mouse over); an end is dragged along the road to move one;
+  right-click removes one. Every one placed is built, whatever is ticked: the ticks only choose what Auto-place
+  places. The **Placed** list folds open; a run picked in it glows on the map. Advanced settings are Auto-place's
+  rules.
+- **Trees and buildings** from the classified point cloud, placed by the build.
+- **Views** under it: the map, the LiDAR terrain shaded (where the cuts, banks and drops are), the canopy, the point
+  cloud, or the last build (Stage IR, surface, 3D). The stage's side roads show too (read only; a box in the legend
+  hides them).
+- **L**, **W**, **D**, **B**, **G** work as in Route; hold **Space** to hide the roadside; **Fetch** is here too.
+
+## Step 3: Pacenotes
+
+The co-driver's calls, computed from the centre line as fetched: on the map, in a list and on a height timeline
+(the surfaces shortened on it, TS, GF, GH; the whole name on the mouse over). Click a call to change it, click the
+road to add one, drag its label to move it. Words only a person knows (caution, jump, over crest) can be added, or a
+call of words alone. Changes wait in a temporary file until **Save** (with the rest of the project); **Keep as
+version** keeps them under a name too, **Back to version** returns to one. Build puts the saved calls in the Stage IR.
+
+- **S** shows the surfaces' colours on the road and a band on the timeline; **B**, **D** as in Route; **G** folds the
+  timeline.
+- **Map | 3D | Drive:** the calls play along the road on the map (Space), or in 3D: from above, or driving with the
+  calls ahead and a co-driver reading them (Space plays, C changes the call there, ← → 50 m back or on). 3D needs the
+  Stage IR's terrain: when the stage has none, or its line changed, the app asks and builds it first (about 30 s),
+  then opens. The calls in 3D are the ones being edited.
+
 See [Pacenotes](Pacenotes).
 
-## Step 4: Build
+## Step 5: Build
 
 Writes the stage files from the project and builds each stage (or all) in the background with progress; **Update**
 runs only what is out of date. Edits not saved yet are saved first. The road surface, the Stage IR (road edges, gates,
-timing) and a 3D view of it show on the map.
+timing) and a 3D view of it show on the map; the list on the left says where to look.
+
+## Step 6: Install
+
+Builds each stage's ACR mod from its Stage IR with the bundled builder and installs it in the game, next to the other
+stage mods: **Install** or **Remove** on a stage's row, **Install all** and **Uninstall all** on the steps' line (a few
+minutes a stage, with the game closed). Each stage shows not installed, installed or out of date. In the game's menu
+the stages are listed under the project's name.
+
+**What the builder needs** is listed, one row each, and folds once it is all there. **Check** looks again.
+
+| Row | How to get it |
+|---|---|
+| Assetto Corsa Rally | found in Steam; else choose it in [Settings](#settings) |
+| PowerShell 7 | `winget install --id Microsoft.PowerShell --source winget` |
+| .NET SDK 10 | `winget install --id Microsoft.DotNet.SDK.10 --source winget` |
+| Builder work folder on the game's drive | choose it in [Settings](#settings) |
+| retoc, acr-mappings | need [Rust](https://rustup.rs/) and the [C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (workload *Desktop development with C++*); the row shows the `cargo install …` command to run (into the builder work folder) |
+| Mappings (usmap) of the game's build | **Read them**: the app starts the game, reads it and closes it (a minute or two). Again after a game update. |
+| Host level extracted from the game | **Extract**: the app takes it from the game's files |
+| The game closed | close it before installing |
+
+Run the commands in a terminal, then restart the app or press Check (a new install of PowerShell or .NET is seen
+by programs started after it).
+
+## Settings
+
+**Settings** (top right) has two columns: the app's folders, and this project.
+
+| Folder | What it is | Default | Rules |
+|---|---|---|---|
+| **Work folder** | Your projects, in its `Projects` folder, next to data all projects share. New project makes them there, Open starts there. | `%USERPROFILE%\ACR Map Generator` (outside the folders OneDrive syncs) | Anywhere with room: a stage's data is hundreds of MB. **Change…** moves or copies the projects into the new one's `Projects` (you choose); **Default** goes back. |
+| **Assetto Corsa Rally** | The game's folder, the one with `acr` in it. Install puts the stages in its mods folder; Drive reads the co-driver's voice from it. | found in the Steam libraries | Change it only if it is not found, or for another copy of the game. **Default** looks in Steam again. |
+| **Builder work folder** | Where the builder keeps its tools (retoc, acr-mappings), the mappings of your game build, the host level taken from the game and the stages it builds. Several GB. | none: **choose it** | **On the same drive as the game** (the builder hard-links the game's files instead of copying them), and **not inside the app's folder**. E.g. game in `E:\SteamLibrary\...` → `E:\acr_work`. Changing it leaves the old one as it is. |
+
+**This project:** its **LiDAR download** (the classified point cloud for the trees, buildings and the road's surface,
+often hundreds of MB). **Delete it** frees the space; what was found in it stays, so the stages still build. It is
+downloaded again only when it must be read again (other choices, or a new line).
+
+The settings themselves are kept in `%LOCALAPPDATA%\ACRMapGenerator` (Linux `~/.local/share/ACRMapGenerator`).
 
 See also: [Projects and folders](Projects-and-folders), [Route files](Route-files), [Stage file](Stage-file),
 [Surfaces](Surfaces), [Pacenotes](Pacenotes).

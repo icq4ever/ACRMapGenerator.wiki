@@ -6,7 +6,7 @@ Last checked: 2026-11 (aerial imagery licences, the UK and Ireland, how each dat
 
 ## What ACRMG uses
 
-What ACRMG uses where now (release 0.5.0, 2026-12-06; Estonia's own terrain, canopy and point cloud on `main` since 2026-12-07, in the next release). A stage gets each kind of data from
+What ACRMG uses where now (release 0.7.0, 2026-12-10; Estonia's own terrain, canopy and point cloud since 0.6.0). A stage gets each kind of data from
 its country's own open data where ACRMG has a source for it, and from a worldwide one elsewhere.
 
 | Where | Terrain | Trees (canopy height) | Point cloud | Aerial imagery (ground colour, map) |

@@ -19,10 +19,12 @@ The reference, kept in step with the code:
 ```
                       you                                  the app
  1 Route      draw the line, its marks ───── Fetch ───► data around the line, centre line measured on it
- 2 Pacenotes  change, add, remove calls ◄──────────────  calls computed from the centre line
- 3 Menu       images, descriptions, credits
- 4 Build                                     ─────────► Stage IR: ground, scenery, road, gates, calls, menu
- 5 Install                                   ─────────► the builder makes the ACR mod from the Stage IR
+ 2 Terrain    surfaces and their look,  ◄──────────────  roadside, trees and buildings found in the data
+              roadside runs
+ 3 Pacenotes  change, add, remove calls ◄──────────────  calls computed from the centre line
+ 4 Menu       images, descriptions, credits
+ 5 Build                                     ─────────► Stage IR: ground, scenery, road, gates, calls, menu
+ 6 Install                                   ─────────► the builder makes the ACR mod from the Stage IR
 ```
 
 | | What | Size |
@@ -87,8 +89,11 @@ la_fauge/                       a project (folder name = location id)
 
 ## Saving, renaming, deleting
 
-- **Save** (Ctrl+S) writes each stage's route file and the pacenotes changed in Pacenotes. A route file a project
-  was made from (KML, KMZ, GPX, GeoJSON) is only read. **Export KML** writes all the stages as one KML to share.
+- **Save** (Ctrl+S, one for every step) writes each stage's route file and stage file, the location's name and
+  author, and the changes made in Terrain and Pacenotes, which wait until then in a temporary file beside the stage
+  file (`<stage>.terrain.~draft.toml`, `<stage>.pacenotes.~draft.json`; still there when the app is closed, shown
+  again next time). A route file a project was made from (KML, KMZ, GPX, GeoJSON) is only read. **Export KML** writes
+  all the stages as one KML to share.
 - **Renaming the location** renames the project folder on the next Save (asked first), and with it the stage ids
   (`la_fauge_ss1` becomes `lozere_2026_ss1`). **Renaming a stage** (SS1 to SS4) moves `ss1/` to `ss4/` with its
   files, data and <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IRs</abbr>. Nothing is downloaded again.
