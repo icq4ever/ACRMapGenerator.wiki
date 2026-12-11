@@ -113,7 +113,8 @@ Per stage, after Fetch:
   run picked in it glows on the map. Advanced settings are the rules Place by terrain uses, and the ditches' lining
   (concrete, gravel, or earth: dug in the soil); a ditch clicked on the map can have its own.
 - **Trees and buildings** from the classified point cloud, placed by the build; a box in the map's legend shows the
-  last build's on the map (in Props and Pacenotes too).
+  last build's on the map (in Props and Pacenotes too). **Far trees out to** (100-240 m, 100 by default) sets how far
+  past the max. distance the trees go: the farther, the longer the build reads the point cloud.
 - **Views** under it: the map, the LiDAR terrain shaded (where the cuts, banks and drops are), the canopy, the point
   cloud, or the last build (Stage IR, surface, 3D). The stage's side roads show too (read only; a box in the legend
   hides them).
