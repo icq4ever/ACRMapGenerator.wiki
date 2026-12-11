@@ -104,12 +104,12 @@ Per stage, after Fetch:
   and its **look** in the game (the asphalts, gravels and snow of the game's own stages), each change dragged along
   the road, added or removed. They are the route's surface placemarks, as in Route.
 - **Painted lines** on the tarmac: edge lines, and a centre line where the road is wide enough.
-- **Roadside**: guardrails, parapets, ditches, walls and rockfaces. **Auto-place** puts the kinds ticked by rules on
-  the LiDAR terrain; the map's **Roadside** tools add one by hand (two clicks, on its side of the road, shown dashed
-  from the first click; a picture of each on the mouse over); an end is dragged along the road to move one;
-  right-click removes one. Every one placed is built, whatever is ticked: the ticks only choose what Auto-place
-  places. The **Placed** list folds open; a run picked in it glows on the map. Advanced settings are Auto-place's
-  rules.
+- **Roadside**: a row for each kind (ditches, walls, rockfaces, guardrails, parapets) with its icon (its picture on the mouse over) and how many
+  are on the map and how long. **Place by terrain** puts that kind by rules on the LiDAR terrain, keeping clear of
+  the other kinds on the map; the map's **Roadside** tools add one by hand (two clicks, on its side of the road, shown dashed
+  from the first click; a picture of each on the mouse over); **Clear** takes the kind off; **Place all by terrain** does every kind. An end is dragged along the
+  road to move one; right-click removes one. What is on the map is what is built. The **Placed** list folds open; a
+  run picked in it glows on the map. Advanced settings are the rules Place by terrain uses.
 - **Trees and buildings** from the classified point cloud, placed by the build.
 - **Views** under it: the map, the LiDAR terrain shaded (where the cuts, banks and drops are), the canopy, the point
   cloud, or the last build (Stage IR, surface, 3D). The stage's side roads show too (read only; a box in the legend
