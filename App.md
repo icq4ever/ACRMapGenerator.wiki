@@ -124,8 +124,10 @@ What stands along the road, on the same map as Terrain (the stage's ditches, wal
 - **Along the road**: a row for the guardrails and one for the parapets, as Terrain's: **Place by terrain** (guardrails
   where the ground falls away, on the outside of tight bends and on bridges; parapets above the sea), **Clear**;
   **Place all by terrain** does both. Advanced settings: the guardrails' rules.
+- **Wire and wooden fences** (Along the road) and **crowd barriers** (Rally day, its own heading): by hand only, the game's own pieces
+  on the ground beyond the verge; a row each (how many, Clear), no Place by terrain.
 - **On the map**, one button per set, by how a thing is placed and where it belongs: **Road lines** (guardrails,
-  parapets) for now; Rally lines, Road objects and Rally day as their kinds come
+  parapets, wire and wooden fences) and **Rally lines** (crowd barriers) for now; Road objects and Rally day as their kinds come
   ([#125](https://github.com/icq4ever/ACRMapGenerator/issues/125)). The button places the kind used last (its icon
   shows which), **▾** opens the set's picker (a picture of each on the mouse over). A kind picked stays picked: two
   clicks along the road add one, and two more another; **Esc** ends.
@@ -151,7 +153,9 @@ See [Pacenotes](Pacenotes).
 
 Writes the stage files from the project and builds each stage (or all) in the background with progress; **Update**
 runs only what is out of date. Edits not saved yet are saved first. The road surface, the Stage IR (road edges, gates,
-timing) and a 3D view of it show on the map; the list on the left says where to look.
+timing) and a 3D view of it show on the map; the list on the left says where to look. The 3D view draws what stands
+beside the road too (guardrails, walls, fences, barriers, as simple shapes; the game has its own meshes), with a box
+to hide them.
 
 ## Step 7: Install
 
