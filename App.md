@@ -110,7 +110,8 @@ Per stage, after Fetch:
   the other kinds on the map; the map's **Roadside** tools add one by hand (two clicks, on its side of the road, shown dashed
   from the first click; a picture of each on the mouse over); **Clear** takes the kind off; **Place all by terrain** does the three. Props' guardrails and parapets show faintly. An end is dragged along the
   road to move one; right-click removes one. What is on the map is what is built. The **Placed** list folds open; a
-  run picked in it glows on the map. Advanced settings are the rules Place by terrain uses.
+  run picked in it glows on the map. Advanced settings are the rules Place by terrain uses, and the ditches' lining
+  (concrete, gravel, or earth: dug in the soil); a ditch clicked on the map can have its own.
 - **Trees and buildings** from the classified point cloud, placed by the build.
 - **Views** under it: the map, the LiDAR terrain shaded (where the cuts, banks and drops are), the canopy, the point
   cloud, or the last build (Stage IR, surface, 3D). The stage's side roads show too (read only; a box in the legend
