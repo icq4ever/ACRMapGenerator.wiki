@@ -4,25 +4,26 @@
 > [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
-One desktop app takes a stage from a line on a map to the game, in six steps. The **project bar** at the top holds
+One desktop app takes a stage from a line on a map to the game, in seven steps. The **project bar** at the top holds
 New project, Open, Save, Export KML, the project's name and file and an unsaved mark, with Log, Settings and About on
-the right. Under it the steps' line switches steps (Ctrl+1–6), with the step's own buttons at its right (Fetch, Fetch
+the right. Under it the steps' line switches steps (Ctrl+1–7), with the step's own buttons at its right (Fetch, Fetch
 all). The stage tree on the left stays the same in every step; the log opens in a panel at the bottom (Log, Ctrl+\`).
 
 ```
-(1) Route ── (2) Terrain ── (3) Pacenotes ── (4) Menu ── (5) Build ── (6) Install
+(1) Route ── (2) Terrain ── (3) Props ── (4) Pacenotes ── (5) Menu ── (6) Build ── (7) Install
 ```
 
 | Step | What it does | State |
 |---|---|---|
 | **1. Route** | Draw or import the stages, put on the timing points, surfaces and side roads, **Fetch** the data around each line, refine the line over <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> and aerial imagery | working |
-| **2. Terrain** | The road's surfaces and their look in the game per stretch, painted lines, and what goes beside the road (guardrails, parapets, ditches, walls), trees and buildings | working |
-| **3. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
-| **4. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
-| **5. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
-| **6. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
+| **2. Terrain** | The road's surfaces and their look in the game per stretch, painted lines, the ground's look, the ditches, walls and rockfaces beside the road, trees and buildings | working |
+| **3. Props** | What stands along the road: guardrails and parapets (rally-day props to come) | working |
+| **4. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
+| **5. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
+| **6. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
+| **7. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
 
-**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's and Pacenotes', which
+**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's, Props' and Pacenotes', which
 wait in a temporary file until then. Closing the app or opening another project says what would be lost and what is
 kept.
 
@@ -39,9 +40,9 @@ What a project is and where everything goes: [Projects and folders](Projects-and
    game's folder are found by themselves; the **builder work folder** must be chosen before Install.
 3. **Make a project:** New project, or Open one (the repository's `examples/` has two). Route, Terrain, Pacenotes
    and Build need nothing more than the internet.
-4. **To put stages in the game** (step 6, Install), the builder also needs a few tools on your PC: PowerShell 7, the
+4. **To put stages in the game** (step 7, Install), the builder also needs a few tools on your PC: PowerShell 7, the
    .NET 10 SDK, Rust and the C++ Build Tools. The installer's last page, **What else you need**, links each one's
-   download; install them then or later. Install lists what is still missing (see [Install](#step-6-install)).
+   download; install them then or later. Install lists what is still missing (see [Install](#step-7-install)).
 
 A new version installs over the old one. Uninstalling (Windows' Apps list) removes only the program: the projects,
 the settings and the builder work folder stay.
@@ -104,10 +105,10 @@ Per stage, after Fetch:
   and its **look** in the game (the asphalts, gravels and snow of the game's own stages), each change dragged along
   the road, added or removed. They are the route's surface placemarks, as in Route.
 - **Painted lines** on the tarmac: edge lines, and a centre line where the road is wide enough.
-- **Roadside**: a row for each kind (ditches, walls, rockfaces, guardrails, parapets) with its icon (its picture on the mouse over) and how many
+- **Roadside**: a row for each kind (ditches, walls, rockfaces) with its icon (its picture on the mouse over) and how many
   are on the map and how long. **Place by terrain** puts that kind by rules on the LiDAR terrain, keeping clear of
   the other kinds on the map; the map's **Roadside** tools add one by hand (two clicks, on its side of the road, shown dashed
-  from the first click; a picture of each on the mouse over); **Clear** takes the kind off; **Place all by terrain** does every kind. An end is dragged along the
+  from the first click; a picture of each on the mouse over); **Clear** takes the kind off; **Place all by terrain** does the three. Props' guardrails and parapets show faintly. An end is dragged along the
   road to move one; right-click removes one. What is on the map is what is built. The **Placed** list folds open; a
   run picked in it glows on the map. Advanced settings are the rules Place by terrain uses.
 - **Trees and buildings** from the classified point cloud, placed by the build.
@@ -116,7 +117,17 @@ Per stage, after Fetch:
   hides them).
 - **L**, **W**, **D**, **B**, **G** work as in Route; hold **Space** to hide the roadside; **Fetch** is here too.
 
-## Step 3: Pacenotes
+## Step 3: Props
+
+What stands along the road, on the same map as Terrain (the stage's ditches, walls and rockfaces show faintly):
+
+- **Along the road**: a row for the guardrails and one for the parapets, as Terrain's: **Place by terrain** (guardrails
+  where the ground falls away, on the outside of tight bends and on bridges; parapets above the sea), the map's
+  **Roadside** tools to add one by hand, **Clear**; **Place all by terrain** does both. Advanced settings: the
+  guardrails' rules.
+- Rally-day props (junction arrows, bales, corner cutting) are to come.
+
+## Step 4: Pacenotes
 
 The co-driver's calls, computed from the centre line as fetched: on the map, in a list and on a height timeline
 (the surfaces shortened on it, TS, GF, GH; the whole name on the mouse over). Click a call to change it, click the
@@ -133,13 +144,13 @@ version** keeps them under a name too, **Back to version** returns to one. Build
 
 See [Pacenotes](Pacenotes).
 
-## Step 5: Build
+## Step 6: Build
 
 Writes the stage files from the project and builds each stage (or all) in the background with progress; **Update**
 runs only what is out of date. Edits not saved yet are saved first. The road surface, the Stage IR (road edges, gates,
 timing) and a 3D view of it show on the map; the list on the left says where to look.
 
-## Step 6: Install
+## Step 7: Install
 
 Builds each stage's ACR mod from its Stage IR with the bundled builder and installs it in the game, next to the other
 stage mods: **Install** or **Remove** on a stage's row, **Install all** and **Uninstall all** on the steps' line (a few
