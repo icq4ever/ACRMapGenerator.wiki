@@ -122,10 +122,13 @@ Per stage, after Fetch:
 What stands along the road, on the same map as Terrain (the stage's ditches, walls and rockfaces show faintly):
 
 - **Along the road**: a row for the guardrails and one for the parapets, as Terrain's: **Place by terrain** (guardrails
-  where the ground falls away, on the outside of tight bends and on bridges; parapets above the sea), the map's
-  **Roadside** tools to add one by hand, **Clear**; **Place all by terrain** does both. Advanced settings: the
-  guardrails' rules.
-- Rally-day props (junction arrows, bales, corner cutting) are to come.
+  where the ground falls away, on the outside of tight bends and on bridges; parapets above the sea), **Clear**;
+  **Place all by terrain** does both. Advanced settings: the guardrails' rules.
+- **On the map**, one button per set, by how a thing is placed and where it belongs: **Road lines** (guardrails,
+  parapets) for now; Rally lines, Road objects and Rally day as their kinds come
+  ([#125](https://github.com/icq4ever/ACRMapGenerator/issues/125)). The button places the kind used last (its icon
+  shows which), **▾** opens the set's picker (a picture of each on the mouse over). A kind picked stays picked: two
+  clicks along the road add one, and two more another; **Esc** ends.
 
 ## Step 4: Pacenotes
 
