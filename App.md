@@ -113,8 +113,21 @@ Per stage, after Fetch:
   run picked in it glows on the map. Advanced settings are the rules Place by terrain uses, and the ditches' lining
   (concrete, gravel, or earth: dug in the soil); a ditch clicked on the map can have its own.
 - **Trees and buildings** from the classified point cloud, placed by the build; a box in the map's legend shows the
-  last build's on the map (in Props and Pacenotes too). **Far trees out to** (100-240 m, 100 by default) sets how far
-  past the max. distance the trees go: the farther, the longer the build reads the point cloud.
+  last build's on the map (in Props and Pacenotes too). Two settings say where the trees go:
+
+  | Setting | From the road's edge | Trees there | Buildings |
+  |---|---|---|---|
+  | **Near trees and buildings out to** (15-250 m, 60 by default) | up to it | solid: the car hits their trunks; kept clear of the road (Clearance) | only here |
+  | **Far trees out to** (100-240 m, 100 by default) | from the near distance to it | drawn only: no trunk to hit, too far to reach anyway | none |
+
+  The farther the far trees go, the longer the build reads the point cloud. They need the builder's default of
+  placing the game's meshes by reference; without it the trees stop at the near distance.
+
+  A stage takes only so many trees; when more are found, the nearest the road are kept: 30,000 within 30 m of the
+  road and 100,000 past it. The 30 m is not a setting: it is about where the game starts drawing a tree as a cheap
+  far version, so those cost it little. Only the nearest 30,000 near trees have a trunk to hit; any more are drawn
+  without one. A short stage never reaches these caps. A long one used to fill a single cap of 30,000 with near
+  trees, leaving out the far trees whatever the slider said (until 0.7.2).
 - **Views** under it: the map, the LiDAR terrain shaded (where the cuts, banks and drops are), the canopy, the point
   cloud, or the last build (Stage IR, surface, 3D). The stage's side roads show too (read only; a box in the legend
   hides them).
