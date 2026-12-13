@@ -21,17 +21,21 @@ The reference, kept in step with the code:
  1 Route      draw the line, its marks ───── Fetch ───► data around the line, centre line measured on it
  2 Terrain    surfaces and their look,  ◄──────────────  roadside, trees and buildings found in the data
               roadside runs
- 3 Pacenotes  change, add, remove calls ◄──────────────  calls computed from the centre line
- 4 Menu       images, descriptions, credits
- 5 Build                                     ─────────► Stage IR: ground, scenery, road, gates, calls, menu
- 6 Install                                   ─────────► the builder makes the ACR mod from the Stage IR
+ 3 Props      move, add, remove props   ◄──────────────  guardrails, rally-day signs, tape, spectators placed by rules
+ 4 Pacenotes  change, add, remove calls ◄──────────────  calls computed from the centre line
+ 5 Menu       images, descriptions, credits
+ 6 Build                                     ─────────► Stage IR: ground, scenery, road, gates, calls, menu
+ 7 Install                                   ─────────► the builder makes the ACR mod from the Stage IR
 ```
 
-| | What | Size |
-|---|---|---|
-| **What you make** | the project file, each stage's route file and stage file, your pacenote changes, menu images | small: keep it, share it |
-| **The results** | each stage's [Stage IR](What-is-a-Stage-IR), which the builder makes the game mod from | about 60 MB a stage; Build makes it again |
-| **The cache** | what Fetch and Build download and compute | hundreds of MB a stage; can be deleted, at the cost of downloading it again |
+### What it makes: four things
+
+| | What it is | Made by | Size | Shared? |
+|---|---|---|---|---|
+| **1. The stage's design** (the project) | what you make: the line, timing, surfaces, side roads, the roadside's look, props, pacenotes, menu images (the project file, each stage's route file and stage file) | you, steps 1 to 5, kept by Save | small | yes: Settings, Export this project makes one zip; whoever opens it fetches and builds it again |
+| **2. The downloaded data** (the cache) | the open data fetched around each line (LiDAR, canopy, aerial imagery, OSM roads) and what is computed from it | Fetch and Build | hundreds of MB a stage | no: anyone can download it again; can be deleted, at the cost of downloading it again |
+| **3. The [Stage IR](What-is-a-Stage-IR)** (the build's result) | the stage as data: ground, road, scenery, gates, calls, menu, with the data's attribution and the tool's credit; no game files in it | Build (step 6) | about 60 to 100 MB a stage | it makes the same stage on any PC with the game |
+| **4. The stage mod** (the files installed) | the files the game loads (`zz_acrmg_*`), made from the Stage IR by the builder with your own copy of the game, so they hold the game's assets too | Install (step 7) | | what players drive; how it may be shared is governed by the game's terms too |
 
 ## Where projects are
 
