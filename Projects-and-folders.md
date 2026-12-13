@@ -61,7 +61,9 @@ la_fauge/                       a project (folder name = location id)
   la_fauge.acrmg                  the project file: location id, menu name, country; author
   logo.png, tile.png              the location's menu images (optional)
   .manifest.json                  what was downloaded, from where and when
-  _draw/                          roads for drawing on the map (cache)
+  _cache/                         what the stages share and the app can make again (cache):
+    lidar/                          the LiDAR point cloud files the stages downloaded
+    draw/                           roads for drawing on the map
   ss1/                            a stage: stage id la_fauge_ss1
     ss1.route.geojson               its route: the line, its marks, its side roads
     ss1.toml                        the stage file: timing, surfaces, side roads, settings (see Stage file)
@@ -110,7 +112,7 @@ la_fauge/                       a project (folder name = location id)
 ## Moving a project to another computer
 
 Zip its folder and unzip it into the other computer's projects folder (`Projects` in the work folder). To keep the zip small, leave out the stages'
-`build/` and `stage_ir/` and the project's `_draw/`: the app makes them again.
+`build/` and `stage_ir/` and the project's `_cache/`: the app makes them again.
 
 ## Examples
 
