@@ -171,9 +171,9 @@ the line start, the timed section coloured by surface, the run-up (with a hairpi
 | 4,667 m | `stop` | 128 m after the finish |
 | 4,740 m | line end | |
 
-The repository has this stage, redrawn in the app (it now starts on the D 65), with two more, from route file to
-stage files: [`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge)
-(`la_fauge.kml` → `ss1.toml`, `ss2.toml`, `ss3.toml`). That KML follows OpenStreetMap roads and <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> data, so it
+The repository has this stage, redrawn in the app (it now starts on the D 65), with three more, from route file to
+stage files: [`examples/la_fauge.zip`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples)
+(`la_fauge.kml` → `ss1.toml` … `ss4.toml`). That KML follows OpenStreetMap roads and <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> data, so it
 can be shared (<abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>). Which field comes from where:
 [Who fills in what](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-format.md#who-fills-in-what).
 

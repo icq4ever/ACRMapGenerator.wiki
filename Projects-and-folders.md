@@ -48,7 +48,6 @@ one's `Projects`). **Open** starts in the projects folder. A project opened from
 ACR Map Generator/              the work folder
   Projects/                     the projects
     la_fauge/
-    corsica/
 ```
 
 From 0.5.0 (before, projects went in the work folder itself): projects still at the top of the work folder are
@@ -68,7 +67,7 @@ la_fauge/                       a project (folder name = location id)
     ss1.route.geojson               its route: the line, its marks, its side roads
     ss1.toml                        the stage file: timing, surfaces, side roads, settings (see Stage file)
     ss1.pacenotes.json              its pacenotes changed by hand
-    ss1.pacenotes.fast.json         a named version of them
+    ss1.pacenotes.~draft.json       the changes not saved yet (gone on Save)
     ss1.art.png                     its menu art (optional)
     build/                          the cache
       terrain/ terrain_fine/          LiDAR terrain: the stage area, and 0.5 m along the line
@@ -116,10 +115,10 @@ Zip its folder and unzip it into the other computer's projects folder (`Projects
 
 ## Examples
 
-The repository's `examples/` has projects in this layout:
-[`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge) (three stages, with
-lines refined by hand and pacenote edits) and
-[`examples/corsica/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/corsica) (the first stage
-driven in the game). Open the folder in the app, or copy it into your projects folder first to keep the original.
+The repository's `examples/` has La Fauge as a zip,
+[`examples/la_fauge.zip`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples) (as Export this project
+makes it): four stages with their pacenotes (SS1 a test of the extremes, with hard gravel in the middle; SS2 worked on
+in detail; SS3 and SS4 not yet). Unzip it into your projects folder and open `la_fauge.acrmg`. The installed app has
+it too, in its `_internal\examples` folder.
 
 See also: [App (GUI)](App), [Route files](Route-files), [Stage file](Stage-file).

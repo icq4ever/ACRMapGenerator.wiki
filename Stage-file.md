@@ -36,8 +36,9 @@ table in the reference.
 
 ## Example
 
-The La Fauge project in the repository:
-[`examples/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples/la_fauge), made with
+The La Fauge project in the repository
+([`examples/la_fauge.zip`](https://github.com/icq4ever/ACRMapGenerator/tree/main/examples); this shows an earlier
+copy, kept for the tests in [`tests/fixtures/la_fauge/`](https://github.com/icq4ever/ACRMapGenerator/tree/main/tests/fixtures/la_fauge)), made with
 `import-route --all` from its route file and then refined in the app. Its project file `la_fauge.acrmg`:
 
 ```toml

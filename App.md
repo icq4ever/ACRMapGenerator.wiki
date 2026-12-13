@@ -17,7 +17,7 @@ all). The stage tree on the left stays the same in every step; the log opens in 
 |---|---|---|
 | **1. Route** | Draw or import the stages, put on the timing points, surfaces and side roads, **Fetch** the data around each line, refine the line over <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> and aerial imagery | working |
 | **2. Terrain** | The road's surfaces and their look in the game per stretch, painted lines, the ground's look, the ditches, walls and rockfaces beside the road, trees and buildings | working |
-| **3. Props** | What stands along the road: guardrails and parapets (rally-day props to come) | working |
+| **3. Props** | What stands along the road (guardrails, parapets, fences) and the rally's own items (signs, tape, barriers, spectators, chicanes) | working |
 | **4. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
 | **5. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
 | **6. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
@@ -140,11 +140,19 @@ What stands along the road, on the same map as Terrain (the stage's ditches, wal
 - **Along the road**: a row for the guardrails and one for the parapets, as Terrain's: **Place by terrain** (guardrails
   where the ground falls away, on the outside of tight bends and on bridges; parapets above the sea), **Clear**;
   **Place all by terrain** does both. Advanced settings: the guardrails' rules.
-- **Wire and wooden fences** (Along the road) and **crowd barriers** (Rally day, its own heading): by hand only, the game's own pieces
-  on the ground beyond the verge; a row each (how many, Clear), no Place by terrain.
+- **Wire and wooden fences** (Along the road): by hand only, the game's own pieces on the ground beyond the verge; a
+  row each (how many, Clear), no Place by terrain.
+- **Rally items** (its own heading; **Signs, tape and spectators** switches it on or off): the start, flying finish
+  and STOP signs with their warnings, radio and medical points, red and white tape on its poles, no-public signs,
+  barriers, the ambulance and spectators, placed by rules from the FIA and RFEDA safety guides (side roads closed,
+  the outside of tight bends taped off, spectators kept back from the road, never below it or outside a bend). A row
+  per group: place by the rules again, or clear. **Spectators at most** (0-600) and **Shuffle** (the same number
+  elsewhere). **Marshals at the start and the stop** (a prototype, off unless ticked): the game's own marshals,
+  put in at the install. The car knocks signs, cones, barriers and poles over and breaks the tape.
 - **On the map**, one button per set, by how a thing is placed and where it belongs: **Road lines** (guardrails,
-  parapets, wire and wooden fences) and **Rally lines** (crowd barriers) for now; Road objects and Rally day as their kinds come
-  ([#125](https://github.com/icq4ever/ACRMapGenerator/issues/125)). The button places the kind used last (its icon
+  parapets, wire and wooden fences), **Rally lines** (tape, crowd barriers), **Chicane** (round bales with chevrons,
+  chevron signs, cones, hay bales; anywhere, on the road too) and **Rally items** (the rest). Drag one to move it,
+  click it to turn it (or flip its chevrons), right-click removes it. The button places the kind used last (its icon
   shows which), **▾** opens the set's picker (a picture of each on the mouse over). A kind picked stays picked: two
   clicks along the road add one, and two more another; **Esc** ends.
 
@@ -153,8 +161,12 @@ What stands along the road, on the same map as Terrain (the stage's ditches, wal
 The co-driver's calls, computed from the centre line as fetched: on the map, in a list and on a height timeline
 (the surfaces shortened on it, TS, GF, GH; the whole name on the mouse over). Click a call to change it, click the
 road to add one, drag its label to move it. Words only a person knows (caution, jump, over crest) can be added, or a
-call of words alone. Changes wait in a temporary file until **Save** (with the rest of the project); **Keep as
-version** keeps them under a name too, **Back to version** returns to one. Build puts the saved calls in the Stage IR.
+call of words alone. A click in the list goes to the call on the map; a double click there, or a click on the call
+on the map, changes it. **Spell out the calls** (in the panel) writes them in words, for newcomers. Changes wait in a
+temporary file until **Save** (Ctrl+S, with the rest of the project), Ctrl+Z undoes; a stage has one set of
+pacenotes, the one Build puts in the Stage IR. (Named versions are gone since 0.8.0: those an earlier app kept,
+`<stage>.pacenotes.<name>.json`, stay on disk but are not read.) The map's legend shows the rally items placed in
+Props too (read only), with their own switch.
 
 - **S** shows the surfaces' colours on the road and a band on the timeline; **B**, **D** as in Route; **G** folds the
   timeline.
