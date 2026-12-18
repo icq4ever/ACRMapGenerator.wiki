@@ -15,19 +15,26 @@ Code: [`src/acr_map_generator/export/pacenotes.py`](https://github.com/icq4ever/
 1. **Resample and smooth.** The centreline is resampled every 2 m and smoothed with a Gaussian (σ = 8 m). The raw <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> centreline wobbles about ±0.2 m sideways. Without smoothing, that wobble shows up as extra "corners".
 2. **Find corners.**
    - Radius is measured over a ±5 m window.
-   - A corner is a run of points tighter than 140 m that all turn the same way.
+   - A corner is a run of points tighter than 200 m that all turn the same way.
    - Runs less than 10 m apart are merged.
-   - A corner is kept only if it turns at least 20°.
+   - A corner is kept only if it turns at least 12°.
+   - **Gentle bends** (0.10): bends from 5° and up to a 400 m radius are called too. On the game's own stages 70 % of the 6s and nearly all flats and kinks turn less than 12°.
 3. **Severity.**
    - Score = √(turn in degrees) / minimum radius in m.
-   - The cut points between 1 and 6 were calibrated on the stock calls of one game stage: 50 corners, 46 % exact, 85 % within one step.
-   - Hairpin: radius < 8 m and turn > 120°.
-   - Square: radius < 15 m and turn 60–120° (junctions).
+   - The cut points between 1 and 6 were calibrated on the stock calls of the game's four tarmac stages (Bollène, Sisteron, Munster, Saverne), both directions: 966 graded corners and 58 hairpins (`scripts/pacenote_calibration.py`). 58 % exact, 95 % within one step.
+   - Hairpin: turn ≥ 125° and radius < 20 m (on the smoothed line). One 13 m or wider is offered as an open hairpin, as a suggestion.
+   - **Flat**: the gentlest bends (score under 0.010).
+   - **Kinks**: gentle bends one way and the other (each turning 13° or less, no tighter than 90 m), less than 20 m apart, are one call: "kinks starting left / right".
+   - No automatic Square: the game's tables have 2 in 1000 corners, and a radius and angle rule only found false ones.
+   - Measured end to end against the calls of the four tarmac stages: 98 % of the calls found at 93 % precision (6s 90 %, flats 69 %, kinks 95 %).
 4. **Group into calls.**
    - Corners less than 40 m apart form one call, which the co-driver reads as one phrase.
    - A call has at most 4 corners, all within 150 m of where it is read.
    - A straight of 40 m or more after a call becomes a distance ("… 100").
-5. **Read point.** Each call is read 90 m before its first corner. "Finish" is read 50 m before the finish line.
+5. **Crests and jumps** (0.10). Where the road falls away under the car: how much of its weight the car would lose over 15 m either side, at a speed estimated from the bends and the road's grip (tarmac, gravel, snow). A crest in a corner is words after it ("right 4, over crest"), one on a straight a call of its own. Words chosen by hand win.
+6. **Read point.** Each call is read 90 m before its first corner. "Finish" is read 50 m before the finish line.
+
+The gentle bends, crests and jumps are on by default. A stage whose calls were changed by hand before 0.10 keeps them off, so its calls stay as they were.
 
 Each token in the IR carries:
 - kind (`corner`, `distance`, `finish`);
@@ -53,19 +60,20 @@ Severity, easiest to hardest:
 
 | Call | Meaning | Status |
 |---|---|---|
-| Kink | slight bend on a straight, full speed | not generated yet (see [known gaps](#known-gaps-and-plan)) |
-| Flat | gentle curve, very high speed | not generated yet (see [known gaps](#known-gaps-and-plan)) |
+| Kink | one slight bend on a straight, full speed | not generated: a single slight bend is called flat or 6 (see [known gaps](#known-gaps-and-plan)) |
+| Kinks | slight bends one way and the other, close together | generated (0.10) |
+| Flat | gentle curve, very high speed | generated (0.10) |
 | 6 … 1 | 6 = easy, no braking; 1 = very slow, often handbrake | generated |
-| Square | ~90° corner, often a junction | generated |
-| Hairpin | ~180° turn | generated |
+| Square | ~90° corner, often a junction | not generated: add it by hand in the Pacenotes step |
+| Hairpin | ~180° turn | generated; open hairpin offered as a suggestion |
 
 The game's own stages also use these calls. Measured on one stage; numbers in brackets are how often each appears.
 
 | Group | Calls | Can ACRMG compute it? |
 |---|---|---|
-| Corner shape | `Long` (13), `Short` (7), `VeryLong`, `Tightens`, `TightensLate`, `Tighten3`, `Opens`, `Kinks`, `KinksStartingLeft` | yes, from the centreline |
+| Corner shape | `Long` (13), `Short` (7), `VeryLong`, `Tightens`, `TightensLate`, `Tighten3`, `Opens`, `Kinks`, `KinksStartingLeft` | yes, from the centreline (`Kinks`, `KinksStarting…` generated since 0.10) |
 | Links | `And` (16), `Into` (14) | yes, from the gap and severity order |
-| Vertical | `OverCrest` (9), `Crest`, `Dip`, `IntoDip` | yes, from LiDAR elevation and estimated speed |
+| Vertical | `OverCrest` (9), `Crest`, `Dip`, `IntoDip` | yes, from LiDAR elevation and estimated speed (crests and jumps generated since 0.10; dips not yet) |
 | Roadside | `Junction`, `ThroughGate` | yes, where OpenStreetMap has them |
 | Warnings | `Caution`, `Brake`, `DontCut`, `SmallCut`, `KeepIn`, `KeepOut`, `KeepRight` | mostly no: these need someone who knows the road. `Caution` may be set by rule (a sudden drop in speed, or a steep drop outside the corner) |
 
@@ -112,13 +120,11 @@ A `+` on the line is "and"; plus and minus are written small above the corner (`
 
 ## Known gaps and plan
 
-- **Slight bends get no call.** The 20° / 140 m limits drop everything the game calls Kink or Flat. On the game's stage those are 2–13° turns at a 115–171 m radius. Lowering the limits brings the LiDAR wobble back, so a slight bend has to be told apart from noise. The fix is to measure the heading change over a longer stretch.
-- **No speed estimate.** Kink, Flat, Crest and Jump depend on speed: can the corner be taken flat out, does the car take off over the crest. The plan:
-  1. take the highest speed each point allows from its radius;
-  2. limit it by acceleration and braking along the road;
-  3. use that speed profile.
-- **And / Into.** Today this is decided by the gap only. Co-driver practice also uses severity order: "Into" when the next corner is harder, "And" when it is easier.
-- **Calibration.** The cut points come from one stage. The plan is to measure every stock pacenote table in the game against its own road, and set the limits for each call from that.
+- **A single kink.** One slight bend alone is called flat or 6, never "kink". The game's authors also call the same bends 6 or flat, so this is partly a choice of words.
+- **Dips.** Crests and jumps are found; dips (`Dip`, `IntoDip`) are not yet.
+- **And / Into.** Today this is decided by the gap only (under 15 m: "into"). Co-driver practice also uses severity order: "Into" when the next corner is harder, "And" when it is easier.
+- **Gravel calibration.** The cut points come from the game's tarmac stages. Checked against calls made by hand on one gravel stage in Estonia (53 of 63 found), not fitted on gravel.
+- **Warnings.** Caution, Brake, Don't cut and Keep in/out need someone who knows the road: add them by hand in the Pacenotes step.
 
 ## References
 
