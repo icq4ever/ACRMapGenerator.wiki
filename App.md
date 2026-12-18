@@ -1,16 +1,16 @@
 # App (GUI)
 
-> **Route, Terrain, Pacenotes, Build and Install work** (release 0.7.0). Menu is planned. The plan:
+> **Route, Terrain, Props, Pacenotes, Cameras, Build and Install work** (release 0.10.0). Menu is planned. The plan:
 > [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
-One desktop app takes a stage from a line on a map to the game, in seven steps. The **project bar** at the top holds
+One desktop app takes a stage from a line on a map to the game, in eight steps. The **project bar** at the top holds
 New project, Open, Save, Export KML, the project's name and file and an unsaved mark, with Log, Settings and About on
-the right. Under it the steps' line switches steps (Ctrl+1–7), with the step's own buttons at its right (Fetch, Fetch
+the right. Under it the steps' line switches steps (Ctrl+1–8), with the step's own buttons at its right (Fetch, Fetch
 all). The stage tree on the left stays the same in every step; the log opens in a panel at the bottom (Log, Ctrl+\`).
 
 ```
-(1) Route ── (2) Terrain ── (3) Props ── (4) Pacenotes ── (5) Menu ── (6) Build ── (7) Install
+(1) Route ── (2) Terrain ── (3) Props ── (4) Pacenotes ── (5) Cameras ── (6) Menu ── (7) Build ── (8) Install
 ```
 
 | Step | What it does | State |
@@ -19,12 +19,13 @@ all). The stage tree on the left stays the same in every step; the log opens in 
 | **2. Terrain** | The road's surfaces and their look in the game per stretch, painted lines, the ground's look, the ditches, walls and rockfaces beside the road, trees and buildings | working |
 | **3. Props** | What stands along the road (guardrails, parapets, fences) and the rally's own items (signs, tape, barriers, spectators, chicanes) | working |
 | **4. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
-| **5. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
-| **6. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
-| **7. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
+| **5. Cameras** | The replay's TV cameras on the map, each with the road it films and where the car is out of its sight; move one, put it on the other side or higher, lock it, turn it off; play the stage on the map or through the camera | working |
+| **6. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
+| **7. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
+| **8. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
 
-**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's, Props' and Pacenotes', which
-wait in a temporary file until then. Closing the app or opening another project says what would be lost and what is
+**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's, Props', Pacenotes' and Cameras',
+which wait in a temporary file until then. Closing the app or opening another project says what would be lost and what is
 kept.
 
 What a project is and where everything goes: [Projects and folders](Projects-and-folders).
@@ -40,9 +41,9 @@ What a project is and where everything goes: [Projects and folders](Projects-and
    game's folder are found by themselves; the **builder work folder** must be chosen before Install.
 3. **Make a project:** New project, or Open one (the repository's `examples/` has two). Route, Terrain, Pacenotes
    and Build need nothing more than the internet.
-4. **To put stages in the game** (step 7, Install), the builder also needs a few tools on your PC: PowerShell 7, the
+4. **To put stages in the game** (step 8, Install), the builder also needs a few tools on your PC: PowerShell 7, the
    .NET 10 SDK, Rust and the C++ Build Tools. The installer's last page, **What else you need**, links each one's
-   download; install them then or later. Install lists what is still missing (see [Install](#step-7-install)).
+   download; install them then or later. Install lists what is still missing (see [Install](#step-8-install)).
 
 A new version installs over the old one. Uninstalling (Windows' Apps list) removes only the program: the projects,
 the settings and the builder work folder stay.
@@ -160,32 +161,61 @@ What stands along the road, on the same map as Terrain (the stage's ditches, wal
 
 The co-driver's calls, computed from the centre line as fetched: on the map, in a list and on a height timeline
 (the surfaces shortened on it, TS, GF, GH; the whole name on the mouse over). Click a call to change it, click the
-road to add one, drag its label to move it. Words only a person knows (caution, jump, over crest) can be added, or a
-call of words alone. A click in the list goes to the call on the map; a double click there, or a click on the call
+road to add one, drag its label to move it. Crests and jumps are found from the road's heights too ("right 4, over
+crest", "crest", "jump, maybe", "jump"); words only a person knows (caution) can be added, or a call of words alone. A click in the list goes to the call on the map; a double click there, or a click on the call
 on the map, changes it. **Spell out the calls** (in the panel) writes them in words, for newcomers. Changes wait in a
-temporary file until **Save** (Ctrl+S, with the rest of the project), Ctrl+Z undoes; a stage has one set of
-pacenotes, the one Build puts in the Stage IR. (Named versions are gone since 0.8.0: those an earlier app kept,
-`<stage>.pacenotes.<name>.json`, stay on disk but are not read.) The map's legend shows the rally items placed in
+temporary file until **Save** (Ctrl+S, with the rest of the project), Ctrl+Z undoes.
+
+**Versions** (since 0.10.0): a list above the calls. **Generate new** makes one with every call as the app finds it on
+the road, **Copy this one** starts from the calls in use; a click changes between them, on the map, in 3D and while
+driving. Each has its own name and is changed on its own; all are saved, and Build uses the one in use. An older app
+(0.9) that saves the pacenotes keeps only the one in use: the others are lost. The map's legend shows the rally items placed in
 Props too (read only), with their own switch.
 
 - **S** shows the surfaces' colours on the road and a band on the timeline; **B**, **D** as in Route; **G** folds the
   timeline.
-- **Map | 3D | Drive:** the calls play along the road on the map (Space), or in 3D: from above, or driving with the
-  calls ahead and a co-driver reading them (Space plays, C changes the call there, ← → 50 m back or on). 3D needs the
+- **Map | 3D | Drive:** the calls play along the road on the map (Space), or in 3D: a car runs along the road with
+  the calls shown and read, the view turned and zoomed with the mouse; or driving with the calls ahead and a co-driver
+  reading them (Space plays, C changes the call there, ← → 50 m back or on). Going between Map, 3D and Drive, it plays
+  on from where it is. 3D needs the
   Stage IR's terrain: when the stage has none, or its line changed, the app asks and builds it first (about 30 s),
   then opens. The calls in 3D are the ones being edited.
 
 See [Pacenotes](Pacenotes).
 
-## Step 6: Build
+## Step 5: Cameras
+
+The replay's TV cameras, about one every 150 m along the road: on the map, each with the road it films, and in red
+where trees, houses, walls or banks hide the car from it. The app places them on the stage as built, so they need the
+stage's Stage IR (**Build the Stage IR** builds it when there is none); a stage changed since its last build shows the
+cameras of that build.
+
+- **On the map:** drag a camera to move it (that locks it there), right-click to turn it off: no camera stands near
+  there and those before and after film its road; click a turned-off place to turn it on again. The others are placed
+  again round each change at once.
+- **The camera's card** (click one, or ← → for the one before and after): how much road it films and on how much of it
+  it sees the car, **Side** (left or right of the road, as far from its middle), **Over the road** (the lens's height),
+  **Lock in place** and **Turn off** (Delete).
+- **Along the road** lists every camera; **Place all again** forgets what was set by hand on the stage (Ctrl+Z brings
+  it back).
+- **Map | From the camera** and **Play** (Space): the car goes along the stage, on the map or seen through the camera in
+  use, zoomed as the game does. The strip under it is the stage from start to finish, each camera's road and in red
+  where the car is out of sight; click or drag it to move the car.
+- What is set by hand is kept on **Save** (`[replay]` in the [stage file](Stage-file)). Under the cameras the panel says
+  where the changes are: not saved yet, saved but not in the last build, or in it. **Build the cameras** places them in
+  the Stage IR now, as Build does; then **Install** puts them in the game.
+- **B** and **D** work as in Route; Ctrl+Z undoes.
+
+## Step 7: Build
 
 Writes the stage files from the project and builds each stage (or all) in the background with progress; **Update**
 runs only what is out of date. Edits not saved yet are saved first. The road surface, the Stage IR (road edges, gates,
-timing) and a 3D view of it show on the map; the list on the left says where to look. The 3D view draws what stands
+timing) and a 3D view of it show on the map; the list on the left says where to look. The build places the replay's
+cameras too, where the car is in sight, keeping those set in Cameras. The 3D view draws what stands
 beside the road too (guardrails, walls, fences, barriers, as simple shapes; the game has its own meshes), with a box
 to hide them.
 
-## Step 7: Install
+## Step 8: Install
 
 Builds each stage's ACR mod from its Stage IR with the bundled builder and installs it in the game, next to the other
 stage mods: **Install** or **Remove** on a stage's row, **Install all** and **Uninstall all** on the steps' line (a few
