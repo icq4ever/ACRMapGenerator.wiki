@@ -2,14 +2,14 @@
 
 ACRMG builds stages only from open data. This page lists, per country, the national data a stage needs: **terrain** (elevation), **trees** (canopy height) and **ground imagery** (orthophotos). Roads come from OpenStreetMap everywhere.
 
-Last checked:
-
-- 2026-11: the countries in general
-- 2026-12: aerial imagery licences, the UK and Ireland, how each dataset is obtained
-- 2026-12-19: Germany's 16 states, South Korea
-
-Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source.
-Always check the licence page again before writing a provider.
+> **Last checked**
+>
+> - 2026-11: the countries in general
+> - 2026-12: aerial imagery licences, the UK and Ireland, how each dataset is obtained
+> - 2026-12-19: Germany's 16 states, South Korea
+>
+> Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source.
+> Always check the licence page again before writing a provider.
 
 ## What ACRMG uses
 
