@@ -1,6 +1,7 @@
 # App (GUI)
 
-> **Route, Terrain, Props, Pacenotes, Cameras, Build and Install work** (release 0.10.0). Menu is planned. The plan:
+> **Every step works** (Menu in part: the logo, the rally plates and what the menu will show; the menu's own pictures
+> are planned). The plan:
 > [docs/roadmap.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/roadmap.md).
 > Screenshots: [Screenshots](Screenshots).
 
@@ -20,7 +21,7 @@ all). The stage tree on the left stays the same in every step; the log opens in 
 | **3. Props** | What stands along the road (guardrails, parapets, fences) and the rally's own items (signs, tape, barriers, spectators, chicanes) | working |
 | **4. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
 | **5. Cameras** | The replay's TV cameras on the map, each with the road it films and where the car is out of its sight; move one, put it on the other side or higher, lock it, turn it off; play the stage on the map or through the camera | working |
-| **6. Menu** | Location logo and tile, stage artwork, descriptions, credits (the build already makes the menu images) | planned |
+| **6. Menu** | The location's logo and the cars' rally plates; what the game's menu will show for the location and each stage, read only. The tile and stage artwork are planned | working, in part |
 | **7. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
 | **8. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
 
@@ -205,6 +206,24 @@ cameras of that build.
   where the changes are: not saved yet, saved but not in the last build, or in it. **Build the cameras** places them in
   the Stage IR now, as Build does; then **Install** puts them in the game.
 - **B** and **D** work as in Route; Ctrl+Z undoes.
+
+## Step 6: Menu
+
+What the game's menus show for the location. From the top:
+
+- **Location**: what the menu will carry, worked out from the Stage IRs as Install does, read only: the name, the
+  country's flag, the surface split (the stages' weighted by length) and the info box's text (the place, the data's
+  attribution and "Made with ACR Map Generator").
+- **Location logo**: the rally plate in one of eleven styles, or an image of your own put in the plate or fitted as it
+  is, kept as one of "my templates" if wanted. Under it the cars' rally plates: the door banner (the style's, or an
+  image of your own) and the round sticker (the logo). Details: [docs/menu-images.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/menu-images.md).
+- **Stages**: each stage's length, start as the game writes it (`52°27'N 3°41'W`), sectors with their length and
+  surface, surface split and elevation. A stage not built yet is measured at Build.
+- **Pictures**: the route map, track map and elevation are drawn from the route; the backdrop, banner, lobby picture
+  and tile are still the template's (Wales).
+
+Values in grey italics still come from the vanilla location or stage the builder copies: the difficulties (Hafren
+South; Alsace, Wales or Livigno for the location), the average road width (4.5 m) and those pictures.
 
 ## Step 7: Build
 
