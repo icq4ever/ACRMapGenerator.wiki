@@ -11,7 +11,7 @@ the right. Under it the steps' line switches steps (Ctrl+1–8), with the step's
 all). The stage tree on the left stays the same in every step; the log opens in a panel at the bottom (Log, Ctrl+\`).
 
 ```
-(1) Route ── (2) Terrain ── (3) Props ── (4) Pacenotes ── (5) Cameras ── (6) Menu ── (7) Build ── (8) Install
+(1) Route ── (2) Terrain ── (3) Props ── (4) Pacenotes ── (5) Cameras ── (6) Build ── (7) Menu ── (8) Install
 ```
 
 | Step | What it does | State |
@@ -21,8 +21,8 @@ all). The stage tree on the left stays the same in every step; the log opens in 
 | **3. Props** | What stands along the road (guardrails, parapets, fences) and the rally's own items (signs, tape, barriers, spectators, chicanes) | working |
 | **4. Pacenotes** | Calls computed from the fetched centre line, on the map and a height timeline; change, add or remove them; play them on the map, or drive the stage in 3D | working |
 | **5. Cameras** | The replay's TV cameras on the map, each with the road it films and where the car is out of its sight; move one, put it on the other side or higher, lock it, turn it off; play the stage on the map or through the camera | working |
-| **6. Menu** | The location's logo and the cars' rally plates; what the game's menu will show for the location and each stage, read only. The tile and stage artwork are planned | working, in part |
-| **7. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
+| **6. Build** | The <abbr title="ACRMG's output: the stage as data (road, terrain, objects), before it is made into a game mod">Stage IR</abbr> of each stage, with its calls and menu: what the builder makes the mod from; the Stage IR, surface and 3D on the map | working |
+| **7. Menu** | The location's logo and the cars' rally plates; what the game's menu will show for the location and each stage, read only. The tile and stage artwork are planned | working, in part |
 | **8. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
 
 **One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's, Props', Pacenotes' and Cameras',
@@ -207,7 +207,16 @@ cameras of that build.
   the Stage IR now, as Build does; then **Install** puts them in the game.
 - **B** and **D** work as in Route; Ctrl+Z undoes.
 
-## Step 6: Menu
+## Step 6: Build
+
+Writes the stage files from the project and builds each stage (or all) in the background with progress; **Update**
+runs only what is out of date. Edits not saved yet are saved first. The road surface, the Stage IR (road edges, gates,
+timing) and a 3D view of it show on the map; the list on the left says where to look. The build places the replay's
+cameras too, where the car is in sight, keeping those set in Cameras. The 3D view draws what stands
+beside the road too (guardrails, walls, fences, barriers, as simple shapes; the game has its own meshes), with a box
+to hide them.
+
+## Step 7: Menu
 
 What the game's menus show for the location. From the top:
 
@@ -224,15 +233,6 @@ What the game's menus show for the location. From the top:
 
 Values in grey italics still come from the vanilla location or stage the builder copies: the difficulties (Hafren
 South; Alsace, Wales or Livigno for the location), the average road width (4.5 m) and those pictures.
-
-## Step 7: Build
-
-Writes the stage files from the project and builds each stage (or all) in the background with progress; **Update**
-runs only what is out of date. Edits not saved yet are saved first. The road surface, the Stage IR (road edges, gates,
-timing) and a 3D view of it show on the map; the list on the left says where to look. The build places the replay's
-cameras too, where the car is in sight, keeping those set in Cameras. The 3D view draws what stands
-beside the road too (guardrails, walls, fences, barriers, as simple shapes; the game has its own meshes), with a box
-to hide them.
 
 ## Step 8: Install
 
