@@ -104,16 +104,16 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 | Into (no straight between) | `4L / 3R` | "four left into three right" | `Into` |
 | And (a short straight, the same flow) | `4L + 3R` | "four left and three right" | `And` |
 | Distance to the next call (m) | `100`, at the end of the line | "one hundred" | `Dist100` |
-| Crest, jump | `^` crest, `^^` jump (`BIG ^`, `SM ^^`, `^^?` jump maybe) | "crest", "jump" | `Crest`, `Jump`, `BigCrest`, `JumpSmall`, `JumpMaybe` |
-| Over the ground | <sub>^</sub>, <sub>^^</sub>, <sub>Bmps</sub>, <sub>Br</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps`, `OverBridge` |
-| Landmarks | <sup>@Jct</sup>, <sup>@Xrd</sup>, <sup>@Gate</sup> (above, after) | "at junction" | `AtJunction`, `AtTheCrossroad`, `AtTheGate` |
+| Ground: crest, jump, bumps, dip | `^` crest, `^^` jump, `~` bump, `~~` bumps, `DIP` (`BIG ^`, `SM ^^`, `^^?` jump maybe); alone above after the corner, below it when the car goes over, into or through | "crest", "over crest" | `Crest`, `OverCrest`, `Jump`, `OverJump`, `Bumps`, `OverBumps`, `IntoDip` |
+| Over, into, through, under | below, after: <sub>^</sub>, <sub>BRG</sub>, <sub>GATE</sub>, <sub>WTR</sub>, <sub>TNL</sub>, <sub>UNDER BRG</sub> | "over bridge", "through gate" | `OverBridge`, `ThroughGate`, `ThroughWater`, `ThroughTunnel`, `UnderBridge` |
+| Places: at, after, around | above, after: <sup>@JCT</sup>, <sup>@XRD</sup>, <sup>@GATE</sup>, <sup>AFT JCT</sup>, <sup>ARND BALE</sup> | "at junction", "after junction" | `AtJunction`, `AtTheCrossroad`, `AfterJunction`, `AroundBale` |
 | Junction: the way to take | <sup>GO ST</sup>, <sup>GO L</sup>, <sup>GO R</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
 
 Example: "caution, four right minus, into three left tightens, don't cut, over crest, and five right, one hundred" is written `!4R`<sup>−</sup>` / 3L> DC `<sub>^</sub>` + 5R  100`.
 
-A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`. There is no "then" in the game's calls, so the notation has none either. Places and ground are short: Jct junction, Xrd crossroad, Rbt roundabout, Br bridge, Tnl tunnel, Bmp / Bmps bump(s).
+A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`. There is no "then" in the game's calls, so the notation has none either. Places and things are short and in capitals: JCT junction, XRD crossroad, RBT roundabout, BRG bridge (BR is brake), TNL tunnel, WTR water, GATE, HOUSE, RAIL, BALE, BARREL, TYRES, POLES, SIGN(S); IN / OUT inside / outside.
 
-Other words, short (above, after the corner): `-CMB` bad camber, `FL` flat out, `IMM` immediate, `ERL` / `LT` early / late, `BLD` blind, `HID` hidden, `NAR` / `WID` narrows / widens (with `IN`, `OUT`, `L`, `R`), `HL` hole, `DT` ditch, `RK` rocks, `TREE`, `LOG` (with `IN` / `OUT`), `RGH` rough, `LSE` loose, `WET`, `MUD`, `FORD`, `RUTS`, `SPL` water splash, `UP` / `DN` uphill / downhill, `UNDER BR`, `ARND` around (a bale, a sign), `ON GRV` / `ON TAR` / `ON SNW` / `ON ICE` / `ON CON` / `ON COB` (the surface changes).
+Other words, short (above, after the corner): `-CMB` bad camber, `FL` flat out, `IMM` immediate, `ERL` / `LT` early / late, `BLD` blind, `HID` hidden, `NAR` / `WID` narrows / widens (with `IN`, `OUT`, `L`, `R`), `HL` hole, `DT` ditch, `RK` rocks, `TREE`, `LOG` (with `IN` / `OUT`), `RGH` rough, `LSE` loose, `WET`, `MUD`, `FORD`, `RUTS`, `SPL` water splash, `UP` / `DN` uphill / downhill, `ARND` around (a bale, a sign), `ON GRV` / `ON TAR` / `ON SNW` / `ON ICE` / `ON CON` / `ON COB` (the surface changes).
 
 ### Sources
 
