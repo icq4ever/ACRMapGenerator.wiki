@@ -91,25 +91,29 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 |---|---|---|---|
 | Grade and side, 6 fastest .. 1 slowest | `4L`, `2R` (grade first, then the side) | "four left" | `Left4`, `Right2` |
 | Flat, kink | `FL`, `KR` (capitals only: a lower-case l reads as I in many types) | "flat left", "kink right" | `LeftFlat`, `RightKink` |
-| Square, hairpin | `SqL`, `HPR` | "square left", "hairpin right" | `LeftSquare`, `RightHP` |
-| Acute / open hairpin, sudden | `aHPL`, `oHPR`, `SudL` | | `LeftAcuteHP`, `RightOpenHP`, `SuddenLeft` |
-| Kinks (a straight that wiggles) | `Kinks`, `KinksL` | "kinks", "kinks starting left" | `Kinks`, `KinksStartingLeft` |
+| Square, hairpin | `SQL`, `HPR` | "square left", "hairpin right" | `LeftSquare`, `RightHP` |
+| Acute / open hairpin, sudden | `aHPL`, `oHPR`, `SUDL` | | `LeftAcuteHP`, `RightOpenHP`, `SuddenLeft` |
+| Kinks (a straight that wiggles) | `KNS`, `KNSL` | "kinks", "kinks starting left" | `Kinks`, `KinksStartingLeft` |
 | Plus / minus (a little faster / tighter) | `4L`<sup>+</sup>, `4L`<sup>−</sup> (above, after the side) | "four left plus" | `Plus`, `Minus` |
 | Long, very long, short | <sup>Lg</sup>`4L`, <sup>VLg</sup>`4L`, <sup>Sh</sup>`4L` (above, before the corner; said after it) | "four left long" | `Long`, `VeryLong`, `Short` |
-| Tightens, opens | `4L>`, `4L<` (late: <sup>late</sup>; tightens to 2: `>2`) | "tightens", "opens" | `Tightens`, `Opens`, `TightensLate`, `Tighten2` `Late` |
+| Tightens, opens | `4L>`, `4L<` (late: `>LT`, `<LT`; tightens to 2: `>2`) | "tightens", "opens" | `Tightens`, `Opens`, `TightensLate`, `Tighten2` `Late` |
 | Don't cut, cut | `DC` (some write `X`), `C` | "don't cut" | `DontCut`, `Cut`, `SmallCut`, `BigCut` |
-| Caution | `!` before (`!!`, `!!!` for worse) | "caution" | `Caution` |
+| Caution | `!` before (`!!`, `!!!` for worse); inside / outside: <sup>! IN</sup>, <sup>! OUT</sup> | "caution" | `Caution`, `CautionInside`, `CautionOutside` |
+| Brake, heavy brake, handbrake, slow down | <sup>BR</sup>, <sup>HvBR</sup>, <sup>HBR</sup> before; <sup>SD</sup> after | "brake", "slow down" | `Brake`, `HeavyBrake`, `Handbrake`, `SlowDown` |
 | Keep left / right / middle / in / out | <sup>KpL</sup>, <sup>KpR</sup>, <sup>KpM</sup>, <sup>KpIn</sup>, <sup>KpOut</sup> (above, after) | "keep left" | `KeepLeft`, `KeepRight`, ... |
-| Into (no straight between) | `4L → 3R` | "four left into three right" | `Into` |
+| Into (no straight between) | `4L / 3R` | "four left into three right" | `Into` |
 | And (a short straight, the same flow) | `4L + 3R` | "four left and three right" | `And` |
 | Distance to the next call (m) | `100`, at the end of the line | "one hundred" | `Dist100` |
-| Over the ground | <sub>/Cr</sub>, <sub>/Jmp</sub>, <sub>/Bmps</sub>, <sub>/Br</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps`, `OverBridge` |
+| Crest, jump | `^` crest, `^^` jump (`BIG ^`, `SM ^^`, `^^?` jump maybe) | "crest", "jump" | `Crest`, `Jump`, `BigCrest`, `JumpSmall`, `JumpMaybe` |
+| Over the ground | <sub>^</sub>, <sub>^^</sub>, <sub>Bmps</sub>, <sub>Br</sub> (below, after) | "over crest" | `OverCrest`, `OverJump`, `OverBumps`, `OverBridge` |
 | Landmarks | <sup>@Jct</sup>, <sup>@Xrd</sup>, <sup>@Gate</sup> (above, after) | "at junction" | `AtJunction`, `AtTheCrossroad`, `AtTheGate` |
-| Junction: the way to take | <sup>Go Straight</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
+| Junction: the way to take | <sup>GO ST</sup>, <sup>GO L</sup>, <sup>GO R</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
 
-Example: "caution, four right minus, into three left tightens, don't cut, over crest, and five right, one hundred" is written `!4R`<sup>−</sup>` → 3L> DC `<sub>/Cr</sub>` + 5R  100`.
+Example: "caution, four right minus, into three left tightens, don't cut, over crest, and five right, one hundred" is written `!4R`<sup>−</sup>` / 3L> DC `<sub>^</sub>` + 5R  100`.
 
-A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`. Places and ground are short: Jct junction, Xrd crossroad, Rbt roundabout, Br bridge, Tnl tunnel, Cr crest, BigCr big crest, Jmp jump, Bmp / Bmps bump(s).
+A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`. There is no "then" in the game's calls, so the notation has none either. Places and ground are short: Jct junction, Xrd crossroad, Rbt roundabout, Br bridge, Tnl tunnel, Bmp / Bmps bump(s).
+
+Other words, short (above, after the corner): `-CMB` bad camber, `FL` flat out, `IMM` immediate, `ERL` / `LT` early / late, `BLD` blind, `HID` hidden, `NAR` / `WID` narrows / widens (with `IN`, `OUT`, `L`, `R`), `HL` hole, `DT` ditch, `RK` rocks, `TREE`, `LOG` (with `IN` / `OUT`), `RGH` rough, `LSE` loose, `WET`, `MUD`, `FORD`, `RUTS`, `SPL` water splash, `UP` / `DN` uphill / downhill, `UNDER BR`, `ARND` around (a bale, a sign), `ON GRV` / `ON TAR` / `ON SNW` / `ON ICE` / `ON CON` / `ON COB` (the surface changes).
 
 ### Sources
 
