@@ -113,7 +113,7 @@ Example: "caution, four right minus, into three left tightens, don't cut, over c
 
 A `+` on the line is "and"; plus and minus are written small above the corner (`4L`<sup>+</sup>), so the two never mix. The length goes above before the corner, though it is said after it: written notes follow the book, not the voice. `KL` is a kink left, so keep left is `KpL`. There is no "then" in the game's calls, so the notation has none either. Places and things are short and in capitals: JCT junction, XRD crossroad, RBT roundabout, BRG bridge (BR is brake), TNL tunnel, WTR water, GATE, HOUSE, RAIL, BALE, BARREL, TYRES, POLES, SIGN(S); IN / OUT inside / outside.
 
-Other words, short (above, after the corner): `-CMB` bad camber, `FL` flat out, `IMM` immediate, `ERL` / `LT` early / late, `BLD` blind, `HID` hidden, `NAR` / `WID` narrows / widens (with `IN`, `OUT`, `L`, `R`), `HL` hole, `DT` ditch, `RK` rocks, `TREE`, `LOG` (with `IN` / `OUT`), `RGH` rough, `LSE` loose, `WET`, `MUD`, `FORD`, `RUTS`, `SPL` water splash, `UP` / `DN` uphill / downhill, `ARND` around (a bale, a sign), `ON GRV` / `ON TAR` / `ON SNW` / `ON ICE` / `ON CON` / `ON COB` (the surface changes).
+Other words, short (above, after the corner): `-CMB` bad camber, `FLO` flat out, `IMM` immediate, `ERL` / `LT` early / late, `BLD` blind, `HID` hidden, `NAR` / `WID` narrows / widens (with `IN`, `OUT`, `L`, `R`), `HL` hole, `DT` ditch, `RK` rocks, `TREE`, `LOG` (with `IN` / `OUT`), `RGH` rough, `LSE` loose, `WET`, `MUD`, `FORD`, `RUTS`, `SPL` water splash, `UP` / `DN` uphill / downhill, `ARND` around (a bale, a sign), `ON GRV` / `ON TAR` / `ON SNW` / `ON ICE` / `ON CON` / `ON COB` (the surface changes).
 
 ### Sources
 
