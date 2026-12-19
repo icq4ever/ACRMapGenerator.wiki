@@ -130,9 +130,17 @@ offices' pages and by downloading sample tiles.
 
 | Country | Terrain | Trees | Imagery | Licence | ACRMG |
 |---|---|---|---|---|---|
+| South Korea | [<abbr title="National Geographic Information Institute (South Korea)">NGII</abbr>](https://map.ngii.go.kr/) public <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> 90 m only; 5 m and 1 m, LiDAR and <abbr title="Digital surface model: height of the top surface, trees and buildings included">DSM</abbr> restricted by security rules | none open (forest type map only) | VWorld tiles: shown in an app only, not stored | <abbr title="Korea Open Government License">KOGL</abbr> Type 1 for display; the Act on the Establishment and Management of Spatial Data (Art. 16) forbids taking <abbr title="National Geographic Information Institute (South Korea)">NGII</abbr> maps, elevation and orthophotos abroad without permission | no |
 | Japan | [GSI](https://maps.gsi.go.jp/development/ichiran.html) <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> 1 m (partial), 5 m, 10 m | none (Shizuoka: from its point cloud) | <abbr title="Geospatial Information Authority of Japan">GSI</abbr> photo tiles | <abbr title="Public Data License (Japan): free use, commercial included, with credit">PDL</abbr> 1.0; Survey Act approval may apply | imagery supported; terrain limited |
 | New Zealand | [LINZ](https://data.linz.govt.nz/) <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> 1 m, <abbr title="Digital surface model: height of the top surface, trees and buildings included">DSM</abbr>, LiDAR (per region) | <abbr title="Digital surface model: height of the top surface, trees and buildings included">DSM</abbr> − <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> | Aerial imagery | <abbr title="Creative Commons Attribution: free use, commercial included, with credit">CC BY</abbr> 4.0 | ready |
-| South Korea | [<abbr title="National Geographic Information Institute (South Korea)">NGII</abbr>](https://map.ngii.go.kr/) public <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> 90 m only; 5 m and 1 m, LiDAR and <abbr title="Digital surface model: height of the top surface, trees and buildings included">DSM</abbr> restricted by security rules | none open (forest type map only) | VWorld tiles: shown in an app only, not stored | <abbr title="Korea Open Government License">KOGL</abbr> Type 1 for display; the Act on the Establishment and Management of Spatial Data (Art. 16) forbids taking <abbr title="National Geographic Information Institute (South Korea)">NGII</abbr> maps, elevation and orthophotos abroad without permission | no |
+
+### South Korea
+
+Elevation finer than 90 m, point clouds and georeferenced orthophotos are restricted under the
+national spatial data security rules. VWorld's terms forbid storing or passing on its imagery, so it cannot colour a
+stage's ground. Since 2026-12-03, anyone who processes or distributes spatial data must blur notified security sites.
+The only opening found: high-resolution 3D data of road areas may be released after a security review. A Korean
+stage uses the worldwide data.
 
 ### Elsewhere
 
@@ -188,9 +196,9 @@ marked *unconfirmed*). For each dataset:
 
 | Country | Terrain | Trees | Point cloud | Aerial imagery |
 |---|---|---|---|---|
+| South Korea | by hand (90 m only); finer not open | not open | not open | key (VWorld; display only) |
 | Japan | auto (<abbr title="Geospatial Information Authority of Japan">GSI</abbr> elevation tiles) | — | Shizuoka only: auto via index (250 MB zips; part <abbr title="Open Database License (OpenStreetMap's): share-alike for databases">ODbL</abbr>) | auto (tiles) |
 | New Zealand | auto (<abbr title="SpatioTemporal Asset Catalog: a catalogue of data files, searchable by area and date">STAC</abbr> → <abbr title="Cloud Optimized GeoTIFF: a GeoTIFF laid out so an app can read just one area over the web">COG</abbr>) | auto (<abbr title="Digital surface model: height of the top surface, trees and buildings included">DSM</abbr> − <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr>) | auto (OpenTopography <abbr title="Amazon's cloud file storage; files there can be read over the web">S3</abbr> <abbr title="Compressed LAS: a LiDAR point cloud file">LAZ</abbr>) | auto (<abbr title="Cloud Optimized GeoTIFF: a GeoTIFF laid out so an app can read just one area over the web">COGs</abbr>); the Basemaps tiles need a key |
-| South Korea | by hand (90 m only); finer not open | not open | not open | key (VWorld; display only) |
 
 ## Notes
 
@@ -204,11 +212,6 @@ marked *unconfirmed*). For each dataset:
 - **UK and Ireland imagery.** No open national orthophoto with a tile or map service in England, Scotland, Wales, Northern Ireland or Ireland: Sentinel-2 there.
 - **Not open or paid.** The point clouds of 8 German states (see above), Finland 5 pts/m² laser data, Croatia <abbr title="Digital relief model (Czech, Croatian): DTM">DMR</abbr>, Sardinia orthophotos (<abbr title="Agenzia per le Erogazioni in Agricoltura (Italy); its aerial photos are not open">AGEA</abbr>), Norway orthophotos (Norge i bilder), Sweden orthophotos.
 - **Still unconfirmed.** Greek licence, Portuguese orthophoto licence, Norwegian <abbr title="Kartverket's 1 m DSM (Norway)">DOM1</abbr> and point-cloud licence, Croatian orthophoto download terms.
-- **South Korea.** Elevation finer than 90 m, point clouds and georeferenced orthophotos are restricted under the
-  national spatial data security rules. VWorld's terms forbid storing or passing on its imagery, so it cannot colour a
-  stage's ground. Since 2026-12-03, anyone who processes or distributes spatial data must blur notified security sites.
-  The only opening found: high-resolution 3D data of road areas may be released after a security review. A Korean
-  stage uses the worldwide data.
 - **Guardrails, signs, walls, junctions.** These come from OpenStreetMap tags where they are mapped. Coverage varies by region.
 
 See also [What is a Stage IR?](What-is-a-Stage-IR) and [EA WRC fan maps](EA-WRC-fan-maps).
