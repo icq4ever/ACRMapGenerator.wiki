@@ -7,6 +7,19 @@ For how the tool works, start with the [README](https://github.com/icq4ever/ACRM
 
 *The [app](App) in development: a stage over <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> <abbr title="Light detection and ranging: a laser scanner, usually flown, that measures the ground and what stands on it as points">LiDAR</abbr> terrain with aerial imagery, in 3D. More in [Screenshots](Screenshots).*
 
+> **In short**
+>
+> - **Free.** The app is free to use, under its [terms of use](https://github.com/icq4ever/ACRMapGenerator/blob/main/TERMS.md).
+> - **Keep the credits.** A stage you share, and a video, stream or pictures of one, credit ACR Map Generator and
+>   the open data. Each stage's CREDITS.md holds both.
+> - **Selling needs permission first.** Ask in an issue.
+> - **Unofficial fan tool.** Not affiliated with or endorsed by the game's makers. Stages are for offline,
+>   single-player play.
+>
+> The full text: the README's [Credit and licences](https://github.com/icq4ever/ACRMapGenerator#credit-and-licences)
+> and [Disclaimer](https://github.com/icq4ever/ACRMapGenerator#disclaimer), the [terms of use](https://github.com/icq4ever/ACRMapGenerator/blob/main/TERMS.md) and
+> [docs/licensing.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/licensing.md).
+
 ## Pages
 
 - [App (GUI)](App): the desktop app in development, its eight steps (Route, Terrain, Props, Pacenotes, Cameras, Menu, Build, Install), what
