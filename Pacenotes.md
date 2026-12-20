@@ -117,7 +117,7 @@ Other words, short (above, after the corner): `-CMB` bad camber, `FLO` flat out,
 
 ### On paper
 
-The Pacenotes step prints the calls as a pacenote book (Print…, A4 or A5; print it, or save it as a PDF in the print dialog). The notation is the one above, with every word on the line at full size, since small raised and lowered words are hard to read in a car: `6R ^ + 5L`, `LG 4R`, `! 4R NAR BRG  50`. Plus and minus stay as `⁺` `⁻`. Words come in the order the game says them. One call per line, the distance to the next corner after it; on the left START, FINISH and, small, the km where each corner starts (the co-driver reads the call early from the book, so the km is the corner's, not where the game reads it). A solid line marks each whole km, and the page does not turn between linked corners.
+The Pacenotes step prints the calls as a pacenote book (Print…, A4 or A5; print it, or save it as a PDF in the print dialog). The notation is the one above, with every word on the line at full size, since small raised and lowered words are hard to read in a car: `6R ^ + 5L`, `LG 4R`, `! 4R NAR BRG  50`. Plus and minus stay as `⁺` `⁻`. Words come in the order the game says them. One call per line, the distance to the next corner after it; on the left START, FINISH and, small, the km where each corner starts (the co-driver reads the call early from the book, so the km is the corner's, not where the game reads it). A solid line marks each whole km, and the page does not turn between linked corners. A note of your own before the stage (the box under Print…, e.g. "wet patch after the fence") is printed under the header; it is kept with the stage's pacenotes, the same for every version, and waits for Save like the calls.
 
 ### Sources
 
