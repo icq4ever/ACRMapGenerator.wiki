@@ -1,5 +1,7 @@
 # EA WRC fan maps
 
+**English** | [한국어](EA-WRC-fan-maps-ko)
+
 Where the stages of the game *EA SPORTS™ WRC* run. These are game layouts, not real rally stages.
 
 ## Source
@@ -18,15 +20,15 @@ All credit for the traces goes to their authors. ACRMG only links to them and do
 
 ## Rallies
 
-The *ACRMG* column says whether the country has usable open elevation data; see [Open data by country](Open-data-by-country) for the sources.
+The *ACRMG* column says whether the country has usable open elevation data ("supported": ACRMG uses the country's own LiDAR terrain now); see [Open data by country](Open-data-by-country) for the sources.
 
 | Rally | Region | Surface | Unique km | Route map | ACRMG |
 |---|---|---|---|---|---|
 | Rallye Monte-Carlo | Provence-Alpes-Côte d'Azur, FR | Tarmac | 49.6 | [map](https://www.google.com/maps/d/viewer?mid=16fdFAe8EVl_HjoTBDPWDb06wfSIcOPw) | supported |
 | Rally Mediterraneo | Haute-Corse, FR | Tarmac | 29.2 | [map](https://www.google.com/maps/d/viewer?mid=1Vzsz-BgKPNx8nstzbfj8mzCNQOazvT8) | supported |
-| Rally Iberia | Catalonia, ES | Tarmac | 35.3 | [map](https://www.google.com/maps/d/viewer?mid=1iil_uowFbTO4z6kEIJFat49urn1xe6k) | ready |
+| Rally Iberia | Catalonia, ES | Tarmac | 35.3 | [map](https://www.google.com/maps/d/viewer?mid=1iil_uowFbTO4z6kEIJFat49urn1xe6k) | supported |
 | Rally Finland | Pirkanmaa, FI | Gravel | 34.0 | [map](https://www.google.com/maps/d/viewer?mid=1QYkgdwvtytfXI5HEKZI-2gqMribCYns) | ready |
-| Rally Estonia | Tartu, Valga & Põlva, EE | Gravel | 28.9 | [map](https://www.google.com/maps/d/viewer?mid=1z_xnSBe1oOz_soqFWl6Y4D_nGt7ZK0M) | ready |
+| Rally Estonia | Tartu, Valga & Põlva, EE | Gravel | 28.9 | [map](https://www.google.com/maps/d/viewer?mid=1z_xnSBe1oOz_soqFWl6Y4D_nGt7ZK0M) | supported |
 | Rally Sweden | Värmland, Västerbotten, SE; Innlandet, NO | Snow | 39.8 | [map](https://www.google.com/maps/d/viewer?mid=1pvb6l2BRHJGJiCZtw5-eXHqoRNjW0sU) | limited |
 | Rally Scandia | Vestfold og Telemark, NO | Snow | 31.8 | [map](https://www.google.com/maps/d/viewer?mid=1tKKa7GbwMm-yQedS_0-3QMg1atswnG8) | ready |
 | Rally Poland | Mrągowo County, PL | Gravel | 28.0 | [map](https://www.google.com/maps/d/viewer?mid=1cUmeXkO0HFopFiHjXe33EoP0WlY5GxI) | ready |

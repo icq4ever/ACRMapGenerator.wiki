@@ -1,6 +1,8 @@
 # Pacenotes
 
-How ACRMG makes the co-driver calls for a stage, and how they reach the game. The calls are computed from the road geometry only: nobody drives the stage or writes notes by hand.
+**English** | [한국어](Pacenotes-ko)
+
+How ACRMG makes the co-driver calls for a stage, and how they reach the game. The calls are computed from the road geometry only: nobody drives the stage. In the app's Pacenotes step they can then be changed, added or removed by hand. A stage can keep versions of its calls, each with its own name (+ Generate new, + Copy this one); Build uses the one in use. The changes, every version and the note before the stage are kept in `<stage>.pacenotes.json`.
 
 ```
 LiDAR centreline ──► ACRMG: corners, severity, calls ──► IR stage.json "pacenotes.tokens"
@@ -37,12 +39,14 @@ Code: [`src/acr_map_generator/export/pacenotes.py`](https://github.com/icq4ever/
 The gentle bends, crests and jumps are on by default. A stage whose calls were changed by hand before 0.10 keeps them off, so its calls stay as they were.
 
 Each token in the IR carries:
-- kind (`corner`, `distance`, `finish`);
+- kind (`corner`, `note` for words alone such as a crest on a straight, `distance`, `finish`);
 - direction and severity;
 - turn angle and minimum radius;
 - the corner's start and end along the road.
 
 The format is in [docs/stage-ir.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/stage-ir.md).
+
+Build also estimates the stage's difficulty in the game's menu (1 to 10) from the calls: tight corners and corners per km, more on snow, on a road whose surface changes and on a narrow road. Fitted on the game's own stages: seven of nine exact, all within one step.
 
 ## 2. Builder: from tokens to game calls
 
@@ -81,7 +85,7 @@ When open data says nothing about a call, ACRMG leaves it out.
 
 ## Writing them down: notation
 
-There is no single standard. Each crew writes its own way, and books differ on details (some even number the corners the other way round, 1 being the fastest). The table below is the style ACRMG's app writes the calls in (the Pacenotes step, "note style"; the legend switches back to the game's own words). It follows what the sources below have in common.
+There is no single standard. Each crew writes its own way, and books differ on details (some even number the corners the other way round, 1 being the fastest). The table below is the style ACRMG's app writes the calls in (4 · Pacenotes; **Spell out the calls** writes them in words instead). It follows what the sources below have in common.
 
 How a call is read, in order. This is the order of the game's own stages (Caution 114 times before the corner and 14 after; Brake 78 before and 42 after; every other word after; the corner's shape before the cut):
 
@@ -93,6 +97,7 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 | Flat, kink | `FL`, `KR` (capitals only: a lower-case l reads as I in many types) | "flat left", "kink right" | `LeftFlat`, `RightKink` |
 | Square, hairpin | `SQL`, `HPR` | "square left", "hairpin right" | `LeftSquare`, `RightHP` |
 | Acute / open hairpin, sudden | `aHPL`, `oHPR`, `SUDL` | | `LeftAcuteHP`, `RightOpenHP`, `SuddenLeft` |
+| Chicane, chicane entry; left-right, right-left | `CHQL`, `CHQR IN`; `L-R`, `R-L` | "left chicane", "right chicane entry" | `LeftChicane`, `RightChicaneEntry`, `LeftRight`, `RightLeft` |
 | Kinks (a straight that wiggles) | `KNS`, `KNSL` | "kinks", "kinks starting left" | `Kinks`, `KinksStartingLeft` |
 | Plus / minus (a little faster / tighter) | `4L`<sup>+</sup>, `4L`<sup>−</sup> (above, after the side) | "four left plus" | `Plus`, `Minus` |
 | Long, very long, short | <sup>Lg</sup>`4L`, <sup>VLg</sup>`4L`, <sup>Sh</sup>`4L` (above, before the corner; said after it) | "four left long" | `Long`, `VeryLong`, `Short` |
@@ -117,7 +122,7 @@ Other words, short (above, after the corner): `-CMB` bad camber, `FLO` flat out,
 
 ### On paper
 
-The Pacenotes step prints the calls as a pacenote book (Print…, A4 or A5; print it, or save it as a PDF in the print dialog). The notation is the one above, with every word on the line at full size, since small raised and lowered words are hard to read in a car: `6R ^ + 5L`, `LG 4R`, `! 4R NAR BRG  50`. Plus and minus stay as `⁺` `⁻`. Words come in the order the game says them. One call per line, the distance to the next corner after it; on the left START, FINISH and, small, the km where each corner starts (the co-driver reads the call early from the book, so the km is the corner's, not where the game reads it). A solid line marks each whole km, and the page does not turn between linked corners. A note of your own before the stage (the box under Print…, e.g. "wet patch after the fence") is printed under the header; it is kept with the stage's pacenotes, the same for every version, and waits for Save like the calls.
+The Pacenotes step prints the calls as a pacenote book (Print…, A4 or A5; print it, or save it as a PDF in the print dialog, named `<location>-<stage>-a4.pdf`). The notation is the one above, with every word on the line at full size, since small raised and lowered words are hard to read in a car: `6R ^ + 5L`, `LG 4R`, `! 4R NAR BRG  50`. Plus and minus stay as `⁺` `⁻`. Words come in the order the game says them. One call per line, the distance to the next corner after it; on the left START, FINISH and, small, the km where each corner starts (the co-driver reads the call early from the book, so the km is the corner's, not where the game reads it). A solid line marks each whole km, and the page does not turn between linked corners. A note of your own before the stage (the box under Print…, e.g. "wet patch after the fence") is printed under the header; it is kept with the stage's pacenotes (`"memo"` in `<stage>.pacenotes.json`, at most 600 characters), the same for every version, and waits for Save like the calls. The build does not read it.
 
 ### Sources
 

@@ -1,5 +1,7 @@
 # Open data by country
 
+**English** | [한국어](Open-data-by-country-ko)
+
 ACRMG builds stages only from open data. This page lists, per country, the national data a stage needs: **terrain** (elevation), **trees** (canopy height) and **ground imagery** (orthophotos). Roads come from OpenStreetMap everywhere.
 
 > **Last checked**
@@ -8,13 +10,11 @@ ACRMG builds stages only from open data. This page lists, per country, the natio
 > - 2026-12: aerial imagery licences, the UK and Ireland, how each dataset is obtained
 > - 2026-12-19: Germany's 16 states, South Korea
 >
-> Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source.
-> Always check the licence page again before writing a provider.
+> Sources are the publishers' own pages. *Unconfirmed* means it could not be confirmed from an official source. Always check the licence page again before writing a provider.
 
 ## What ACRMG uses
 
-What ACRMG uses where now (release 0.9.1, 2026-12-16; Estonia's own terrain, canopy and point cloud since 0.6.0). A stage gets each kind of data from
-its country's own open data where ACRMG has a source for it, and from a worldwide one elsewhere.
+What ACRMG uses where now (release 0.11.1, 2026-12-21; Estonia's own terrain, canopy and point cloud since 0.6.0; land cover in France and Estonia since 0.10.0). A stage gets each kind of data from its country's own open data where ACRMG has a source for it, and from a worldwide one elsewhere.
 
 | Where | Terrain | Trees (canopy height) | Point cloud | Aerial imagery (ground colour, map) |
 |---|---|---|---|---|
@@ -31,31 +31,31 @@ its country's own open data where ACRMG has a source for it, and from a worldwid
 | Japan | Copernicus, 30 m | — | — | <abbr title="Geospatial Information Authority of Japan">GSI</abbr>, 20–50 cm |
 | Elsewhere | Copernicus, 30 m | — | — | Sentinel-2, 10 m |
 
+**Land cover** (what the ground beside the road is: fields, meadows, forest, scrub, yards, wetland), shown on the map in 1 · Route and 2 · Terrain and used for the game's own ground textures:
+
+| Where | Land cover |
+|---|---|
+| Estonia | ETAK, the Estonian Topographic Database (Maa- ja Ruumiamet) |
+| France (incl. Corsica) | <abbr title="National mapping agency: Institut national de l'information géographique et forestière (France), Instituto Geográfico Nacional (Spain)">IGN</abbr> BD TOPO, BD CARTO and BD Forêt V2, with the farmers' declared parcels (RPG) and the protected wetlands |
+| Elsewhere | — |
+
+A field is green or ripe by its colour on the aerial photo. Where the map's server does not answer, Fetch goes on without it. Sources and classes: [docs/data-sources.md, "Land cover"](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#land-cover).
+
 ### What the worldwide data means for a stage
 
-- **Terrain from Copernicus (30 m)** is a surface model: under trees it gives the tree tops, so a forest road comes
-  out too high, and the road's shape is coarse. It lets you try a stage anywhere; a country's own LiDAR is needed
-  for a good one.
+- **Terrain from Copernicus (30 m)** is a surface model: under trees it gives the tree tops, so a forest road comes out too high, and the road's shape is coarse. It lets you try a stage anywhere; a country's own LiDAR is needed for a good one.
 - **No trees data:** side roads are trimmed by sight distance alone, not where trees close them in.
-- **No point cloud:** the road's centre line and width are measured from the terrain alone, not from the LiDAR
-  points.
+- **No point cloud:** the road's centre line and width are measured from the terrain alone, not from the LiDAR points.
 - **Sentinel-2 imagery (10 m)** colours the ground and the map, but at 10 m a pixel the road itself does not show.
+- **No land cover map:** in the game's own ground textures one grass covers the open ground, where France and Estonia get a texture for each field, meadow, forest floor, yard and bog.
 
 ### Aerial imagery notes
 
-- **Québec:** the tile service names no licence of its own; it is used on the <abbr title="Creative Commons Attribution: free use, commercial included, with credit">CC BY</abbr> 4.0 licence of the same
-  imagery's dataset, still to be confirmed with the <abbr title="Ministère des Ressources naturelles et des Forêts (Québec)">MRNF</abbr>.
-- **Estonia:** from the board's <abbr title="Web Map Tile Service: a server that hands out pre-cut map tiles by zoom and number">WMTS</abbr>; its <abbr title="Web Map Service: a server that draws a picture of any area on request">WMS</abbr> prints the board's name over the picture. A built stage's credit
-  carries the day of Fetch, as the licence asks. The agency said it may lower the resolution or ask for a login
-  later.
-- **A country's server is down during Fetch:** the stage gets Sentinel-2 instead, with a warning. The next build or
-  Update tries the country's server again; the app checks it in the background when the project opens and when the
-  stage is selected, and Fetch turns orange once it answers.
-- **Near a border:** a stage gets the data of the country its centre is in (borders from Natural Earth, about 1 km
-  off). A stage right on a border can name its source in its stage file, see
-  [docs/data-sources.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#aerial-imagery).
-- Each source's licence, the attribution a built stage carries, and how a country is added:
-  [docs/data-sources.md, "Aerial imagery"](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#aerial-imagery).
+- **Québec:** the tile service names no licence of its own; it is used on the <abbr title="Creative Commons Attribution: free use, commercial included, with credit">CC BY</abbr> 4.0 licence of the same imagery's dataset, still to be confirmed with the <abbr title="Ministère des Ressources naturelles et des Forêts (Québec)">MRNF</abbr>.
+- **Estonia:** from the board's <abbr title="Web Map Tile Service: a server that hands out pre-cut map tiles by zoom and number">WMTS</abbr>; its <abbr title="Web Map Service: a server that draws a picture of any area on request">WMS</abbr> prints the board's name over the picture. A built stage's credit carries the day of Fetch, as the licence asks. The agency said it may lower the resolution or ask for a login later.
+- **A country's server is down during Fetch:** the stage gets Sentinel-2 instead, with a warning. The next build or Update tries the country's server again; the app checks it in the background when the project opens and when the stage is selected, and Fetch turns orange once it answers.
+- **Near a border:** a stage gets the data of the country its centre is in (borders from Natural Earth, about 1 km off). A stage right on a border can name its source in its stage file, see [docs/data-sources.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#aerial-imagery).
+- Each source's licence, the attribution a built stage carries, and how a country is added: [docs/data-sources.md, "Aerial imagery"](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#aerial-imagery).
 
 Other countries are being added one at a time: [#38](https://github.com/icq4ever/ACRMapGenerator/issues/38).
 
@@ -97,9 +97,7 @@ ACRMG column:
 
 ### Germany by state
 
-Germany has no open nationwide terrain: the federal <abbr title="Bundesamt für Kartographie und Geodäsie: Germany's federal mapping agency">BKG</abbr> sells its <abbr title="Digitales Geländemodell (German): the states' 1 m DTM">DGM1</abbr> mosaic. Each state publishes its own data,
-opened under the EU High-Value Datasets rules from 9 June 2024 (Hesse in 2021). Checked 2026-12-19 on the state survey
-offices' pages and by downloading sample tiles.
+Germany has no open nationwide terrain: the federal <abbr title="Bundesamt für Kartographie und Geodäsie: Germany's federal mapping agency">BKG</abbr> sells its <abbr title="Digitales Geländemodell (German): the states' 1 m DTM">DGM1</abbr> mosaic. Each state publishes its own data, opened under the EU High-Value Datasets rules from 9 June 2024 (Hesse in 2021). Checked 2026-12-19 on the state survey offices' pages and by downloading sample tiles.
 
 | State | Terrain (<abbr title="Digitales Geländemodell (German): the states' 1 m DTM">DGM1</abbr>, 1 m) | Point cloud | Aerial imagery | Licence (credit) | How it is obtained |
 |---|---|---|---|---|---|
@@ -120,11 +118,8 @@ offices' pages and by downloading sample tiles.
 | Schleswig-Holstein | XYZ, 1 km (some tiles from 2005–07) | not open | 20 cm, <abbr title="Web Map Service: a server that draws a picture of any area on request">WMS</abbr> | <abbr title="Creative Commons Attribution: free use, commercial included, with credit">CC BY</abbr> 4.0 (GeoBasis-DE/LVermGeo SH) | auto (download index) |
 | Thuringia | GeoTIFF, 1 km zips | open (older data 6–8 points/m²; the 2020–25 files unconfirmed) | 20 cm, <abbr title="Web Map Service: a server that draws a picture of any area on request">WMS</abbr> | <abbr title="Creative Commons Attribution: free use, commercial included, with credit">CC BY</abbr> 4.0 (GDI-Th) | auto (Atom; server down on 2026-12-19) |
 
-- **Classes:** most states sort their points into ground (2) and everything else (20) only, not trees and buildings
-  apart. Bavaria marks buildings (6); Berlin's vegetation classes include buildings. Buildings can be taken out with
-  the states' <abbr title="3D building models with roof shapes (CityGML)">LoD2</abbr> models, open in nearly every state.
-- **Credit:** the <abbr title="Datenlizenz Deutschland – Namensnennung 2.0: free use, commercial included, with credit">dl-de/by-2.0</abbr> states ask for their credit line and a note that the data was changed ("Daten bearbeitet").
-  <abbr title="Datenlizenz Deutschland – Zero 2.0: free use, commercial included, no credit required">dl-de/zero-2.0</abbr> asks for none.
+- **Classes:** most states sort their points into ground (2) and everything else (20) only, not trees and buildings apart. Bavaria marks buildings (6); Berlin's vegetation classes include buildings. Buildings can be taken out with the states' <abbr title="3D building models with roof shapes (CityGML)">LoD2</abbr> models, open in nearly every state.
+- **Credit:** the <abbr title="Datenlizenz Deutschland – Namensnennung 2.0: free use, commercial included, with credit">dl-de/by-2.0</abbr> states ask for their credit line and a note that the data was changed ("Daten bearbeitet"). <abbr title="Datenlizenz Deutschland – Zero 2.0: free use, commercial included, no credit required">dl-de/zero-2.0</abbr> asks for none.
 
 ### North America
 
@@ -143,24 +138,17 @@ offices' pages and by downloading sample tiles.
 
 ### South Korea
 
-Elevation finer than 90 m, point clouds and georeferenced orthophotos are restricted under the
-national spatial data security rules. VWorld's terms forbid storing or passing on its imagery, so it cannot colour a
-stage's ground. Since 2026-12-03, anyone who processes or distributes spatial data must blur notified security sites.
-The only opening found: high-resolution 3D data of road areas may be released after a security review. A Korean
-stage uses the worldwide data.
+Elevation finer than 90 m, point clouds and georeferenced orthophotos are restricted under the national spatial data security rules. VWorld's terms forbid storing or passing on its imagery, so it cannot colour a stage's ground. Since 2026-12-03, anyone who processes or distributes spatial data must blur notified security sites. The only opening found: high-resolution 3D data of road areas may be released after a security review. A Korean stage uses the worldwide data.
 
 ### Elsewhere
 
-Copernicus <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> <abbr title="Copernicus DEM, worldwide, 30 m">GLO-30</abbr> (30 m surface model) and Sentinel-2 imagery (10 m), under the Copernicus licences: ACRMG's
-fallback everywhere, too coarse for road detail.
+Copernicus <abbr title="Digital elevation model: a grid of heights (usually of the bare ground)">DEM</abbr> <abbr title="Copernicus DEM, worldwide, 30 m">GLO-30</abbr> (30 m surface model) and Sentinel-2 imagery (10 m), under the Copernicus licences: ACRMG's fallback everywhere, too coarse for road detail.
 
 ## How each dataset is obtained
 
-Checked 2026-12-06 by sending requests to the endpoints (from Korea; a few European hosts did not answer from there,
-marked *unconfirmed*). For each dataset:
+Checked 2026-12-06 by sending requests to the endpoints (from Korea; a few European hosts did not answer from there, marked *unconfirmed*). For each dataset:
 
-- **auto**: an app can fetch just a stage's area itself, with no account (map tiles, a Cloud Optimized <abbr title="A TIFF image with map coordinates, for heights or imagery">GeoTIFF</abbr>, <abbr title="Web Coverage Service: a server that returns raw data (e.g. heights) for any area">WCS</abbr>, a
-  catalogue or index with direct file links).
+- **auto**: an app can fetch just a stage's area itself, with no account (map tiles, a Cloud Optimized <abbr title="A TIFF image with map coordinates, for heights or imagery">GeoTIFF</abbr>, <abbr title="Web Coverage Service: a server that returns raw data (e.g. heights) for any area">WCS</abbr>, a catalogue or index with direct file links).
 - **key**: the same, once the user has a free account or API key.
 - **by hand**: only through a portal (log in, click through, big zip bundles): the user downloads the files.
 - **not open**: paid, restricted, or no licence for this use. **—**: nothing published.
@@ -219,6 +207,7 @@ marked *unconfirmed*). For each dataset:
 - **UK and Ireland imagery.** No open national orthophoto with a tile or map service in England, Scotland, Wales, Northern Ireland or Ireland: Sentinel-2 there.
 - **Not open or paid.** The point clouds of 8 German states (see above), Finland 5 pts/m² laser data, Croatia <abbr title="Digital relief model (Czech, Croatian): DTM">DMR</abbr>, Sardinia orthophotos (<abbr title="Agenzia per le Erogazioni in Agricoltura (Italy); its aerial photos are not open">AGEA</abbr>), Norway orthophotos (Norge i bilder), Sweden orthophotos.
 - **Still unconfirmed.** Greek licence, Portuguese orthophoto licence, Norwegian <abbr title="Kartverket's 1 m DSM (Norway)">DOM1</abbr> and point-cloud licence, Croatian orthophoto download terms.
-- **Guardrails, signs, walls, junctions.** These come from OpenStreetMap tags where they are mapped. Coverage varies by region.
+- **Guardrails, signs, walls, junctions.** Open data rarely maps guardrails and walls: ACRMG places them, with the ditches, by rules from the terrain (plausible, not a survey), and the rally day's signs by rules or by hand (3 · Props). Junctions come from the OpenStreetMap roads.
+- **Catalonia's terrain** (ICGC) has false holes: single cells far under the ground and, on one stage, a shaft 130 m deep beside the road. Since 0.10.0 a hole closed all round and far deeper than it is wide is filled from the ground round it; cliffs, gorges and ditches are left as they are.
 
 See also [What is a Stage IR?](What-is-a-Stage-IR) and [EA WRC fan maps](EA-WRC-fan-maps).
