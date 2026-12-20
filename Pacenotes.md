@@ -105,7 +105,7 @@ How a call is read, in order. This is the order of the game's own stages (Cautio
 | And (a short straight, the same flow) | `4L + 3R` | "four left and three right" | `And` |
 | Distance to the next call (m) | `100`, at the end of the line | "one hundred" | `Dist100` |
 | Ground: crest, jump, bumps, dip | `^` crest, `^^` jump, `~` bump, `~~` bumps, `DIP` (`BIG ^`, `SM ^^`, `^^?` jump maybe); alone above after the corner, below it when the car goes over, into or through | "crest", "over crest" | `Crest`, `OverCrest`, `Jump`, `OverJump`, `Bumps`, `OverBumps`, `IntoDip` |
-| Over, into, through, under | below, after: <sub>^</sub>, <sub>BRG</sub>, <sub>GATE</sub>, <sub>WTR</sub>, <sub>TNL</sub>, <sub>UNDER BRG</sub> | "over bridge", "through gate" | `OverBridge`, `ThroughGate`, `ThroughWater`, `ThroughTunnel`, `UnderBridge` |
+| Over, into, through, under | below, after: <sub>^</sub>, <sub>BRG</sub>, <sub>GATE</sub>, <sub>WTR</sub>, <sub>TNL</sub>, <sub>UND BRG</sub> | "over bridge", "through gate" | `OverBridge`, `ThroughGate`, `ThroughWater`, `ThroughTunnel`, `UnderBridge` |
 | Places: at, after, around | above, after: <sup>@JCT</sup>, <sup>@XRD</sup>, <sup>@GATE</sup>, <sup>AFT JCT</sup>, <sup>ARND BALE</sup> | "at junction", "after junction" | `AtJunction`, `AtTheCrossroad`, `AfterJunction`, `AroundBale` |
 | Junction: the way to take | <sup>GO ST</sup>, <sup>GO L</sup>, <sup>GO R</sup> | "go straight" | `GoStraight`, `GoLeft`, `GoRight` |
 
