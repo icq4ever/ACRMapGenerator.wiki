@@ -21,7 +21,7 @@ One desktop app takes a stage from a line on a map to the game, in eight steps. 
 | **7. Menu** | The location's logo, tile and stage pictures and the cars' rally plates; what the game's menu will show for the location and each stage, read only | working |
 | **8. Install** | Build the ACR mod with the bundled builder and install it in the game, per stage or all | working |
 
-**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's, Props', Pacenotes', Cameras' and Menu's, which wait in a temporary file until then. Closing the app or opening another project says what would be lost and what is kept.
+**One Save** (Ctrl+S, in the project bar) keeps every step's changes: Route's, and Terrain's, Props', Pacenotes', Cameras' and Menu's, which wait in a temporary file until then. Closing the app or opening another project with changes not saved asks Save, Don't save or Cancel. Changes left when the app stopped or crashed are asked about at the next open: Restore or Drop.
 
 What a project is and where everything goes: [Projects and folders](Projects-and-folders).
 
@@ -156,8 +156,8 @@ Builds each stage's ACR mod from its Stage IR with the bundled builder and insta
 | .NET SDK 10 | `winget install --id Microsoft.DotNet.SDK.10 --source winget` |
 | Builder work folder on the game's drive | choose it in [Settings](#settings) |
 | retoc, acr-mappings | need [Rust](https://rustup.rs/) and the [C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (workload *Desktop development with C++*); the row shows the `cargo install …` command to run (into the builder work folder) |
-| Mappings (usmap) of the game's build | **Read them**: the app starts the game, reads it and closes it (a minute or two). Again after a game update. |
-| Host level extracted from the game | **Extract**: the app takes it from the game's files |
+| Mappings (usmap) of the game's build | **Read them**: the app starts the game, reads it and closes it (a minute or two). Again after a game update. The button waits for acr-mappings and the .NET SDK. |
+| Host level extracted from the game | **Extract**: the app takes it from the game's files. The button waits for the mappings (and retoc). |
 | The game closed | close it before installing |
 
 Run the commands in a terminal, then restart the app or press Check (a new install of PowerShell or .NET is seen by programs started after it).
