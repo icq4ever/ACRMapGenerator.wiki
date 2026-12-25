@@ -71,7 +71,7 @@ la_fauge/                       프로젝트 (폴더 이름 = 장소 id)
       roads/ route/ reach/            OSM 도로; 선; 데이터를 받을 때 기준이 된 선
       side_candidates/ junctions/     남길 수 있는 갈림길, 남긴 갈림길
       canopy/ pointcloud/ imagery/    수목고, LiDAR 지면 반사 세기, 항공사진
-      landuse/ ground_classes/        토지 피복 지도 (프랑스, 에스토니아); 지면 분류
+      landuse/ ground_classes/        토지 피복 지도 (프랑스, 에스토니아, 다음 릴리스부터 스페인); 지면 분류
       scenery/                        포인트 클라우드에서 찾은 나무와 건물
       centreline/                     데이터에서 잰 중앙선: 폭, 단면, LiDAR 제안
       surface/ package/               빌드가 만듦: 도로 노면; 스테이지 패키지 (선택)

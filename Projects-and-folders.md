@@ -67,7 +67,7 @@ la_fauge/                       a project (folder name = location id)
       roads/ route/ reach/            OSM roads; the line; the line the data was fetched around
       side_candidates/ junctions/     side roads that may be kept, and those kept
       canopy/ pointcloud/ imagery/    canopy height, LiDAR ground intensity, aerial imagery
-      landuse/ ground_classes/        the land cover map (France, Estonia); the ground's classes
+      landuse/ ground_classes/        the land cover map (France, Estonia; Spain from the next release); the ground's classes
       scenery/                        the trees and buildings found in the point cloud
       centreline/                     the centre line measured on the data: width, profile, LiDAR suggestion
       surface/ package/               made by Build: the road surface; the stage package (optional)
