@@ -24,7 +24,7 @@ open data (LiDAR, OSM, imagery) ──► ACRMG ──► Stage IR ──► bui
 | `collision.glb` | The drivable ground: terrain mesh within 250 m of the road, tagged with surface types (tarmac, gravel, verge, …) | LiDAR terrain |
 | `render/vista.glb` | Distant scenery ring (hills on the horizon) | Elevation data |
 | `render/ground_bake/` | Ground colour from aerial imagery, in tiles | National orthophotos |
-| `render/land_cover/` | What the ground is beside the road (fields, meadows, forest, ...), for the game's own ground textures | The country's land cover map (France, Estonia; Spain from the next release) |
+| `render/land_cover/` | What the ground is beside the road (fields, meadows, forest, ...), for the game's own ground textures | The country's land cover map (France, Estonia, Spain) |
 | `objects`, `render/objects.glb` | Trees and buildings; ditches, guardrails, walls and rockfaces; fences, tape, signs, vehicles, spectators and the other props | Trees and buildings: the LiDAR point cloud. Roadside: rules on the terrain. Props: placed in 3 · Props, by rules or by hand |
 | `stage.json` `pacenotes` | The co-driver's calls, with your changes | Computed from the centre line ([Pacenotes](Pacenotes)) |
 | `stage.json` `difficulty` | The menu's difficulty, 1 to 10 | Estimated from the pacenotes |

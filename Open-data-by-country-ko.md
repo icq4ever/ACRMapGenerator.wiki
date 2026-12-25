@@ -15,7 +15,7 @@ ACRMG는 공개 데이터로만 스테이지를 만듭니다. 이 페이지는 �
 
 ## ACRMG가 쓰는 것
 
-지금 ACRMG가 어디서 무엇을 쓰는지 정리했습니다(릴리스 0.12.0, 2026-12-24; 프랑스와 에스토니아의 토지 피복은 0.10.0부터). *다음 릴리스*라고 적은 것은 소스 코드에는 있고 내려받는 앱에는 아직 없습니다. 스테이지는 데이터 종류마다, ACRMG에 그 나라 공개 데이터의 출처가 있으면 그것을, 없으면 전 세계 데이터를 받습니다.
+지금 ACRMG가 어디서 무엇을 쓰는지 정리했습니다(릴리스 0.13.0, 2026-12-26; 토지 피복은 프랑스와 에스토니아가 0.10.0부터, 스페인이 0.13.0부터). 스테이지는 데이터 종류마다, ACRMG에 그 나라 공개 데이터의 출처가 있으면 그것을, 없으면 전 세계 데이터를 받습니다.
 
 | 지역 | 지형 | 나무(수목고) | 포인트 클라우드 | 항공사진(지면 색, 지도) |
 |---|---|---|---|---|
@@ -24,8 +24,8 @@ ACRMG는 공개 데이터로만 스테이지를 만듭니다. 이 페이지는 �
 | 에스토니아 | Maa- ja Ruumiamet DTM, 1 m | Maa- ja Ruumiamet nDSM, 1 m | Maa- ja Ruumiamet LAZ, 약 4점/m² (1 km 도엽을 통째로 받음: 7.7 km 스테이지에 약 440 MB) | Maa- ja Ruumiamet, 40 cm |
 | 프랑스(코르시카 포함) | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> <abbr title="Light detection and ranging: 보통 항공기에서 쏘는 레이저 스캐너로, 지면과 그 위에 서 있는 것을 점으로 측정합니다">LiDAR</abbr> HD, 0.5 m | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> LiDAR HD, 0.5 m | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> LiDAR HD | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> <abbr title="IGN의 프랑스 정사영상">BD ORTHO</abbr>, 20 cm |
 | 폴란드 | GUGiK, 1 m | GUGiK, 1 m | GUGiK LAZ, 4–20점/m² (서버가 EU에서만 응답하는 것으로 보임, 그 밖에서는 Copernicus, 30 m) | Sentinel-2, 10 m |
-| 스페인(카탈루냐 제외) | *다음 릴리스:* CNIG 0.5 m(직접 내려받은 파일), 도로에서 먼 곳은 IGN MDT05 5 m. 그 전까지 Copernicus, 30 m | *다음 릴리스:* 포인트 클라우드로 만듦, 1 m | *다음 릴리스:* PNOA-LiDAR 3차 측량, 약 5점/m²(직접 내려받은 파일) | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> <abbr title="Plan Nacional de Ortofotografía Aérea: 스페인 국가 항공사진">PNOA</abbr>, 25 cm |
-| 스페인: 카탈루냐 | ICGC LiDAR, 0.5 m | *다음 릴리스:* 포인트 클라우드로 만듦, 1 m | ICGC LiDAR, 약 25점/m² (1 km 도엽을 통째로 받음: 하나에 250–420 MB) | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> <abbr title="Plan Nacional de Ortofotografía Aérea: 스페인 국가 항공사진">PNOA</abbr>, 25 cm |
+| 스페인(카탈루냐 제외) | CNIG 0.5 m(직접 내려받은 파일), 도로에서 먼 곳은 IGN MDT05 5 m | 포인트 클라우드로 만듦, 1 m | PNOA-LiDAR 3차 측량, 약 5점/m²(직접 내려받은 파일) | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> <abbr title="Plan Nacional de Ortofotografía Aérea: 스페인 국가 항공사진">PNOA</abbr>, 25 cm |
+| 스페인: 카탈루냐 | ICGC LiDAR, 0.5 m | 포인트 클라우드로 만듦, 1 m | ICGC LiDAR, 약 25점/m² (1 km 도엽을 통째로 받음: 하나에 250–420 MB) | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> <abbr title="Plan Nacional de Ortofotografía Aérea: 스페인 국가 항공사진">PNOA</abbr>, 25 cm |
 | 스위스 | Copernicus, 30 m | — | — | swisstopo <abbr title="swisstopo의 스위스 정사영상 모자이크">SWISSIMAGE</abbr>, 10 cm |
 | 영국: 웨일스 | Welsh Government LiDAR, 1 m | Welsh Government LiDAR, 1 m | — | Sentinel-2, 10 m (공개 항공사진 없음) |
 | 캐나다: 퀘벡 | Copernicus, 30 m | — | — | <abbr title="Ministère des Ressources naturelles et des Forêts(퀘벡)">MRNF</abbr>, 25 cm |
@@ -39,7 +39,7 @@ ACRMG는 공개 데이터로만 스테이지를 만듭니다. 이 페이지는 �
 |---|---|
 | 에스토니아 | ETAK, 에스토니아 지형 데이터베이스(Maa- ja Ruumiamet) |
 | 프랑스(코르시카 포함) | <abbr title="국가 측량 기관: Institut national de l'information géographique et forestière(프랑스), Instituto Geográfico Nacional(스페인)">IGN</abbr> BD TOPO, BD CARTO, BD Forêt V2와 농민이 신고한 필지(RPG), 보호 습지 |
-| 스페인(카탈루냐, 발레아레스, 카나리아 포함) | *다음 릴리스:* 2017년 SIOSE AR(IGN과 자치 지방) 위에 농민이 해마다 신고하는 작물(SIGPAC, FEGA)을 겹침. 둘 다 CC BY 4.0 |
+| 스페인(카탈루냐, 발레아레스, 카나리아 포함) | 2017년 SIOSE AR(IGN과 자치 지방) 위에 농민이 해마다 신고하는 작물(SIGPAC, FEGA)을 겹침. 둘 다 CC BY 4.0 |
 | 그 밖 | — |
 
 밭이 푸른지 익었는지는 항공사진의 색으로 정합니다. 지도 서버가 응답하지 않으면 Fetch는 그것 없이 진행합니다. 출처와 분류: [docs/data-sources.md, "Land cover"](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#land-cover)(영어).
@@ -50,7 +50,7 @@ ACRMG는 공개 데이터로만 스테이지를 만듭니다. 이 페이지는 �
 - **나무 데이터 없음:** 갈림길은 시야 거리로만 잘리고, 나무가 둘러싸 가리는 곳에서 잘리지 않습니다.
 - **포인트 클라우드 없음:** 도로의 중앙선과 폭을 LiDAR 점이 아니라 지형만으로 잽니다.
 - **Sentinel-2 영상**(10 m)은 지면과 지도에 색을 입히지만, 픽셀 하나가 10 m라서 도로 자체는 보이지 않습니다.
-- **토지 피복 지도 없음:** 게임 자체 지면 텍스처에서 트인 땅을 풀 한 가지가 덮습니다. 프랑스와 에스토니아, 다음 릴리스부터 스페인은 밭, 초지, 숲 바닥, 마당, 늪마다 텍스처를 받습니다.
+- **토지 피복 지도 없음:** 게임 자체 지면 텍스처에서 트인 땅을 풀 한 가지가 덮습니다. 프랑스, 에스토니아, 스페인은 밭, 초지, 숲 바닥, 마당, 늪마다 텍스처를 받습니다.
 
 ### 항공사진 참고
 
@@ -89,7 +89,7 @@ ACRMG 열:
 | 노르웨이 | [Kartverket](https://hoydedata.no/) <abbr title="Kartverket의 1 m DTM(노르웨이)">DTM1</abbr> 1 m | <abbr title="Kartverket의 1 m DSM(노르웨이)">DOM1</abbr> − <abbr title="Kartverket의 1 m DTM(노르웨이)">DTM1</abbr> | 공개 다운로드 불가 | <abbr title="Creative Commons Attribution: 출처를 밝히면 상업적 이용을 포함해 자유롭게 쓸 수 있음">CC BY</abbr> 4.0(<abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr>) | 준비됨(영상 없음) |
 | 폴란드 | [GUGiK](https://www.geoportal.gov.pl/) <abbr title="Numeryczny model terenu(폴란드어): DTM">NMT</abbr> 1 m, LiDAR 4–20점/m² | <abbr title="Numeryczny model pokrycia terenu(폴란드어): DSM">NMPT</abbr> − <abbr title="Numeryczny model terenu(폴란드어): DTM">NMT</abbr> | 정사영상 5–25 cm | 자유 이용, 이름 붙은 라이선스 없음 | 색인 확인; 서버가 EU에서만 응답하는 것으로 보임 ([#548](https://github.com/icq4ever/ACRMapGenerator/discussions/548)) |
 | 포르투갈 | [DGT](https://cdd.dgterritorio.gov.pt/) <abbr title="Modelo digital del terreno(스페인어, 포르투갈어): DTM">MDT</abbr> 0.5 m, LiDAR | <abbr title="Modelo digital de superficie(스페인어, 포르투갈어): DSM">MDS</abbr> − <abbr title="Modelo digital del terreno(스페인어, 포르투갈어): DTM">MDT</abbr> | 라이선스 미확인 | <abbr title="Creative Commons Attribution: 출처를 밝히면 상업적 이용을 포함해 자유롭게 쓸 수 있음">CC BY</abbr> 4.0 | 준비됨 |
-| 스페인 | [PNOA-LiDAR](https://centrodedescargas.cnig.es/) <abbr title="Modelo digital del terreno(스페인어, 포르투갈어): DTM">MDT</abbr> 0.5–2 m, 포인트 클라우드(3차 측량: 5점/m²) | <abbr title="Digital surface model: 나무와 건물을 포함한 겉면의 높이">DSM</abbr> − <abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr> | <abbr title="Plan Nacional de Ortofotografía Aérea: 스페인 국가 항공사진">PNOA</abbr> 25 cm | <abbr title="Creative Commons Attribution: 출처를 밝히면 상업적 이용을 포함해 자유롭게 쓸 수 있음">CC BY</abbr> 4.0(정해진 출처 표기 문구) | 지원: 영상; 다음 릴리스: 5 m 지형, 토지 피복, 직접 내려받은 파일의 정밀 지형과 포인트 클라우드 ([#547](https://github.com/icq4ever/ACRMapGenerator/discussions/547)) |
+| 스페인 | [PNOA-LiDAR](https://centrodedescargas.cnig.es/) <abbr title="Modelo digital del terreno(스페인어, 포르투갈어): DTM">MDT</abbr> 0.5–2 m, 포인트 클라우드(3차 측량: 5점/m²) | <abbr title="Digital surface model: 나무와 건물을 포함한 겉면의 높이">DSM</abbr> − <abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr> | <abbr title="Plan Nacional de Ortofotografía Aérea: 스페인 국가 항공사진">PNOA</abbr> 25 cm | <abbr title="Creative Commons Attribution: 출처를 밝히면 상업적 이용을 포함해 자유롭게 쓸 수 있음">CC BY</abbr> 4.0(정해진 출처 표기 문구) | 지원: 영상, 5 m 지형, 토지 피복, 직접 내려받은 파일의 정밀 지형과 포인트 클라우드 ([#547](https://github.com/icq4ever/ACRMapGenerator/discussions/547)) |
 | 스페인: 카탈루냐 | [ICGC](https://www.icgc.cat/) <abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr> 0.5 m, LiDAR | <abbr title="Digital surface model: 나무와 건물을 포함한 겉면의 높이">DSM</abbr> − <abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr> | <abbr title="Institut Cartogràfic i Geològic de Catalunya: 카탈루냐 측량 기관">ICGC</abbr> 정사영상 | <abbr title="Creative Commons Attribution: 출처를 밝히면 상업적 이용을 포함해 자유롭게 쓸 수 있음">CC BY</abbr> 4.0 | 지원: 지형, 포인트 클라우드; 영상은 PNOA |
 | 스웨덴 | [Lantmäteriet](https://api.lantmateriet.se/stac-hojd/v1/) grid 1+ 1 m, LiDAR | 포인트 클라우드 − <abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr> | 비공개 | <abbr title="Creative Commons Attribution: 출처를 밝히면 상업적 이용을 포함해 자유롭게 쓸 수 있음">CC BY</abbr> 4.0 / <abbr title="Creative Commons Zero: 권리를 주장하지 않음, 출처 표기 불필요">CC0</abbr>(Geotorget 계정 필요) | 제한 |
 | 스위스 | [swisstopo](https://www.swisstopo.admin.ch/) swissALTI3D 0.5 m, swissSURFACE3D 포인트 클라우드 | swissSURFACE3D 래스터 − <abbr title="Digital terrain model: 나무와 건물을 뺀 맨땅의 높이">DTM</abbr> | <abbr title="swisstopo의 스위스 정사영상 모자이크">SWISSIMAGE</abbr> 10 cm | swisstopo 무료 지리 데이터(<abbr title="Open government data: 정부 공개 데이터">OGD</abbr>) | 영상 지원; 지형 준비됨 |
@@ -212,7 +212,7 @@ Copernicus 라이선스를 따르는 Copernicus <abbr title="Digital elevation m
 - **아직 미확인.** 그리스 라이선스, 포르투갈 정사영상 라이선스, 노르웨이 <abbr title="Kartverket의 1 m DSM(노르웨이)">DOM1</abbr>과 포인트 클라우드 라이선스, 크로아티아 정사영상 다운로드 조건.
 - **가드레일, 표지판, 벽, 교차로.** 공개 데이터에는 가드레일과 벽이 거의 없습니다: ACRMG는 배수로와 함께 지형에서 규칙으로 배치하고(그럴듯하지만 측량은 아님), 랠리 당일의 표지판은 규칙이나 손으로 배치합니다(3 · 아이템). 교차로는 OpenStreetMap 도로에서 가져옵니다.
 - **폴란드**(2026-12-23 확인). GUGiK 서버는 폴란드를 포함한 EU 11개국에서는 연결되었고, 시험한 다른 곳(한국, 일본, 미국, 캐나다, 브라질, 영국, 스위스, 튀르키예, 우크라이나 등)에서는 모두 시간 초과였습니다. 국가별로 막는 것으로 보이며, 공식 안내는 찾지 못했습니다. 표의 "EU만"은 이 뜻이고, 실제 데이터는 아직 받아 보지 못했습니다. 여러분의 나라에서 시험해 주세요: [#548](https://github.com/icq4ever/ACRMapGenerator/discussions/548).
-- **카탈루냐 밖의 스페인.** 3차 측량의 정밀 데이터(0.5 m 지형, 분류된 포인트 클라우드)는 공개되어 있지만, 직접 링크와 색인이 없고 다운로드에 reCAPTCHA가 있다고 보고되어 앱이 받아올 수 없습니다. 다음 릴리스부터 앱이 직접 내려받은 파일을 읽습니다([#63](https://github.com/icq4ever/ACRMapGenerator/issues/63)). 스테이지에 필요한 파일과 넣을 폴더를 앱이 알려 줍니다: [docs/data-sources.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#spain-files-downloaded-by-hand)(영어). @RAIV-esp 님의 조사: [#547](https://github.com/icq4ever/ACRMapGenerator/discussions/547).
+- **카탈루냐 밖의 스페인.** 3차 측량의 정밀 데이터(0.5 m 지형, 분류된 포인트 클라우드)는 공개되어 있지만, 직접 링크와 색인이 없고 다운로드에 reCAPTCHA가 있다고 보고되어 앱이 받아올 수 없습니다. 0.13.0부터 앱이 직접 내려받은 파일을 읽습니다([#63](https://github.com/icq4ever/ACRMapGenerator/issues/63)). 스테이지에 필요한 파일과 넣을 폴더를 앱이 알려 줍니다: [docs/data-sources.md](https://github.com/icq4ever/ACRMapGenerator/blob/main/docs/data-sources.md#spain-files-downloaded-by-hand)(영어). @RAIV-esp 님의 조사: [#547](https://github.com/icq4ever/ACRMapGenerator/discussions/547).
 - **카탈루냐의 지형**(ICGC)에는 가짜 구멍이 있습니다: 땅보다 훨씬 아래로 떨어진 단일 셀과, 한 스테이지에서는 도로변의 깊이 130 m짜리 수직 구멍. 0.10.0부터 사방이 막혀 있고 폭보다 훨씬 깊은 구멍은 주변 땅으로 메웁니다. 절벽, 협곡, 배수로는 그대로 둡니다.
 
 [Stage IR이란?](What-is-a-Stage-IR-ko)과 [EA WRC 팬 지도](EA-WRC-fan-maps-ko)도 참고하세요.
