@@ -27,10 +27,10 @@
 
 ## 시작하기 (Windows)
 
-1. **설치합니다.** [Releases](https://github.com/icq4ever/ACRMapGenerator/releases) 페이지에서 `ACRMapGenerator-<version>-windows-x64-setup.exe`를 받아 실행합니다. 관리자 권한 없이 내 계정에만 `%LOCALAPPDATA%\Programs\ACR Map Generator`에 설치됩니다. 이 폴더를 그대로 씁니다. `Program Files`에는 두지 않습니다: 관리자 권한 없이는 읽기 전용입니다(앱이 자기 옆에 파일을 씁니다). 설치 파일에 서명이 없어서 Windows SmartScreen이 게시자를 알 수 없다고 경고할 수 있습니다: 추가 정보, 실행을 누릅니다.
+1. **설치합니다.** [Releases](https://github.com/icq4ever/ACRMapGenerator/releases) 페이지에서 `ACRMapGenerator-<version>-windows-x64-setup.exe`를 받아 실행합니다. 관리자 권한 없이 내 계정에만 `%LOCALAPPDATA%\Programs\ACR Map Generator`에 설치됩니다. 이 폴더를 그대로 씁니다. `Program Files`에는 두지 않습니다: 설치 파일이 관리자 권한 없이는 거기에 쓸 수 없습니다. 설치 파일에 서명이 없어서 Windows SmartScreen이 게시자를 알 수 없다고 경고할 수 있습니다: 추가 정보, 실행을 누릅니다.
 2. **설정을 열고**(오른쪽 위) 세 폴더를 확인합니다([설정](#설정) 참고). 작업 폴더와 게임 폴더는 앱이 알아서 찾고, **빌더 작업 폴더**는 설치 전에 골라야 합니다.
 3. **프로젝트를 만듭니다:** 새 프로젝트를 만들거나, 프로젝트를 엽니다(저장소의 `examples/`에 두 개 있습니다). 경로, 지형, 페이스노트, 빌드에는 인터넷만 있으면 됩니다.
-4. **스테이지를 게임에 넣으려면**(8단계, 설치) 빌더에 PC 도구 몇 가지가 더 필요합니다: PowerShell 7, .NET 10 SDK, Rust, C++ Build Tools. 설치 파일의 마지막 페이지 **What else you need**에 각각의 다운로드 링크가 있습니다. 그때 설치해도 되고 나중에 해도 됩니다. 설치 단계에서 아직 없는 것을 보여 줍니다([설치](#8단계-설치) 참고).
+4. **스테이지를 게임에 넣으려면**(8단계, 설치) PowerShell 7도 필요합니다. 설치 파일의 **What else you need** 페이지에 다운로드 링크가 있습니다. 그때 설치해도 되고 나중에 해도 됩니다. 빌더의 도구는 0.13.0부터 앱에 들어 있습니다: .NET SDK, Rust, C++ Build Tools는 이제 필요 없습니다. 설치 단계에서 아직 없는 것을 보여 줍니다([설치](#8단계-설치) 참고).
 
 새 버전은 기존 버전 위에 설치됩니다. 새 버전이 나오면 앱이 알려 주고, 설치하거나 업데이트한 뒤에는 환영 카드를 한 번 보여 줍니다. 제거하면(Windows의 앱 목록) 프로그램만 지워집니다: 프로젝트, 설정, 빌더 작업 폴더는 남습니다.
 
@@ -153,14 +153,14 @@ uv run --extra gui acr-map-generator-gui [project folder]
 |---|---|
 | Assetto Corsa Rally | Steam에서 찾습니다. 없으면 [설정](#설정)에서 고릅니다 |
 | PowerShell 7 | `winget install --id Microsoft.PowerShell --source winget` |
-| .NET SDK 10 | `winget install --id Microsoft.DotNet.SDK.10 --source winget` |
 | 게임과 같은 드라이브의 빌더 작업 폴더 | [설정](#설정)에서 고릅니다 |
-| retoc, acr-mappings | [Rust](https://rustup.rs/)와 [C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)(워크로드 *Desktop development with C++*)가 필요합니다. 줄에 실행할 `cargo install …` 명령이 나옵니다(빌더 작업 폴더 안으로) |
-| 게임 빌드의 매핑(usmap) | **읽기**: 앱이 게임을 실행해 읽고 닫습니다(1~2분). 게임 업데이트 뒤에 다시 합니다. 버튼은 acr-mappings와 .NET SDK가 갖춰질 때까지 기다립니다. |
-| 게임에서 추출한 호스트 레벨 | **추출**: 앱이 게임 파일에서 가져옵니다. 버튼은 매핑(과 retoc)이 갖춰질 때까지 기다립니다. |
+| 게임 빌드의 매핑(usmap) | **읽기**: 앱이 게임을 실행해 읽고 닫습니다(1~2분). 게임 업데이트 뒤에 다시 합니다. |
+| 게임에서 추출한 호스트 레벨 | **추출**: 앱이 게임 파일에서 가져옵니다. 버튼은 PowerShell 7과 매핑이 갖춰질 때까지 기다립니다. |
 | 게임 닫힘 | 설치 전에 게임을 닫습니다 |
 
-명령을 터미널에서 실행한 뒤, 앱을 다시 시작하거나 확인을 누릅니다(새로 설치한 PowerShell이나 .NET은 그 뒤에 시작한 프로그램만 알아봅니다).
+명령을 터미널에서 실행한 뒤, 앱을 다시 시작하거나 확인을 누릅니다(새로 설치한 PowerShell은 그 뒤에 시작한 프로그램만 알아봅니다).
+
+소스 트리에서 실행하면 도구를 PC에서 빌드합니다: 그때는 목록에 .NET 10 SDK, retoc, acr-mappings와 얻는 명령도 나옵니다.
 
 ## 설정
 

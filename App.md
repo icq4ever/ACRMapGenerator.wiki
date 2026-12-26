@@ -27,10 +27,10 @@ What a project is and where everything goes: [Projects and folders](Projects-and
 
 ## Getting started (Windows)
 
-1. **Install.** Download `ACRMapGenerator-<version>-windows-x64-setup.exe` from the [Releases](https://github.com/icq4ever/ACRMapGenerator/releases) page and run it. It installs for you only, with no administrator rights, in `%LOCALAPPDATA%\Programs\ACR Map Generator`. Keep that folder: not `Program Files`, which is read only without administrator rights (the app writes next to itself). Windows SmartScreen may warn that the publisher is unknown (the installer is not signed): More info, Run anyway.
+1. **Install.** Download `ACRMapGenerator-<version>-windows-x64-setup.exe` from the [Releases](https://github.com/icq4ever/ACRMapGenerator/releases) page and run it. It installs for you only, with no administrator rights, in `%LOCALAPPDATA%\Programs\ACR Map Generator`. Keep that folder: not `Program Files`, where the installer cannot write without administrator rights. Windows SmartScreen may warn that the publisher is unknown (the installer is not signed): More info, Run anyway.
 2. **Open Settings** (top right) and check the three folders (see [Settings](#settings)). The work folder and the game's folder are found by themselves; the **builder work folder** must be chosen before Install.
 3. **Make a project:** New project, or Open one (the repository's `examples/` has two). Route, Terrain, Pacenotes and Build need nothing more than the internet.
-4. **To put stages in the game** (step 8, Install), the builder also needs a few tools on your PC: PowerShell 7, the .NET 10 SDK, Rust and the C++ Build Tools. The installer's last page, **What else you need**, links each one's download; install them then or later. Install lists what is still missing (see [Install](#step-8-install)).
+4. **To put stages in the game** (step 8, Install), you also need PowerShell 7. The installer's page **What else you need** links its download; install it then or later. The builder's own tools come with the app since 0.13.0: the .NET SDK, Rust and the C++ Build Tools are no longer needed. Install lists what is still missing (see [Install](#step-8-install)).
 
 A new version installs over the old one; the app says when there is one, and shows a welcome card once after it is installed or updated. Uninstalling (Windows' Apps list) removes only the program: the projects, the settings and the builder work folder stay.
 
@@ -153,14 +153,14 @@ Builds each stage's ACR mod from its Stage IR with the bundled builder and insta
 |---|---|
 | Assetto Corsa Rally | found in Steam; else choose it in [Settings](#settings) |
 | PowerShell 7 | `winget install --id Microsoft.PowerShell --source winget` |
-| .NET SDK 10 | `winget install --id Microsoft.DotNet.SDK.10 --source winget` |
 | Builder work folder on the game's drive | choose it in [Settings](#settings) |
-| retoc, acr-mappings | need [Rust](https://rustup.rs/) and the [C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) (workload *Desktop development with C++*); the row shows the `cargo install …` command to run (into the builder work folder) |
-| Mappings (usmap) of the game's build | **Read them**: the app starts the game, reads it and closes it (a minute or two). Again after a game update. The button waits for acr-mappings and the .NET SDK. |
-| Host level extracted from the game | **Extract**: the app takes it from the game's files. The button waits for the mappings (and retoc). |
+| Mappings (usmap) of the game's build | **Read them**: the app starts the game, reads it and closes it (a minute or two). Again after a game update. |
+| Host level extracted from the game | **Extract**: the app takes it from the game's files. The button waits for PowerShell 7 and the mappings. |
 | The game closed | close it before installing |
 
-Run the commands in a terminal, then restart the app or press Check (a new install of PowerShell or .NET is seen by programs started after it).
+Run the command in a terminal, then restart the app or press Check (a new install of PowerShell is seen by programs started after it).
+
+From the source tree the tools are built on your PC: there the list also has the .NET 10 SDK, retoc and acr-mappings, with the commands to get them.
 
 ## Settings
 
